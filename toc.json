@@ -1047,142 +1047,227 @@
     "page": 15
   },
   {
-    "title": "Table of contents",
-    "level": "subsection",
-    "page": 15,
-    "anchor": "toc-title"
-  },
-  {
     "title": "Review",
     "level": "section",
     "page": 15,
-    "anchor": "review"
+    "anchor": "review",
+    "line": 6
+  },
+  {
+    "title": "Point and Interval Estimation",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "point-and-interval-estimation",
+    "line": 8
+  },
+  {
+    "title": "Calibration of Interval Estimates",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "calibration-of-interval-estimates",
+    "line": 232
+  },
+  {
+    "title": "A Parametric Estimate of the Sampling Distribution",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "a-parametric-estimate-of-the-sampling-distribution",
+    "line": 250
   },
   {
     "title": "An Exercise",
     "level": "section",
     "page": 15,
-    "anchor": "an-exercise"
+    "anchor": "an-exercise",
+    "line": 303
   },
   {
-    "title": "Bootstrapping by Hand",
+    "title": "A Survey",
     "level": "subsection",
     "page": 15,
-    "anchor": "bootstrapping-by-hand"
+    "anchor": "a-survey",
+    "line": 305
+  },
+  {
+    "title": "One Bootstrap Sample",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "one-bootstrap-sample",
+    "line": 330
   },
   {
     "title": "Simulating a Few More Draws",
     "level": "subsection",
     "page": 15,
-    "anchor": "simulating-a-few-more-draws"
+    "anchor": "simulating-a-few-more-draws",
+    "line": 346
   },
   {
-    "title": "Programming the bootstrap",
-    "level": "subsubsection",
-    "page": 15,
-    "anchor": "programming-the-bootstrap"
-  },
-  {
-    "title": "Discussion",
+    "title": "Our Tally",
     "level": "subsection",
     "page": 15,
-    "anchor": "discussion"
+    "anchor": "our-tally",
+    "line": 358
+  },
+  {
+    "title": "A Rough Histogram",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "a-rough-histogram",
+    "line": 395
+  },
+  {
+    "title": "A Fine Histogram",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "a-fine-histogram",
+    "line": 401
+  },
+  {
+    "title": "The Estimate",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "the-estimate",
+    "line": 407
+  },
+  {
+    "title": "Our Draws Against It",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "our-draws-against-it",
+    "line": 413
   },
   {
     "title": "The Picture",
     "level": "subsection",
     "page": 15,
-    "anchor": "the-picture"
+    "anchor": "the-picture",
+    "line": 442
   },
   {
     "title": "The Bootstrap",
     "level": "section",
     "page": 15,
-    "anchor": "sec-bootstrap"
+    "anchor": "the-bootstrap",
+    "line": 464
   },
   {
     "title": "The Bootstrap Interpretation in Our Turnout Poll",
     "level": "subsection",
     "page": 15,
-    "anchor": "the-bootstrap-interpretation-in-our-turnout-poll"
+    "anchor": "the-bootstrap-interpretation-in-our-turnout-poll",
+    "line": 466
   },
   {
     "title": "Bootstrapping",
     "level": "subsection",
     "page": 15,
-    "anchor": "bootstrapping"
+    "anchor": "bootstrapping",
+    "line": 515
   },
   {
     "title": "The Bootstrap is Nonparametric",
     "level": "subsection",
     "page": 15,
-    "anchor": "the-bootstrap-is-nonparametric"
+    "anchor": "the-bootstrap-is-nonparametric",
+    "line": 574
   },
   {
     "title": "Beyond Binary Responses",
     "level": "section",
     "page": 15,
-    "anchor": "beyond-binary-responses"
+    "anchor": "beyond-binary-responses",
+    "line": 600
   },
   {
     "title": "Vote History",
     "level": "subsection",
     "page": 15,
-    "anchor": "vote-history"
+    "anchor": "vote-history",
+    "line": 602
+  },
+  {
+    "title": "No Parametric Form This Time",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "no-parametric-form-this-time",
+    "line": 637
   },
   {
     "title": "The Sampling Distribution of Average Vote History",
     "level": "subsection",
     "page": 15,
-    "anchor": "the-sampling-distribution-of-average-vote-history"
+    "anchor": "the-sampling-distribution-of-average-vote-history",
+    "line": 650
   },
   {
     "title": "The Bootstrap Sampling Distribution of Average Vote History",
     "level": "subsection",
     "page": 15,
-    "anchor": "the-bootstrap-sampling-distribution-of-average-vote-history"
+    "anchor": "the-bootstrap-sampling-distribution-of-average-vote-history",
+    "line": 690
+  },
+  {
+    "title": "But We Can’t Argue That It Should",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "but-we-cant-argue-that-it-should",
+    "line": 733
   },
   {
     "title": "The Picture, Broken",
     "level": "subsection",
     "page": 15,
-    "anchor": "the-picture-broken"
+    "anchor": "the-picture-broken",
+    "line": 740
   },
   {
     "title": "Scope of the Bootstrap",
     "level": "section",
     "page": 15,
-    "anchor": "scope-of-the-bootstrap"
+    "anchor": "scope-of-the-bootstrap",
+    "line": 764
   },
   {
-    "title": "Comparing Sampling with and without Replacement",
+    "title": "When the Poll Is Without Replacement",
     "level": "subsection",
     "page": 15,
-    "anchor": "sec-binom-hyper-comparison"
+    "anchor": "when-the-poll-is-without-replacement",
+    "line": 766
   },
   {
-    "title": "Even: \\theta_1=0.5",
-    "level": "subsubsection",
+    "title": "The Shapes",
+    "level": "subsection",
     "page": 15,
-    "anchor": "even-theta_10.5"
+    "anchor": "the-shapes",
+    "line": 782
   },
   {
-    "title": "Mid: \\theta_1=0.7",
-    "level": "subsubsection",
+    "title": "Walking the Edge",
+    "level": "subsection",
     "page": 15,
-    "anchor": "mid-theta_10.7"
+    "anchor": "walking-the-edge",
+    "line": 835
   },
   {
-    "title": "Extreme-ish: \\theta_1=0.9",
-    "level": "subsubsection",
+    "title": "A Drop in the Ocean",
+    "level": "subsection",
     "page": 15,
-    "anchor": "extreme-ish-theta_10.9"
+    "anchor": "a-drop-in-the-ocean",
+    "line": 844
   },
   {
-    "title": "Flipped: \\theta_1=0.1",
-    "level": "subsubsection",
+    "title": "Conservative Anyway",
+    "level": "subsection",
     "page": 15,
-    "anchor": "flipped-theta_10.1"
+    "anchor": "conservative-anyway",
+    "line": 877
+  },
+  {
+    "title": "Footnotes",
+    "level": "subsection",
+    "page": 15,
+    "anchor": "footnotes"
   },
   {
     "title": "Homework: Bootstrap",
