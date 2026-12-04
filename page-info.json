@@ -337,6 +337,12 @@
   {
     "width": 1041,
     "height": 1000,
+    "file": "static/book/chapters/chapter-quality-assurance.html",
+    "title": "Quality Assurance and Poisson Approximation"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
     "file": "static/book/chapters/chapter-randomization-and-sampling.html",
     "title": "Randomization and Sampling"
   },

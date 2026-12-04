@@ -43,7 +43,7 @@
           "format": "qmd"
         }
       ],
-      "pages": 70,
+      "pages": 71,
       "pageFiles": [
         "static/index.html",
         "static/book/index.html",
@@ -79,6 +79,7 @@
         "static/book/chapters/chapter-independent-pairs.html",
         "static/book/chapters/chapter-internal-validity.html",
         "static/book/chapters/chapter-normal-approximation-proof.html",
+        "static/book/chapters/chapter-quality-assurance.html",
         "static/book/chapters/chapter-randomization-and-sampling.html",
         "static/book/chapters/chapter-randomization-precision.html",
         "static/book/chapters/chapter-understanding-sampling-designs-beyond-independence.html",
