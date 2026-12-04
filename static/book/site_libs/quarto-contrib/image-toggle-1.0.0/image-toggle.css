@@ -1,33 +1,33 @@
 /* image-toggle.css */
 
+/* Every frame occupies the same grid cell, so the stack is as tall as its
+   tallest frame whichever is active. Switching frames changes visibility only,
+   never layout, and happens instantly: a cross-fade doubles the elements that
+   stay put between frames. */
 .image-toggle-stack {
-  position: relative;
+  display: grid;
   width: 100%;
 }
 
 .image-toggle-cell {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  opacity: 0;
-  transition: opacity 0.3s ease-in-out;
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
   pointer-events: none;
-}
-
-.image-toggle-cell.active {
-  position: relative;
-  opacity: 1;
-  pointer-events: auto;
   display: flex;
   flex-direction: column;
 }
 
-.image-toggle-cell.active .cell {
+.image-toggle-cell.active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.image-toggle-cell .cell {
   order: 1;
 }
 
-.image-toggle-cell.active .poll-table {
+.image-toggle-cell .poll-table {
   order: 3;
 }
 
@@ -149,9 +149,13 @@
   padding: 0.4em 0 0.7em;
 }
 
-.image-toggle-sidebar .image-toggle-figure img {
+.image-toggle-sidebar .image-toggle-figure img,
+.image-toggle-sidebar .image-toggle-figure svg {
   max-width: 100%;
   height: auto;
+  /* A sticky figure taller than this leaves no room to read the steps. */
+  max-height: 55vh;
+  object-fit: contain;
 }
 
 .image-toggle-sidebar .image-toggle-steps > * {
@@ -236,4 +240,23 @@
 
 .substep strong {
   color: #333;
+}
+
+/* Pin layout: figure and steps share a stage that stays put while scrolling
+   flips the frames (JS sizes the runway and sets .pinned when the stage fits
+   the viewport). Upcoming steps are faint, not hidden, so the text still
+   reads straight through. */
+.image-toggle-sidebar.pinned .image-toggle-stage {
+  position: sticky;
+  top: 0;
+  background: var(--bs-body-bg, #fff);
+  padding-top: 0.4em;
+}
+
+.image-toggle-sidebar.pinned .image-toggle-figure {
+  position: static;
+}
+
+.image-toggle-sidebar.pinned .future-step {
+  opacity: 0.35;
 }

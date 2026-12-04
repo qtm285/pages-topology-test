@@ -2121,7 +2121,7 @@
     "page": 27
   },
   {
-    "title": "11  Getting Away from Bespoke Sampling Distributions** – Prediction, Inference, and Causality",
+    "title": "18  Power, Bias, and Coverage – Prediction, Inference, and Causality",
     "level": "chapter",
     "page": 28
   },
@@ -2132,694 +2132,798 @@
     "anchor": "toc-title"
   },
   {
-    "title": "Three Designs, Three Bespoke Calculations",
+    "title": "Revisiting the NSW Study",
+    "level": "section",
+    "page": 28,
+    "anchor": "revisiting-the-nsw-study"
+  },
+  {
+    "title": "Who Are These People?",
     "level": "subsection",
     "page": 28,
+    "anchor": "who-are-these-people"
+  },
+  {
+    "title": "What’s Random?",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "whats-random"
+  },
+  {
+    "title": "How Many Participants?",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "how-many-participants"
+  },
+  {
+    "title": "People Like Them",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "people-like-them"
+  },
+  {
+    "title": "Power Analysis",
+    "level": "section",
+    "page": 28,
+    "anchor": "power-analysis"
+  },
+  {
+    "title": "Detecting Success",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "detecting-success"
+  },
+  {
+    "title": "The Point of Power",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "the-point-of-power"
+  },
+  {
+    "title": "Power and Coverage",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "power-and-coverage"
+  },
+  {
+    "title": "Power Calculation",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "power-calculation"
+  },
+  {
+    "title": "Detecting Futility",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "detecting-futility"
+  },
+  {
+    "title": "The Power of Bias",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "the-power-of-bias"
+  },
+  {
+    "title": "Bad Comparisons",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "bad-comparisons"
+  },
+  {
+    "title": "Imperfect Comparisons",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "imperfect-comparisons"
+  },
+  {
+    "title": "The Bigger, the Worse",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "the-bigger-the-worse"
+  },
+  {
+    "title": "Calculating Coverage",
+    "level": "section",
+    "page": 28,
+    "anchor": "calculating-coverage"
+  },
+  {
+    "title": "Set Up",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "set-up"
+  },
+  {
+    "title": "Which Estimates Hit The Target?",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "which-estimates-hit-the-target"
+  },
+  {
+    "title": "A Standard Normal Area",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "a-standard-normal-area"
+  },
+  {
+    "title": "Summary and Generalization",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "summary-and-generalization"
+  },
+  {
+    "title": "Math Version",
+    "level": "subsubsection",
+    "page": 28,
+    "anchor": "math-version"
+  },
+  {
+    "title": "R Version",
+    "level": "subsubsection",
+    "page": 28,
+    "anchor": "r-version"
+  },
+  {
+    "title": "Examples",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "examples"
+  },
+  {
+    "title": "The Coverage Curve",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "the-coverage-curve"
+  },
+  {
+    "title": "Calculating Power",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "calculating-power"
+  },
+  {
+    "title": "Finding People Like Them",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "finding-people-like-them"
+  },
+  {
+    "title": "What If They Were Never Exactly Equal?",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "what-if-they-were-never-exactly-equal"
+  },
+  {
+    "title": "Appendix",
+    "level": "section",
+    "page": 28,
+    "anchor": "appendix"
+  },
+  {
+    "title": "The simulated populations",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "the-simulated-populations"
+  },
+  {
+    "title": "The n on both sides",
+    "level": "subsection",
+    "page": 28,
+    "anchor": "appendix-n-both-sides"
+  },
+  {
+    "title": "Differences in Means: Surveys and Experiments",
+    "level": "chapter",
+    "page": 29
+  },
+  {
+    "title": "Survey",
+    "level": "section",
+    "page": 29,
+    "anchor": "survey"
+  },
+  {
+    "title": "Our population and estimand",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "our-population-and-estimand"
+  },
+  {
+    "title": "Our survey design and estimator",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "our-survey-design-and-estimator"
+  },
+  {
+    "title": "Interval estimation",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "interval-estimation"
+  },
+  {
+    "title": "Unbiasedness",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "unbiasedness"
+  },
+  {
+    "title": "Could we calculate the width?",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "could-we-calculate-the-width"
+  },
+  {
+    "title": "How can we estimate this distribution more precisely?",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "how-can-we-estimate-this-distribution-more-precisely"
+  },
+  {
+    "title": "The sampling distribution for any population",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "the-sampling-distribution-for-any-population"
+  },
+  {
+    "title": "Can we always use this survey design?",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "can-we-always-use-this-survey-design"
+  },
+  {
+    "title": "Experiment",
+    "level": "section",
+    "page": 29,
+    "anchor": "experiment"
+  },
+  {
+    "title": "Our experiment",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "our-experiment"
+  },
+  {
+    "title": "Repeating the experiment",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "repeating-the-experiment"
+  },
+  {
+    "title": "Potential outcomes and treatment effects",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "potential-outcomes-and-treatment-effects"
+  },
+  {
+    "title": "Simulating the experiment",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "simulating-the-experiment"
+  },
+  {
+    "title": "The randomization distribution for any population",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "the-randomization-distribution-for-any-population"
+  },
+  {
+    "title": "Can we still get an interval estimate?",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "can-we-still-get-an-interval-estimate"
+  },
+  {
+    "title": "A pitfall",
+    "level": "subsection",
+    "page": 29,
+    "anchor": "a-pitfall"
+  },
+  {
+    "title": "Comparing Two Groups: Precision, Power and Allocation",
+    "level": "chapter",
+    "page": 30
+  },
+  {
+    "title": "Turnout in Georgia Before and After SB 202",
+    "level": "section",
+    "page": 30,
+    "anchor": "turnout-in-georgia-before-and-after-sb-202"
+  },
+  {
+    "title": "Sampling",
+    "level": "subsection",
+    "page": 30,
+    "anchor": "sampling"
+  },
+  {
+    "title": "Our Estimator",
+    "level": "subsection",
+    "page": 30,
+    "anchor": "our-estimator"
+  },
+  {
+    "title": "Survey design",
+    "level": "section",
+    "page": 30,
+    "anchor": "survey-design"
+  },
+  {
+    "title": "Power to detect success",
+    "level": "subsection",
+    "page": 30,
+    "anchor": "designing-the-survey"
+  },
+  {
+    "title": "Power Calculation",
+    "level": "subsection",
+    "page": 30,
+    "anchor": "power-calculation"
+  },
+  {
+    "title": "Exercise: How many calls?",
+    "level": "section",
+    "page": 30,
+    "anchor": "how-many-calls"
+  },
+  {
+    "title": "Exercise: How many calls?",
+    "level": "subsubsection",
+    "page": 30,
+    "anchor": "exercise-1-how-many-calls"
+  },
+  {
+    "title": "Solution: How many calls?",
+    "level": "subsubsection",
+    "page": 30,
+    "anchor": "solution-1-how-many-calls"
+  },
+  {
+    "title": "Exercise: Optimal Allocation",
+    "level": "section",
+    "page": 30,
+    "anchor": "exercise-optimal-allocation"
+  },
+  {
+    "title": "Exercise: Optimal allocation",
+    "level": "subsubsection",
+    "page": 30,
+    "anchor": "exercise-2-choosing-the-allocation"
+  },
+  {
+    "title": "Solution: Optimal share",
+    "level": "subsubsection",
+    "page": 30,
+    "anchor": "allocation-optimum"
+  },
+  {
+    "title": "Solution: Optimal call count",
+    "level": "subsubsection",
+    "page": 30,
+    "anchor": "allocation-price"
+  },
+  {
+    "title": "Why does splitting evenly cost so little?",
+    "level": "subsection",
+    "page": 30,
+    "anchor": "allocation-even-precision"
+  },
+  {
+    "title": "When shouldn’t we use even allocation?",
+    "level": "subsection",
+    "page": 30,
+    "anchor": "when-shouldnt-we-use-even-allocation"
+  },
+  {
+    "title": "11  Getting Away from Bespoke Sampling Distributions** – Prediction, Inference, and Causality",
+    "level": "chapter",
+    "page": 31
+  },
+  {
+    "title": "Table of contents",
+    "level": "subsection",
+    "page": 31,
+    "anchor": "toc-title"
+  },
+  {
+    "title": "Three Designs, Three Bespoke Calculations",
+    "level": "subsection",
+    "page": 31,
     "anchor": "three-designs-three-bespoke-calculations"
   },
   {
     "title": "The population.",
     "level": "subsubsection",
-    "page": 28,
+    "page": 31,
     "anchor": "the-population."
   },
   {
     "title": "Summarizing Location and Spread",
     "level": "subsection",
-    "page": 28,
+    "page": 31,
     "anchor": "location-and-spread"
   },
   {
     "title": "Expectation and Location",
     "level": "subsubsection",
-    "page": 28,
+    "page": 31,
     "anchor": "expectation"
   },
   {
     "title": "Linearity: Expectations Add",
     "level": "subsubsection",
-    "page": 28,
+    "page": 31,
     "anchor": "linearity"
   },
   {
     "title": "Why the Sample Mean Is Unbiased",
     "level": "subsubsection",
-    "page": 28,
+    "page": 31,
     "anchor": "the-sample-means-location"
   },
   {
     "title": "Spread: Averaging Squared Distances",
     "level": "subsubsection",
-    "page": 28,
+    "page": 31,
     "anchor": "spread-and-centered-variables"
   },
   {
     "title": "What’s so good about variance?",
     "level": "subsection",
-    "page": 28,
+    "page": 31,
     "anchor": "variance-uses-pairs"
   },
   {
     "title": "Squaring Sums",
     "level": "subsubsection",
-    "page": 28,
+    "page": 31,
     "anchor": "sec-rvm-squaring-sums"
   },
   {
     "title": "How Dependence Affects the Sample Mean’s Variance",
     "level": "subsubsection",
-    "page": 28,
+    "page": 31,
     "anchor": "the-spread-of-the-sample-mean"
   },
   {
     "title": "Responses That Aren’t Zero or One",
     "level": "subsection",
-    "page": 28,
+    "page": 31,
     "anchor": "sec-nonbinary-responses"
   },
   {
     "title": "Comparing Sample Sizes",
     "level": "subsection",
-    "page": 28,
+    "page": 31,
     "anchor": "sample-size-comparison"
   },
   {
     "title": "Design problems",
     "level": "subsection",
-    "page": 28,
+    "page": 31,
     "anchor": "adding-an-observation-can-increase-variance"
   },
   {
     "title": "Practice",
     "level": "subsection",
-    "page": 28,
+    "page": 31,
     "anchor": "sec-moment-calculations"
   },
   {
     "title": "Appendix: Independence as a Property of Expectations",
     "level": "subsection",
-    "page": 28,
+    "page": 31,
     "anchor": "sec-independence-expectations"
   },
   {
-    "title": "12  Understanding Sampling Designs Beyond Independence** – Prediction, Inference, and Causality",
-    "level": "chapter",
-    "page": 29
-  },
-  {
-    "title": "Table of contents",
-    "level": "subsection",
-    "page": 29,
-    "anchor": "toc-title"
-  },
-  {
-    "title": "Returning to the Three Sampling Designs",
-    "level": "subsection",
-    "page": 29,
-    "anchor": "returning-to-the-three-sampling-designs"
-  },
-  {
-    "title": "The population.",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "the-population."
-  },
-  {
-    "title": "Same Composition, Different Arrangements",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "same-composition-different-arrangements"
-  },
-  {
-    "title": "From Call Sequences to Sampling Distributions",
-    "level": "subsection",
-    "page": 29,
-    "anchor": "sec-marginalization"
-  },
-  {
-    "title": "Two Calls",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "two-calls"
-  },
-  {
-    "title": "Changing the Population",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "changing-the-population"
-  },
-  {
-    "title": "Optional: Three Calls",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "optional-three-calls"
-  },
-  {
-    "title": "Keeping Fewer Calls",
-    "level": "subsection",
-    "page": 29,
-    "anchor": "joints-and-margins"
-  },
-  {
-    "title": "One-call margins",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "one-call-margins"
-  },
-  {
-    "title": "Two-call margins",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "two-call-margins"
-  },
-  {
-    "title": "Independence Lets Us Recover the Joint from Its Margins",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "can-we-recover-the-joint-from-its-margins"
-  },
-  {
-    "title": "What the Sampling Design Guarantees",
-    "level": "subsection",
-    "page": 29,
-    "anchor": "what-the-sampling-design-tells-us"
-  },
-  {
-    "title": "Uniform individual calls",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "uniform-individual-calls"
-  },
-  {
-    "title": "Exchangeability",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "exchangeability"
-  },
-  {
-    "title": "Independence",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "independence"
-  },
-  {
-    "title": "Calculating the Variance Under Dependent Sampling",
-    "level": "subsection",
-    "page": 29,
-    "anchor": "dependent-sampling-variance"
-  },
-  {
-    "title": "Practical Exchangeable Designs",
-    "level": "subsection",
-    "page": 29,
-    "anchor": "practical-exchangeable-designs"
-  },
-  {
-    "title": "One Block Leaves Between-Block Variation",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "the-bumps-are-an-exchangeable-sample-mean"
-  },
-  {
-    "title": "Averaging Across Blocks",
-    "level": "subsubsection",
-    "page": 29,
-    "anchor": "sampling-more-blocks"
-  },
-  {
-    "title": "Differences in Means: Surveys and Experiments",
-    "level": "chapter",
-    "page": 30
-  },
-  {
-    "title": "Survey",
-    "level": "section",
-    "page": 30,
-    "anchor": "survey",
-    "line": 14
-  },
-  {
-    "title": "Our population and estimand",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "our-population-and-estimand",
-    "line": 16
-  },
-  {
-    "title": "Our survey design and estimator",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "our-survey-design-and-estimator",
-    "line": 246
-  },
-  {
-    "title": "Interval estimation",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "interval-estimation",
-    "line": 277
-  },
-  {
-    "title": "Unbiasedness",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "unbiasedness",
-    "line": 388
-  },
-  {
-    "title": "Could we calculate the width?",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "could-we-calculate-the-width",
-    "line": 416
-  },
-  {
-    "title": "How can we estimate this distribution more precisely?",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "how-can-we-estimate-this-distribution-more-precisely",
-    "line": 452
-  },
-  {
-    "title": "The sampling distribution for any population",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "the-sampling-distribution-for-any-population",
-    "line": 484
-  },
-  {
-    "title": "Can we always use this survey design?",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "can-we-always-use-this-survey-design",
-    "line": 505
-  },
-  {
-    "title": "Experiment",
-    "level": "section",
-    "page": 30,
-    "anchor": "experiment",
-    "line": 526
-  },
-  {
-    "title": "Our experiment",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "our-experiment",
-    "line": 528
-  },
-  {
-    "title": "Repeating the experiment",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "repeating-the-experiment",
-    "line": 585
-  },
-  {
-    "title": "Potential outcomes and treatment effects",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "potential-outcomes-and-treatment-effects",
-    "line": 634
-  },
-  {
-    "title": "Simulating the experiment",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "simulating-the-experiment",
-    "line": 762
-  },
-  {
-    "title": "The randomization distribution for any population",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "the-randomization-distribution-for-any-population",
-    "line": 835
-  },
-  {
-    "title": "Can we still get an interval estimate?",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "can-we-still-get-an-interval-estimate",
-    "line": 853
-  },
-  {
-    "title": "A pitfall",
-    "level": "subsection",
-    "page": 30,
-    "anchor": "a-pitfall",
-    "line": 880
-  },
-  {
-    "title": "Power, Bias, and Coverage",
-    "level": "chapter",
-    "page": 31
-  },
-  {
-    "title": "Revisiting the NSW Study",
-    "level": "section",
-    "page": 31,
-    "anchor": "revisiting-the-nsw-study",
-    "line": 6
-  },
-  {
-    "title": "Who Are These People?",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "who-are-these-people",
-    "line": 8
-  },
-  {
-    "title": "What’s Random?",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "whats-random",
-    "line": 139
-  },
-  {
-    "title": "How Many Participants?",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "how-many-participants",
-    "line": 235
-  },
-  {
-    "title": "People Like Them",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "people-like-them",
-    "line": 315
-  },
-  {
-    "title": "Power Analysis",
-    "level": "section",
-    "page": 31,
-    "anchor": "power-analysis",
-    "line": 388
-  },
-  {
-    "title": "Detecting Success",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "detecting-success",
-    "line": 390
-  },
-  {
-    "title": "The Point of Power",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "the-point-of-power",
-    "line": 671
-  },
-  {
-    "title": "Power Calculation",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "power-calculation",
-    "line": 816
-  },
-  {
-    "title": "Detecting Futility",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "detecting-futility",
-    "line": 1010
-  },
-  {
-    "title": "The Power of Bias",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "the-power-of-bias",
-    "line": 1057
-  },
-  {
-    "title": "Bad Comparisons",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "bad-comparisons",
-    "line": 1127
-  },
-  {
-    "title": "Imperfect Comparisons",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "imperfect-comparisons",
-    "line": 1329
-  },
-  {
-    "title": "The Bigger, the Worse",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "the-bigger-the-worse",
-    "line": 1357
-  },
-  {
-    "title": "Calculating Coverage",
-    "level": "section",
-    "page": 31,
-    "anchor": "calculating-coverage",
-    "line": 1534
-  },
-  {
-    "title": "Set Up",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "set-up",
-    "line": 1540
-  },
-  {
-    "title": "Which Estimates Hit The Target?",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "which-estimates-hit-the-target",
-    "line": 1587
-  },
-  {
-    "title": "A Standard Normal Area",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "a-standard-normal-area",
-    "line": 1611
-  },
-  {
-    "title": "Summary and Generalization",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "summary-and-generalization",
-    "line": 1653
-  },
-  {
-    "title": "Math Version",
-    "level": "subsubsection",
-    "page": 31,
-    "anchor": "math-version",
-    "line": 1686
-  },
-  {
-    "title": "R Version",
-    "level": "subsubsection",
-    "page": 31,
-    "anchor": "r-version",
-    "line": 1699
-  },
-  {
-    "title": "Examples",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "examples",
-    "line": 1708
-  },
-  {
-    "title": "The Coverage Curve",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "the-coverage-curve",
-    "line": 1900
-  },
-  {
-    "title": "Calculating Power",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "calculating-power",
-    "line": 1920
-  },
-  {
-    "title": "Finding People Like Them",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "finding-people-like-them",
-    "line": 1958
-  },
-  {
-    "title": "What If They Were Never Exactly Equal?",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "what-if-they-were-never-exactly-equal",
-    "line": 2004
-  },
-  {
-    "title": "Appendix",
-    "level": "section",
-    "page": 31,
-    "anchor": "appendix",
-    "line": 2030
-  },
-  {
-    "title": "The simulated populations",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "the-simulated-populations",
-    "line": 2034
-  },
-  {
-    "title": "The n on both sides",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "appendix-n-both-sides",
-    "line": 2137
-  },
-  {
-    "title": "Footnotes",
-    "level": "subsection",
-    "page": 31,
-    "anchor": "footnotes"
-  },
-  {
-    "title": "Calibrating Interval Estimates using the Bootstrap",
+    "title": "The Math of Independent Pairs",
     "level": "chapter",
     "page": 32
   },
   {
-    "title": "Review",
+    "title": "Random Mechanisms",
     "level": "section",
     "page": 32,
-    "anchor": "review"
+    "anchor": "random-mechanisms"
   },
   {
-    "title": "Point and Interval Estimation",
+    "title": "Imagining Something That Isn’t There",
     "level": "subsection",
     "page": 32,
-    "anchor": "point-and-interval-estimation"
+    "anchor": "imagining-something-that-isnt-there"
   },
   {
-    "title": "Calibration of Interval Estimates",
+    "title": "Michigan: The Ideal Case",
     "level": "subsection",
     "page": 32,
-    "anchor": "calibration-of-interval-estimates"
+    "anchor": "michigan-the-ideal-case"
   },
   {
-    "title": "A Parametric Estimate of the Sampling Distribution",
+    "title": "Imagining Sampling: NSW",
     "level": "subsection",
     "page": 32,
-    "anchor": "a-parametric-estimate-of-the-sampling-distribution"
+    "anchor": "imagining-sampling-nsw"
   },
   {
-    "title": "Sampling without Replacement",
+    "title": "Imagining Randomization: Georgia",
     "level": "subsection",
     "page": 32,
-    "anchor": "sampling-without-replacement"
+    "anchor": "imagining-randomization-georgia"
   },
   {
-    "title": "An Exercise",
+    "title": "Imagining Randomization More Easily: California",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "imagining-randomization-more-easily-california"
+  },
+  {
+    "title": "Conditioning",
     "level": "section",
     "page": 32,
-    "anchor": "an-exercise"
+    "anchor": "expectations"
   },
   {
-    "title": "A Survey",
+    "title": "Subpopulations and Two-Stage Sampling",
     "level": "subsection",
     "page": 32,
-    "anchor": "a-survey"
+    "anchor": "subpopulations-and-two-stage-sampling"
   },
   {
-    "title": "Our Sample",
+    "title": "Conditional Probability",
     "level": "subsection",
     "page": 32,
-    "anchor": "our-sample"
+    "anchor": "conditional-probability-and-expectation"
   },
   {
-    "title": "One Bootstrap Sample",
+    "title": "Conditional Expectation and Variance",
     "level": "subsection",
     "page": 32,
-    "anchor": "one-bootstrap-sample"
+    "anchor": "conditional-expectation-and-variance"
   },
   {
-    "title": "Simulating a Few More Draws",
+    "title": "Two Things to Distinguish",
     "level": "subsection",
     "page": 32,
-    "anchor": "simulating-a-few-more-draws"
+    "anchor": "two-things-to-distinguish"
   },
   {
-    "title": "Our Tally",
+    "title": "Another Two",
     "level": "subsection",
     "page": 32,
-    "anchor": "our-tally"
+    "anchor": "another-two"
   },
   {
-    "title": "Compared to the Binomial Estimate",
+    "title": "🔧 The ‘When’ Rule",
     "level": "subsection",
     "page": 32,
-    "anchor": "compared-to-the-binomial-estimate"
+    "anchor": "sec-when-rule"
   },
   {
-    "title": "The Bootstrap",
+    "title": "🔧 Conditioning on Something Independent",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "sec-independent-conditioning"
+  },
+  {
+    "title": "🔧 Linearity",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "sec-linearity"
+  },
+  {
+    "title": "Identification",
     "level": "section",
     "page": 32,
-    "anchor": "the-bootstrap"
+    "anchor": "identification"
   },
   {
-    "title": "The Bootstrap Interpretation in Our Turnout Poll",
+    "title": "What If Every Michigan Household Got the Letter?",
     "level": "subsection",
     "page": 32,
-    "anchor": "the-bootstrap-interpretation-in-our-turnout-poll"
+    "anchor": "two-estimands-in-michigan"
   },
   {
-    "title": "Bootstrapping",
+    "title": "Identification in Michigan",
     "level": "subsection",
     "page": 32,
-    "anchor": "bootstrapping"
+    "anchor": "identification-in-michigan"
   },
   {
-    "title": "The Bootstrap is Nonparametric",
+    "title": "Causality in California?",
     "level": "subsection",
     "page": 32,
-    "anchor": "the-bootstrap-is-nonparametric"
+    "anchor": "california"
   },
   {
-    "title": "Beyond Binary Responses",
+    "title": "Bias and Variance",
     "level": "section",
     "page": 32,
-    "anchor": "beyond-binary-responses"
+    "anchor": "location"
   },
   {
-    "title": "Vote History",
+    "title": "Two Stories, One Estimation Problem",
     "level": "subsection",
     "page": 32,
-    "anchor": "vote-history"
+    "anchor": "a-new-model-for-sampling-pairs"
   },
   {
-    "title": "No Parametric Form This Time",
+    "title": "🔧 Preflipping Is Stratified Sampling",
     "level": "subsection",
     "page": 32,
-    "anchor": "no-parametric-form-this-time"
+    "anchor": "sec-conditional-independence"
   },
   {
-    "title": "The Sampling Distribution of Average Vote History",
+    "title": "Conditional Bias and Variance",
     "level": "subsection",
     "page": 32,
-    "anchor": "the-sampling-distribution-of-average-vote-history"
+    "anchor": "conditional-from-stratified"
   },
   {
-    "title": "The Bootstrap Sampling Distribution of Average Vote History",
-    "level": "subsection",
+    "title": "Unconditioning",
+    "level": "section",
     "page": 32,
-    "anchor": "the-bootstrap-sampling-distribution-of-average-vote-history"
+    "anchor": "unconditioning"
   },
   {
-    "title": "But We Can’t Argue That It Should",
+    "title": "From Conditional to Unconditional",
     "level": "subsection",
     "page": 32,
-    "anchor": "but-we-cant-argue-that-it-should"
+    "anchor": "from-conditional-to-unconditional"
+  },
+  {
+    "title": "🔧 The Law of Iterated Expectations",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "the-law-of-iterated-expectations"
+  },
+  {
+    "title": "Iterated Expectations with Unequal Group Sizes",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "unequal-group-sizes"
+  },
+  {
+    "title": "🔧 Iterated Expectations: California",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "the-law-of-iterated-expectations-california"
+  },
+  {
+    "title": "Exercise: Reading the California plot",
+    "level": "subsubsection",
+    "page": 32,
+    "anchor": "a-plot-reading-exercise"
+  },
+  {
+    "title": "Spread Within and Between Groups",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "spread-within-and-between-groups"
+  },
+  {
+    "title": "🔧 The Law of Total Variance",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "sec-total-variance"
+  },
+  {
+    "title": "Check your understanding",
+    "level": "subsubsection",
+    "page": 32,
+    "anchor": "check-your-understanding"
+  },
+  {
+    "title": "Is It Unbiased Unconditionally?",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "is-it-unbiased-unconditionally"
+  },
+  {
+    "title": "The Variance of the Subsample Mean",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "the-variance-of-the-subsample-mean"
+  },
+  {
+    "title": "Compared With Complete Randomization",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "compared-with-complete-randomization"
+  },
+  {
+    "title": "Estimating Variance: What We Don’t Know ★",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "sec-estimating-variance"
+  },
+  {
+    "title": "Estimating the Variance: Plugging In ★",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "estimating-the-variance-plugging-in"
+  },
+  {
+    "title": "Appendix: Direct Calculations",
+    "level": "section",
+    "page": 32,
+    "anchor": "calculation-from-class"
+  },
+  {
+    "title": "🔧 Each Pair Is Independent of the Other Labels",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "sec-independent-pairs"
+  },
+  {
+    "title": "Irrelevance of independent conditioning variables",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "sec-irrelevance"
+  },
+  {
+    "title": "🔧 The Indicator Trick ★",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "sec-indicator-trick"
+  },
+  {
+    "title": "🔧 The Law of Iterated Iterated Expectations3 ★",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "sec-iterated-iterated"
+  },
+  {
+    "title": "🔧 Factoring Conditional Expectations",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "sec-conditional-factorization"
+  },
+  {
+    "title": "A Subsample Mean is Conditionally Unbiased",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "direct-unbiasedness-proof"
+  },
+  {
+    "title": "The Expanded Variance Calculation",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "expanded-variance-calculation"
+  },
+  {
+    "title": "Step 1. Total Variance",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "expanded-total-variance"
+  },
+  {
+    "title": "Step 2. Centering and Squaring",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "expanded-centering"
+  },
+  {
+    "title": "Step 3. Taking Expectations Term-by-Term",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "step-3.-taking-expectations-term-by-term"
+  },
+  {
+    "title": "Squared Terms (i=j)",
+    "level": "subsubsection",
+    "page": 32,
+    "anchor": "squared-terms-ij"
+  },
+  {
+    "title": "Cross-Terms (i\\neq j)",
+    "level": "subsubsection",
+    "page": 32,
+    "anchor": "cross-terms-ineq-j"
+  },
+  {
+    "title": "Step 4. Putting the Pieces Together",
+    "level": "subsection",
+    "page": 32,
+    "anchor": "step-4.-putting-the-pieces-together"
   },
   {
     "title": "Footnotes",
@@ -2828,279 +2932,201 @@
     "anchor": "footnotes"
   },
   {
-    "title": "Calibrating Interval Estimates with Binary Observations",
+    "title": "Internal Validity",
     "level": "chapter",
     "page": 33
   },
   {
-    "title": "Sampling and Calibration Review",
+    "title": "Comparing Like with Like",
     "level": "section",
     "page": 33,
-    "anchor": "sampling-and-calibration-review"
+    "anchor": "cornfield-revisited"
   },
   {
-    "title": "Before the Election",
+    "title": "Good Evidence",
     "level": "subsection",
     "page": 33,
-    "anchor": "before-the-election"
+    "anchor": "good-evidence"
   },
   {
-    "title": "Your Sample",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "your-sample"
-  },
-  {
-    "title": "The Population",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "the-population"
-  },
-  {
-    "title": "After the Election",
+    "title": "Internal Validity Fails",
     "level": "subsection",
     "page": 33,
-    "anchor": "after-the-election"
+    "anchor": "internal-validity-fails"
   },
   {
-    "title": "Your Sample",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "your-sample-1"
-  },
-  {
-    "title": "The Population",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "the-population-1"
-  },
-  {
-    "title": "The Competition",
+    "title": "Where It Worked and Where It Failed",
     "level": "subsection",
     "page": 33,
-    "anchor": "the-competition"
+    "anchor": "where-it-worked-and-where-it-failed"
   },
   {
-    "title": "Calibration using the Sampling Distribution",
+    "title": "Prevalence Ratios and Risk Ratios",
     "level": "subsection",
     "page": 33,
-    "anchor": "calibration-using-the-sampling-distribution"
+    "anchor": "prevalence-ratios-and-risk-ratios"
   },
   {
-    "title": "Question",
+    "title": "What We Have to Explain Away",
     "level": "subsection",
     "page": 33,
-    "anchor": "question"
+    "anchor": "what-we-have-to-explain-away"
   },
   {
-    "title": "Calibration in Reality",
-    "level": "subsection",
-    "page": 33,
-    "anchor": "calibration-in-reality"
-  },
-  {
-    "title": "Probability Review",
+    "title": "The Smoking Section",
     "level": "section",
     "page": 33,
-    "anchor": "probability-review"
+    "anchor": "the-smoking-section"
   },
   {
-    "title": "Warm-up: Card Probabilities",
+    "title": "What Tobacco Companies Were Up Against",
     "level": "subsection",
     "page": 33,
-    "anchor": "warm-up-card-probabilities"
+    "anchor": "what-tobacco-faced"
   },
   {
-    "title": "Two Cards with Replacement",
+    "title": "How Did They Explain It?",
     "level": "subsection",
     "page": 33,
-    "anchor": "two-cards-with-replacement"
+    "anchor": "plan-b"
   },
   {
-    "title": "Thinking about Marginalization",
+    "title": "Cornfield’s Rebuttal",
     "level": "subsection",
     "page": 33,
-    "anchor": "thinking-about-marginalization"
+    "anchor": "cornfield-bound-b"
   },
   {
-    "title": "Starting Simple",
+    "title": "Sensitivity Intervals for Smoking",
     "level": "subsection",
     "page": 33,
-    "anchor": "starting-simple"
+    "anchor": "sensitivity-intervals-for-smoking"
   },
   {
-    "title": "Finding the Distribution of \\(Y_1\\) in a Small Population",
+    "title": "Think About It",
     "level": "subsection",
     "page": 33,
-    "anchor": "finding-the-distribution-of-y_1-in-a-small-population"
+    "anchor": "can-we-explain-away-nsw"
   },
   {
-    "title": "Generalizing to Larger Populations",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "generalizing-to-larger-populations"
-  },
-  {
-    "title": "Finding the Distribution of \\(Y_1\\) in a Large Population",
-    "level": "subsection",
-    "page": 33,
-    "anchor": "finding-the-distribution-of-y_1-in-a-large-population"
-  },
-  {
-    "title": "The Population",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "the-population-2"
-  },
-  {
-    "title": "The Joint",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "the-joint"
-  },
-  {
-    "title": "The Marginal",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "the-marginal"
-  },
-  {
-    "title": "Generalizing to Larger Populations",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "generalizing-to-larger-populations-1"
-  },
-  {
-    "title": "Exercise: Two Calls to A Small Population",
-    "level": "subsection",
-    "page": 33,
-    "anchor": "sec-two-calls-to-small"
-  },
-  {
-    "title": "From Sampling to Coin Flip Sums: Two Responses",
-    "level": "subsection",
-    "page": 33,
-    "anchor": "sec-sampling-to-sums-two"
-  },
-  {
-    "title": "The Joint",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "the-joint-1"
-  },
-  {
-    "title": "Partially Marginalized",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "partially-marginalized"
-  },
-  {
-    "title": "Fully Marginalized",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "fully-marginalized"
-  },
-  {
-    "title": "From Sampling to Coin Flip Sums: \\(n\\) Responses.",
-    "level": "subsection",
-    "page": 33,
-    "anchor": "from-sampling-to-coin-flip-sums-n-responses."
-  },
-  {
-    "title": "Partially Marginalized",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "partially-marginalized-1"
-  },
-  {
-    "title": "The Binomial Distribution",
-    "level": "subsection",
-    "page": 33,
-    "anchor": "the-binomial-distribution"
-  },
-  {
-    "title": "Payoff",
-    "level": "subsection",
-    "page": 33,
-    "anchor": "payoff"
-  },
-  {
-    "title": "Sampling without Replacement",
+    "title": "Amplification",
     "level": "section",
     "page": 33,
-    "anchor": "sampling-without-replacement"
+    "anchor": "amplification"
   },
   {
-    "title": "Warm-up: Card Probabilities without Replacement",
+    "title": "How Common and How Dangerous",
     "level": "subsection",
     "page": 33,
-    "anchor": "warm-up-card-probabilities-without-replacement"
+    "anchor": "amplified-b"
   },
   {
-    "title": "The Pattern",
+    "title": "Why the Sharpened Bound Holds",
     "level": "subsection",
     "page": 33,
-    "anchor": "the-pattern"
+    "anchor": "why-the-sharpened-bound-holds"
   },
   {
-    "title": "Marginalization",
+    "title": "Sharpening Cornfield’s Bound",
     "level": "subsection",
     "page": 33,
-    "anchor": "marginalization"
+    "anchor": "recap-cornfield-b"
   },
   {
-    "title": "Partially Marginalized",
-    "level": "subsubsection",
-    "page": 33,
-    "anchor": "partially-marginalized-2"
-  },
-  {
-    "title": "The Hypergeometric Distribution",
+    "title": "Which Trait Explains the CPS Gap?",
     "level": "subsection",
     "page": 33,
-    "anchor": "the-hypergeometric-distribution"
+    "anchor": "which-nsw-gap-survives"
   },
   {
-    "title": "Calibration using the Binomial Distribution",
+    "title": "Hot Flashes",
     "level": "section",
     "page": 33,
-    "anchor": "calibration-using-the-binomial-distribution"
+    "anchor": "nonresponse"
   },
   {
-    "title": "Looking Back on Your Success",
+    "title": "Why Doctors Ran a Trial",
     "level": "subsection",
     "page": 33,
-    "anchor": "looking-back-on-your-success"
+    "anchor": "ci-under-confounding"
   },
   {
-    "title": "Calibration Comparison",
+    "title": "Why Little Nonresponse Is Enough",
     "level": "subsection",
     "page": 33,
-    "anchor": "calibration-comparison"
+    "anchor": "why-little-nonresponse-is-enough"
   },
   {
-    "title": "Our Competitors’ Calibration",
+    "title": "Stopping Pills in the WHI",
     "level": "subsection",
     "page": 33,
-    "anchor": "our-competitors-calibration"
+    "anchor": "whi-stopping"
   },
   {
-    "title": "All of Our Competitors",
+    "title": "Nonresponse Sharpener",
     "level": "subsection",
     "page": 33,
-    "anchor": "all-of-our-competitors"
+    "anchor": "nc1-app"
   },
   {
-    "title": "Why Does it Work?",
-    "level": "subsection",
+    "title": "Appendix",
+    "level": "section",
     "page": 33,
-    "anchor": "why-does-it-work"
+    "anchor": "appendix"
   },
   {
-    "title": "The Estimate Works. Why Does it Work?",
+    "title": "Live Sensitivity Calculator",
     "level": "subsection",
     "page": 33,
-    "anchor": "the-estimate-works.-why-does-it-work"
+    "anchor": "sensitivity-webr"
+  },
+  {
+    "title": "Cornfield’s Balance Table",
+    "level": "subsection",
+    "page": 33,
+    "anchor": "hunt-internal"
+  },
+  {
+    "title": "Patching the Hypothesis",
+    "level": "subsection",
+    "page": 33,
+    "anchor": "hunt-patches"
+  },
+  {
+    "title": "The Lung Health Study",
+    "level": "subsection",
+    "page": 33,
+    "anchor": "encouragement"
+  },
+  {
+    "title": "Intent to Treat",
+    "level": "subsection",
+    "page": 33,
+    "anchor": "encouragement-itt"
+  },
+  {
+    "title": "How Effective Was the Encouragement?",
+    "level": "subsection",
+    "page": 33,
+    "anchor": "encouragement-compliance"
+  },
+  {
+    "title": "From the Offer to Quitting",
+    "level": "subsection",
+    "page": 33,
+    "anchor": "encouragement-iv"
+  },
+  {
+    "title": "Two Kinds of Power",
+    "level": "subsection",
+    "page": 33,
+    "anchor": "iv-two-powers"
+  },
+  {
+    "title": "Live IV Simulator",
+    "level": "subsection",
+    "page": 33,
+    "anchor": "iv-webr"
   },
   {
     "title": "Footnotes",
@@ -3117,3167 +3143,5477 @@
     "title": "Tools",
     "level": "section",
     "page": 34,
+    "anchor": "tools"
+  },
+  {
+    "title": "Integration by parts",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "integration-by-parts"
+  },
+  {
+    "title": "Standardization",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "standardization"
+  },
+  {
+    "title": "Swapping in independent copies",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "tools-swapping-in-independent-copies"
+  },
+  {
+    "title": "Bounding a product by cubes",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "tools-product-by-cubes"
+  },
+  {
+    "title": "Taylor approximation",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "tools-taylor-approximation"
+  },
+  {
+    "title": "The normal is universal",
+    "level": "section",
+    "page": 34,
+    "anchor": "the-normal-is-universal"
+  },
+  {
+    "title": "The normal is stable",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "the-normal-is-stable"
+  },
+  {
+    "title": "Averaging makes things normal",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "different-starting-distributions-approach-the-same-shape"
+  },
+  {
+    "title": "How we’ll show this",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "how-well-show-this"
+  },
+  {
+    "title": "Wishful thinking: a strategy",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "wishful-thinking-a-strategy"
+  },
+  {
+    "title": "Characterization: The normal has a signature",
+    "level": "section",
+    "page": 34,
+    "anchor": "characterization-the-normal-has-a-signature"
+  },
+  {
+    "title": "What is its signature?",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "what-is-its-signature"
+  },
+  {
+    "title": "Only the normal has this signature",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "only-the-normal-has-this-signature"
+  },
+  {
+    "title": "Solving the signature equation",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "solving-the-signature-equation"
+  },
+  {
+    "title": "Approximation: Sums almost have the normal signature",
+    "level": "section",
+    "page": 34,
+    "anchor": "approximation-sums-almost-have-the-normal-signature"
+  },
+  {
+    "title": "Here’s the phenomenon we’re going to explain",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "the-opening-examples-approach-the-normal-in-shape-and-signature"
+  },
+  {
+    "title": "Linearizing around Zero",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "linearization-and-the-normal-signature"
+  },
+  {
+    "title": "The calculation",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "after-averaging-the-linear-approximation-gives-the-signature-exactly"
+  },
+  {
+    "title": "Bounding the remainder",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "if-every-piece-is-small-so-is-the-error"
+  },
+  {
+    "title": "Continuity: If signatures are close, so are distributions",
+    "level": "section",
+    "page": 34,
+    "anchor": "continuity-if-signatures-are-close-so-are-distributions"
+  },
+  {
+    "title": "The bound",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "the-bound-well-show"
+  },
+  {
+    "title": "Why it holds",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "for-any-allowed-h-the-normals-signature-can-compare-its-two-averages"
+  },
+  {
+    "title": "Why this distance?",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "what-counts-as-close-depends-on-which-averages"
+  },
+  {
+    "title": "Visualizing our distance",
+    "level": "subsection",
+    "page": 34,
+    "anchor": "distance-characterization"
+  },
+  {
+    "title": "Summary",
+    "level": "section",
+    "page": 34,
+    "anchor": "summary"
+  },
+  {
+    "title": "Randomization and Sampling",
+    "level": "chapter",
+    "page": 35
+  },
+  {
+    "title": "What Ordinary Sampling Is",
+    "level": "section",
+    "page": 35,
+    "anchor": "what-ordinary-sampling-is"
+  },
+  {
+    "title": "What Ordinary Sampling Is",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "what-ordinary-sampling-is-1"
+  },
+  {
+    "title": "We Could Have Done This in Our Turnout Poll",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "we-could-have-done-this-in-our-turnout-poll"
+  },
+  {
+    "title": "It Wouldn’t Have Made a Difference",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "it-wouldnt-have-made-a-difference"
+  },
+  {
+    "title": "The Caveat in Small Samples",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "the-caveat-small-samples-small-populations"
+  },
+  {
+    "title": "Ordinary Sampling and Potential Outcomes",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "ordinary-sampling-in-two-stages"
+  },
+  {
+    "title": "Why We’re Talking About It",
+    "level": "section",
+    "page": 35,
+    "anchor": "why-so-much"
+  },
+  {
+    "title": "Imagining Something That Isn’t There",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "imagining-something-that-isnt-there"
+  },
+  {
+    "title": "We Have to Flip Coins to Get Independence",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "coin-flip-randomization"
+  },
+  {
+    "title": "The Same Probability Model",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "exactly-the-same-probability-model"
+  },
+  {
+    "title": "Activity: Treatment and Judging Chocolates",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "activity-treatment-and-judging-chocolates"
+  },
+  {
+    "title": "One Conceptual Caveat",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "one-conceptual-caveat"
+  },
+  {
+    "title": "What Observations Tell Us",
+    "level": "section",
+    "page": 35,
+    "anchor": "what-observations-tell-us"
+  },
+  {
+    "title": "Asking Your Neighbor",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "asking-your-neighbor"
+  },
+  {
+    "title": "The Same Distribution",
+    "level": "section",
+    "page": 35,
+    "anchor": "the-same-distribution"
+  },
+  {
+    "title": "What Population Are We Sampling?",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "what-population-are-we-sampling"
+  },
+  {
+    "title": "We Observe Independent Pairs",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "we-observe-independent-pairs"
+  },
+  {
+    "title": "Why Does This Matter?",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "why-does-this-matter"
+  },
+  {
+    "title": "How the Models Fit Together",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "the-picture"
+  },
+  {
+    "title": "Footnotes",
+    "level": "subsection",
+    "page": 35,
+    "anchor": "footnotes"
+  },
+  {
+    "title": "Randomization: Precision and Power",
+    "level": "chapter",
+    "page": 36
+  },
+  {
+    "title": "Revisiting the NSW Study",
+    "level": "section",
+    "page": 36,
+    "anchor": "revisiting-the-nsw-study"
+  },
+  {
+    "title": "Our Last Analysis",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "our-last-analysis"
+  },
+  {
+    "title": "Their Peers?",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "their-peers"
+  },
+  {
+    "title": "They Did It Right",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "they-did-it-right"
+  },
+  {
+    "title": "To an Extent",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "to-an-extent"
+  },
+  {
+    "title": "Review: Randomization",
+    "level": "section",
+    "page": 36,
+    "anchor": "review-randomization"
+  },
+  {
+    "title": "Where Thursday Left Us",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "where-thursday-left-us"
+  },
+  {
+    "title": "Power Needs a Standard Error",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "power-needs-a-standard-error"
+  },
+  {
+    "title": "What Might Have Happened?",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "what-might-have-happened"
+  },
+  {
+    "title": "Exercise: CausalDoku again",
+    "level": "subsubsection",
+    "page": 36,
+    "anchor": "exercise-what-might-have-happened"
+  },
+  {
+    "title": "Solution: Three completions",
+    "level": "subsubsection",
+    "page": 36,
+    "anchor": "solution"
+  },
+  {
+    "title": "Doing the Calculation",
+    "level": "section",
+    "page": 36,
+    "anchor": "doing-the-calculation"
+  },
+  {
+    "title": "Squaring the Error",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "squaring-the-error"
+  },
+  {
+    "title": "Centering",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "sec-centering"
+  },
+  {
+    "title": "Products of Indicators",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "sec-products-of-indicators"
+  },
+  {
+    "title": "Multiplying Sums",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "sec-multiplying-sums"
+  },
+  {
+    "title": "The Cross Term",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "the-cross-term"
+  },
+  {
+    "title": "Assembly",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "neymans-formula"
+  },
+  {
+    "title": "A Conservative Standard Error",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "what-do-we-do-about-it"
+  },
+  {
+    "title": "Interpretation and Communication",
+    "level": "section",
+    "page": 36,
+    "anchor": "interpretation-and-communication"
+  },
+  {
+    "title": "Making the Case",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "making-the-case"
+  },
+  {
+    "title": "Footnotes",
+    "level": "subsection",
+    "page": 36,
+    "anchor": "footnotes"
+  },
+  {
+    "title": "12  Understanding Sampling Designs Beyond Independence** – Prediction, Inference, and Causality",
+    "level": "chapter",
+    "page": 37
+  },
+  {
+    "title": "Table of contents",
+    "level": "subsection",
+    "page": 37,
+    "anchor": "toc-title"
+  },
+  {
+    "title": "Returning to the Three Sampling Designs",
+    "level": "subsection",
+    "page": 37,
+    "anchor": "returning-to-the-three-sampling-designs"
+  },
+  {
+    "title": "The population.",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "the-population."
+  },
+  {
+    "title": "Same Composition, Different Arrangements",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "same-composition-different-arrangements"
+  },
+  {
+    "title": "From Call Sequences to Sampling Distributions",
+    "level": "subsection",
+    "page": 37,
+    "anchor": "sec-marginalization"
+  },
+  {
+    "title": "Two Calls",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "two-calls"
+  },
+  {
+    "title": "Changing the Population",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "changing-the-population"
+  },
+  {
+    "title": "Optional: Three Calls",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "optional-three-calls"
+  },
+  {
+    "title": "Keeping Fewer Calls",
+    "level": "subsection",
+    "page": 37,
+    "anchor": "joints-and-margins"
+  },
+  {
+    "title": "One-call margins",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "one-call-margins"
+  },
+  {
+    "title": "Two-call margins",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "two-call-margins"
+  },
+  {
+    "title": "Independence Lets Us Recover the Joint from Its Margins",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "can-we-recover-the-joint-from-its-margins"
+  },
+  {
+    "title": "What the Sampling Design Guarantees",
+    "level": "subsection",
+    "page": 37,
+    "anchor": "what-the-sampling-design-tells-us"
+  },
+  {
+    "title": "Uniform individual calls",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "uniform-individual-calls"
+  },
+  {
+    "title": "Exchangeability",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "exchangeability"
+  },
+  {
+    "title": "Independence",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "independence"
+  },
+  {
+    "title": "Calculating the Variance Under Dependent Sampling",
+    "level": "subsection",
+    "page": 37,
+    "anchor": "dependent-sampling-variance"
+  },
+  {
+    "title": "Practical Exchangeable Designs",
+    "level": "subsection",
+    "page": 37,
+    "anchor": "practical-exchangeable-designs"
+  },
+  {
+    "title": "One Block Leaves Between-Block Variation",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "the-bumps-are-an-exchangeable-sample-mean"
+  },
+  {
+    "title": "Averaging Across Blocks",
+    "level": "subsubsection",
+    "page": 37,
+    "anchor": "sampling-more-blocks"
+  },
+  {
+    "title": "Why Randomization Works",
+    "level": "chapter",
+    "page": 38
+  },
+  {
+    "title": "Potential Outcomes",
+    "level": "section",
+    "page": 38,
+    "anchor": "potential-outcomes"
+  },
+  {
+    "title": "Survey vs. Experiment",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "survey-vs.-experiment"
+  },
+  {
+    "title": "Black vs. non-Black Voters in GA",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "black-vs.-non-black-voters-in-ga"
+  },
+  {
+    "title": "Recipients of Threatening Letters vs. Others in MI",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "recipients-of-threatening-letters-vs.-others-in-mi"
+  },
+  {
+    "title": "Sampling vs. Randomization",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "sampling-vs.-randomization"
+  },
+  {
+    "title": "The Potential Outcomes Formalism",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "the-potential-outcomes-formalism"
+  },
+  {
+    "title": "Potential Outcomes as Functions",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "potential-outcomes-as-functions"
+  },
+  {
+    "title": "Quick exercise",
+    "level": "subsubsection",
+    "page": 38,
+    "anchor": "potential-outcomes-as-functions-1"
+  },
+  {
+    "title": "The Fundamental Problem of Causal Inference",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "the-fundamental-problem-of-causal-inference"
+  },
+  {
+    "title": "Check your understanding",
+    "level": "subsubsection",
+    "page": 38,
+    "anchor": "the-fundamental-problem-of-causal-inference-1"
+  },
+  {
+    "title": "What does the ATE tell us about Individual Effects?",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "what-does-the-ate-tell-us-about-individual-effects"
+  },
+  {
+    "title": "Comparing all three completions",
+    "level": "subsubsection",
+    "page": 38,
+    "anchor": "what-does-the-ate-tell-us-about-individual-effects-1"
+  },
+  {
+    "title": "Randomization and Its Implications",
+    "level": "section",
+    "page": 38,
+    "anchor": "randomization-and-its-implications"
+  },
+  {
+    "title": "The Fundamental Solution is Randomization",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "the-fundamental-solution-is-randomization"
+  },
+  {
+    "title": "Understanding Randomization",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "understanding-randomization"
+  },
+  {
+    "title": "The Indicator Trick",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "the-indicator-trick"
+  },
+  {
+    "title": "Proving Unbiasedness: Counterfactual Means",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "proving-unbiasedness-counterfactual-means"
+  },
+  {
+    "title": "Proving Unbiasedness: The Average Treatment Effect",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "proving-unbiasedness-the-average-treatment-effect"
+  },
+  {
+    "title": "Dropping Treatment Groups",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "dropping-treatment-groups"
+  },
+  {
+    "title": "What We See and What We Don’t",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "what-we-see-and-what-we-dont"
+  },
+  {
+    "title": "Center vs. Spread",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "center-vs.-spread"
+  },
+  {
+    "title": "When Does Someone Have Two Potential Outcomes?",
+    "level": "section",
+    "page": 38,
+    "anchor": "when-does-someone-have-two-potential-outcomes"
+  },
+  {
+    "title": "Texts I Got Around Election Day",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "texts-i-got-around-election-day"
+  },
+  {
+    "title": "The Ones That Read Like the Letters",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "the-ones-that-read-like-the-letters"
+  },
+  {
+    "title": "One of Each, Side by Side",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "one-of-each-side-by-side"
+  },
+  {
+    "title": "What Does Each End of the Pair Mean?",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "what-does-each-end-of-the-pair-mean"
+  },
+  {
+    "title": "Georgia: Black vs. non-Black Voters",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "georgia-black-vs.-non-black-voters"
+  },
+  {
+    "title": "Gerber, Green and Larimer: the Letters",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "gerber-green-and-larimer-the-letters"
+  },
+  {
+    "title": "The Texts: Is There Another Version of Me?",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "the-texts-is-there-another-version-of-me"
+  },
+  {
+    "title": "What Each One Would Tell Us",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "what-each-one-would-tell-us"
+  },
+  {
+    "title": "Appendix",
+    "level": "section",
+    "page": 38,
+    "anchor": "appendix"
+  },
+  {
+    "title": "Formalizing Shuffling",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "formalizing-shuffling"
+  },
+  {
+    "title": "Footnotes",
+    "level": "subsection",
+    "page": 38,
+    "anchor": "footnotes"
+  },
+  {
+    "title": "Differences in Means: Surveys and Experiments",
+    "level": "chapter",
+    "page": 39
+  },
+  {
+    "title": "Survey",
+    "level": "section",
+    "page": 39,
+    "anchor": "survey",
+    "line": 14
+  },
+  {
+    "title": "Our population and estimand",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "our-population-and-estimand",
+    "line": 16
+  },
+  {
+    "title": "Our survey design and estimator",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "our-survey-design-and-estimator",
+    "line": 246
+  },
+  {
+    "title": "Interval estimation",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "interval-estimation",
+    "line": 277
+  },
+  {
+    "title": "Unbiasedness",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "unbiasedness",
+    "line": 388
+  },
+  {
+    "title": "Could we calculate the width?",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "could-we-calculate-the-width",
+    "line": 416
+  },
+  {
+    "title": "How can we estimate this distribution more precisely?",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "how-can-we-estimate-this-distribution-more-precisely",
+    "line": 452
+  },
+  {
+    "title": "The sampling distribution for any population",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "the-sampling-distribution-for-any-population",
+    "line": 484
+  },
+  {
+    "title": "Can we always use this survey design?",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "can-we-always-use-this-survey-design",
+    "line": 505
+  },
+  {
+    "title": "Experiment",
+    "level": "section",
+    "page": 39,
+    "anchor": "experiment",
+    "line": 526
+  },
+  {
+    "title": "Our experiment",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "our-experiment",
+    "line": 528
+  },
+  {
+    "title": "Repeating the experiment",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "repeating-the-experiment",
+    "line": 585
+  },
+  {
+    "title": "Potential outcomes and treatment effects",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "potential-outcomes-and-treatment-effects",
+    "line": 634
+  },
+  {
+    "title": "Simulating the experiment",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "simulating-the-experiment",
+    "line": 762
+  },
+  {
+    "title": "The randomization distribution for any population",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "the-randomization-distribution-for-any-population",
+    "line": 835
+  },
+  {
+    "title": "Can we still get an interval estimate?",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "can-we-still-get-an-interval-estimate",
+    "line": 853
+  },
+  {
+    "title": "A pitfall",
+    "level": "subsection",
+    "page": 39,
+    "anchor": "a-pitfall",
+    "line": 880
+  },
+  {
+    "title": "Power, Bias, and Coverage",
+    "level": "chapter",
+    "page": 40
+  },
+  {
+    "title": "Revisiting the NSW Study",
+    "level": "section",
+    "page": 40,
+    "anchor": "revisiting-the-nsw-study",
+    "line": 6
+  },
+  {
+    "title": "Who Are These People?",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "who-are-these-people",
+    "line": 8
+  },
+  {
+    "title": "What’s Random?",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "whats-random",
+    "line": 139
+  },
+  {
+    "title": "How Many Participants?",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "how-many-participants",
+    "line": 235
+  },
+  {
+    "title": "People Like Them",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "people-like-them",
+    "line": 315
+  },
+  {
+    "title": "Power Analysis",
+    "level": "section",
+    "page": 40,
+    "anchor": "power-analysis",
+    "line": 388
+  },
+  {
+    "title": "Detecting Success",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "detecting-success",
+    "line": 390
+  },
+  {
+    "title": "The Point of Power",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "the-point-of-power",
+    "line": 671
+  },
+  {
+    "title": "Power Calculation",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "power-calculation",
+    "line": 816
+  },
+  {
+    "title": "Detecting Futility",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "detecting-futility",
+    "line": 1010
+  },
+  {
+    "title": "The Power of Bias",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "the-power-of-bias",
+    "line": 1057
+  },
+  {
+    "title": "Bad Comparisons",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "bad-comparisons",
+    "line": 1127
+  },
+  {
+    "title": "Imperfect Comparisons",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "imperfect-comparisons",
+    "line": 1329
+  },
+  {
+    "title": "The Bigger, the Worse",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "the-bigger-the-worse",
+    "line": 1357
+  },
+  {
+    "title": "Calculating Coverage",
+    "level": "section",
+    "page": 40,
+    "anchor": "calculating-coverage",
+    "line": 1534
+  },
+  {
+    "title": "Set Up",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "set-up",
+    "line": 1540
+  },
+  {
+    "title": "Which Estimates Hit The Target?",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "which-estimates-hit-the-target",
+    "line": 1587
+  },
+  {
+    "title": "A Standard Normal Area",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "a-standard-normal-area",
+    "line": 1611
+  },
+  {
+    "title": "Summary and Generalization",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "summary-and-generalization",
+    "line": 1653
+  },
+  {
+    "title": "Examples",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "examples",
+    "line": 1708
+  },
+  {
+    "title": "The Coverage Curve",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "the-coverage-curve",
+    "line": 1900
+  },
+  {
+    "title": "Calculating Power",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "calculating-power",
+    "line": 1920
+  },
+  {
+    "title": "Finding People Like Them",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "finding-people-like-them",
+    "line": 1958
+  },
+  {
+    "title": "What If They Were Never Exactly Equal?",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "what-if-they-were-never-exactly-equal",
+    "line": 2004
+  },
+  {
+    "title": "Appendix",
+    "level": "section",
+    "page": 40,
+    "anchor": "appendix",
+    "line": 2030
+  },
+  {
+    "title": "The simulated populations",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "the-simulated-populations",
+    "line": 2034
+  },
+  {
+    "title": "The n on both sides",
+    "level": "subsection",
+    "page": 40,
+    "anchor": "appendix-n-both-sides",
+    "line": 2137
+  },
+  {
+    "title": "Calibrating Interval Estimates using the Bootstrap",
+    "level": "chapter",
+    "page": 41
+  },
+  {
+    "title": "Review",
+    "level": "section",
+    "page": 41,
+    "anchor": "review"
+  },
+  {
+    "title": "Point and Interval Estimation",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "point-and-interval-estimation"
+  },
+  {
+    "title": "Calibration of Interval Estimates",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "calibration-of-interval-estimates"
+  },
+  {
+    "title": "A Parametric Estimate of the Sampling Distribution",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "a-parametric-estimate-of-the-sampling-distribution"
+  },
+  {
+    "title": "Sampling without Replacement",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "sampling-without-replacement"
+  },
+  {
+    "title": "An Exercise",
+    "level": "section",
+    "page": 41,
+    "anchor": "an-exercise"
+  },
+  {
+    "title": "A Survey",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "a-survey"
+  },
+  {
+    "title": "Our Sample",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "our-sample"
+  },
+  {
+    "title": "One Bootstrap Sample",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "one-bootstrap-sample"
+  },
+  {
+    "title": "Simulating a Few More Draws",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "simulating-a-few-more-draws"
+  },
+  {
+    "title": "Our Tally",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "our-tally"
+  },
+  {
+    "title": "Compared to the Binomial Estimate",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "compared-to-the-binomial-estimate"
+  },
+  {
+    "title": "The Bootstrap",
+    "level": "section",
+    "page": 41,
+    "anchor": "the-bootstrap"
+  },
+  {
+    "title": "The Bootstrap Interpretation in Our Turnout Poll",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "the-bootstrap-interpretation-in-our-turnout-poll"
+  },
+  {
+    "title": "Bootstrapping",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "bootstrapping"
+  },
+  {
+    "title": "The Bootstrap is Nonparametric",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "the-bootstrap-is-nonparametric"
+  },
+  {
+    "title": "Beyond Binary Responses",
+    "level": "section",
+    "page": 41,
+    "anchor": "beyond-binary-responses"
+  },
+  {
+    "title": "Vote History",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "vote-history"
+  },
+  {
+    "title": "No Parametric Form This Time",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "no-parametric-form-this-time"
+  },
+  {
+    "title": "The Sampling Distribution of Average Vote History",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "the-sampling-distribution-of-average-vote-history"
+  },
+  {
+    "title": "The Bootstrap Sampling Distribution of Average Vote History",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "the-bootstrap-sampling-distribution-of-average-vote-history"
+  },
+  {
+    "title": "But We Can’t Argue That It Should",
+    "level": "subsection",
+    "page": 41,
+    "anchor": "but-we-cant-argue-that-it-should"
+  },
+  {
+    "title": "Calibrating Interval Estimates with Binary Observations",
+    "level": "chapter",
+    "page": 42
+  },
+  {
+    "title": "Sampling and Calibration Review",
+    "level": "section",
+    "page": 42,
+    "anchor": "sampling-and-calibration-review"
+  },
+  {
+    "title": "Before the Election",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "before-the-election"
+  },
+  {
+    "title": "After the Election",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "after-the-election"
+  },
+  {
+    "title": "The Competition",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "the-competition"
+  },
+  {
+    "title": "Calibration using the Sampling Distribution",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "calibration-using-the-sampling-distribution"
+  },
+  {
+    "title": "Question",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "question"
+  },
+  {
+    "title": "Calibration in Reality",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "calibration-in-reality"
+  },
+  {
+    "title": "Probability Review",
+    "level": "section",
+    "page": 42,
+    "anchor": "probability-review"
+  },
+  {
+    "title": "Warm-up: Card Probabilities",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "warm-up-card-probabilities"
+  },
+  {
+    "title": "Two Cards with Replacement",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "two-cards-with-replacement"
+  },
+  {
+    "title": "Thinking about Marginalization",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "thinking-about-marginalization"
+  },
+  {
+    "title": "Starting Simple",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "starting-simple"
+  },
+  {
+    "title": "Finding the Distribution of \\(Y_1\\) in a Small Population",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "finding-the-distribution-of-y_1-in-a-small-population"
+  },
+  {
+    "title": "Finding the Distribution of \\(Y_1\\) in a Large Population",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "finding-the-distribution-of-y_1-in-a-large-population"
+  },
+  {
+    "title": "Exercise: Two Calls to A Small Population",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "sec-two-calls-to-small"
+  },
+  {
+    "title": "From Sampling to Coin Flip Sums: Two Responses",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "sec-sampling-to-sums-two"
+  },
+  {
+    "title": "From Sampling to Coin Flip Sums: \\(n\\) Responses.",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "from-sampling-to-coin-flip-sums-n-responses."
+  },
+  {
+    "title": "The Binomial Distribution",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "the-binomial-distribution"
+  },
+  {
+    "title": "Payoff",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "payoff"
+  },
+  {
+    "title": "Sampling without Replacement",
+    "level": "section",
+    "page": 42,
+    "anchor": "sampling-without-replacement"
+  },
+  {
+    "title": "Warm-up: Card Probabilities without Replacement",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "warm-up-card-probabilities-without-replacement"
+  },
+  {
+    "title": "The Pattern",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "the-pattern"
+  },
+  {
+    "title": "Marginalization",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "marginalization"
+  },
+  {
+    "title": "The Hypergeometric Distribution",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "the-hypergeometric-distribution"
+  },
+  {
+    "title": "Calibration using the Binomial Distribution",
+    "level": "section",
+    "page": 42,
+    "anchor": "calibration-using-the-binomial-distribution"
+  },
+  {
+    "title": "Looking Back on Your Success",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "looking-back-on-your-success"
+  },
+  {
+    "title": "Calibration Comparison",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "calibration-comparison"
+  },
+  {
+    "title": "Our Competitors’ Calibration",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "our-competitors-calibration"
+  },
+  {
+    "title": "All of Our Competitors",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "all-of-our-competitors"
+  },
+  {
+    "title": "Why Does it Work?",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "why-does-it-work"
+  },
+  {
+    "title": "The Estimate Works. Why Does it Work?",
+    "level": "subsection",
+    "page": 42,
+    "anchor": "the-estimate-works.-why-does-it-work"
+  },
+  {
+    "title": "Normal Approximation: the Proof",
+    "level": "chapter",
+    "page": 43
+  },
+  {
+    "title": "Tools",
+    "level": "section",
+    "page": 43,
     "anchor": "tools",
     "line": 9
   },
   {
     "title": "Integration by parts",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "integration-by-parts",
     "line": 181
   },
   {
     "title": "Standardization",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "standardization",
     "line": 162
   },
   {
     "title": "Swapping in independent copies",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "tools-swapping-in-independent-copies",
     "line": 244
   },
   {
     "title": "Bounding a product by cubes",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "tools-product-by-cubes",
     "line": 426
   },
   {
     "title": "Taylor approximation",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "tools-taylor-approximation",
     "line": 459
   },
   {
     "title": "The normal is universal",
     "level": "section",
-    "page": 34,
+    "page": 43,
     "anchor": "the-normal-is-universal",
     "line": 530
   },
   {
     "title": "The normal is stable",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "the-normal-is-stable",
     "line": 532
   },
   {
     "title": "Averaging makes things normal",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "different-starting-distributions-approach-the-same-shape",
     "line": 620
   },
   {
     "title": "How we’ll show this",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "how-well-show-this",
     "line": 638
   },
   {
     "title": "Wishful thinking: a strategy",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "wishful-thinking-a-strategy",
     "line": 654
   },
   {
     "title": "Characterization: The normal has a signature",
     "level": "section",
-    "page": 34,
+    "page": 43,
     "anchor": "characterization-the-normal-has-a-signature",
     "line": 676
   },
   {
     "title": "What is its signature?",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "what-is-its-signature",
     "line": 678
   },
   {
     "title": "Only the normal has this signature",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "only-the-normal-has-this-signature",
     "line": 729
   },
   {
     "title": "Solving the signature equation",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "solving-the-signature-equation",
     "line": 816
   },
   {
     "title": "Approximation: Sums almost have the normal signature",
     "level": "section",
-    "page": 34,
+    "page": 43,
     "anchor": "approximation-sums-almost-have-the-normal-signature",
     "line": 860
   },
   {
     "title": "Here’s the phenomenon we’re going to explain",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "the-opening-examples-approach-the-normal-in-shape-and-signature",
     "line": 862
   },
   {
     "title": "Linearizing around Zero",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "linearization-and-the-normal-signature",
     "line": 938
   },
   {
     "title": "The calculation",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "after-averaging-the-linear-approximation-gives-the-signature-exactly",
     "line": 985
   },
   {
     "title": "Bounding the remainder",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "if-every-piece-is-small-so-is-the-error",
     "line": 1034
   },
   {
     "title": "Continuity: If signatures are close, so are distributions",
     "level": "section",
-    "page": 34,
+    "page": 43,
     "anchor": "continuity-if-signatures-are-close-so-are-distributions",
     "line": 1076
   },
   {
     "title": "The bound",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "the-bound-well-show",
     "line": 1078
   },
   {
     "title": "Why it holds",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "for-any-allowed-h-the-normals-signature-can-compare-its-two-averages",
     "line": 1151
   },
   {
     "title": "Why this distance?",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "what-counts-as-close-depends-on-which-averages",
     "line": 1237
   },
   {
     "title": "Visualizing our distance",
     "level": "subsection",
-    "page": 34,
+    "page": 43,
     "anchor": "distance-characterization",
     "line": 1490
   },
   {
     "title": "Summary",
     "level": "section",
-    "page": 34,
+    "page": 43,
     "anchor": "summary",
     "line": 1541
   },
   {
     "title": "Normal Approximation and Sample Size Calculation",
     "level": "chapter",
-    "page": 35
+    "page": 44
   },
   {
     "title": "Review",
     "level": "section",
-    "page": 35,
+    "page": 44,
     "anchor": "review"
   },
   {
     "title": "Where We Left Off: Exact and Guaranteed",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "where-we-left-off-exact-and-guaranteed"
   },
   {
     "title": "The Bootstrap",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "the-bootstrap"
   },
   {
     "title": "Normal Approximation",
     "level": "section",
-    "page": 35,
+    "page": 44,
     "anchor": "normal-approximation"
   },
   {
     "title": "The Normal Distribution",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "the-normal-distribution"
   },
   {
     "title": "Normal Approximation",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "normal-approximation-1"
   },
   {
     "title": "The Width of Normal Distributions",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "the-width-of-normal-distributions"
   },
   {
     "title": "Calibration Using Normal Approximation",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "calibration-using-normal-approximation"
   },
   {
     "title": "When This Works",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "when-this-works"
   },
   {
     "title": "Normal Approximation in Context",
     "level": "section",
-    "page": 35,
+    "page": 44,
     "anchor": "normal-approximation-in-context"
   },
   {
     "title": "A Proportion when Sampling with Replacement",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "a-proportion-when-sampling-with-replacement"
   },
   {
     "title": "A Proportion when Sampling without Replacement",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "a-proportion-when-sampling-without-replacement"
   },
   {
     "title": "A Mean when Sampling with Replacement",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "a-mean-when-sampling-with-replacement"
   },
   {
     "title": "Using Normal Approximation",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "using-normal-approximation"
   },
   {
     "title": "Sample Size Calculation",
     "level": "section",
-    "page": 35,
+    "page": 44,
     "anchor": "sample-size-calculation"
   },
   {
     "title": "An Interval for Turnout in 2020",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "an-interval-for-turnout-in-2020"
   },
   {
     "title": "Thinking Speculatively About Intervals",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "thinking-speculatively-about-intervals"
   },
   {
     "title": "The Easy Version",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "the-easy-version"
   },
   {
     "title": "Starting from Scratch",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "starting-from-scratch"
   },
   {
     "title": "Why Can We Use 1/4?",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "why-can-we-use-14"
   },
   {
     "title": "Case Study",
     "level": "section",
-    "page": 35,
+    "page": 44,
     "anchor": "case-study"
   },
   {
     "title": "The National Supported Work Demonstration",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "the-national-supported-work-demonstration"
   },
   {
     "title": "Activities",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "activities"
   },
   {
     "title": "Solutions and Discussion",
     "level": "subsection",
-    "page": 35,
+    "page": 44,
     "anchor": "solutions-and-discussion"
   },
   {
     "title": "Point and Interval Estimates",
     "level": "chapter",
-    "page": 36
+    "page": 45
   },
   {
     "title": "Review",
     "level": "section",
-    "page": 36,
+    "page": 45,
     "anchor": "review"
   },
   {
     "title": "Friday’s Lab",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "fridays-lab"
   },
   {
     "title": "Sampling Code",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "sampling-code"
   },
   {
     "title": "Sampling Distribution",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "sampling-distribution"
   },
   {
     "title": "Fake Data Simulation",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "fake-data-simulation"
   },
   {
     "title": "Visualizing the Sampling Distribution",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "visualizing-the-sampling-distribution"
   },
   {
     "title": "Sampling Distributions in Real Studies",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "sampling-distributions-in-real-studies"
   },
   {
     "title": "What Do We Do with a Sampling Distribution?",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "what-do-we-do-with-a-sampling-distribution"
   },
   {
     "title": "Polling",
     "level": "section",
-    "page": 36,
+    "page": 45,
     "anchor": "polling"
   },
   {
     "title": "Context",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "context"
   },
   {
     "title": "Polling Results",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "polling-results"
   },
   {
     "title": "Sample Versus Population",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "sample-versus-population"
-  },
-  {
-    "title": "Before the Election",
-    "level": "subsubsection",
-    "page": 36,
-    "anchor": "before-the-election"
-  },
-  {
-    "title": "After the Election",
-    "level": "subsubsection",
-    "page": 36,
-    "anchor": "after-the-election"
   },
   {
     "title": "Success!",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "success"
-  },
-  {
-    "title": "Before the Election",
-    "level": "subsubsection",
-    "page": 36,
-    "anchor": "before-the-election-1"
-  },
-  {
-    "title": "After the Election",
-    "level": "subsubsection",
-    "page": 36,
-    "anchor": "after-the-election-1"
   },
   {
     "title": "Review: Connecting Sample and Population",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "review-connecting-sample-and-population"
   },
   {
     "title": "Our Poll",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "our-poll"
   },
   {
     "title": "Our First Friend’s Poll",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "our-first-friends-poll"
   },
   {
     "title": "Our Second Friend’s Poll",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "our-second-friends-poll"
   },
   {
     "title": "The Sampling Distribution of our Estimate",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "the-sampling-distribution-of-our-estimate"
   },
   {
     "title": "The Sampling Distribution in R",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "the-sampling-distribution-in-r"
   },
   {
     "title": "Annotating the Sampling Distribution Histogram",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "annotating-the-sampling-distribution-histogram"
   },
   {
     "title": "Revisiting our Questions",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "revisiting-our-questions"
   },
   {
     "title": "Interval Estimation",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "interval-estimation"
   },
   {
     "title": "Interval Estimation: Our Friends’ Polls",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "interval-estimation-our-friends-polls"
   },
   {
     "title": "Interval Estimation: 100 Polls",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "interval-estimation-100-polls"
   },
   {
     "title": "Coverage Probability and Sampling Distributions",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "coverage-probability-and-sampling-distributions"
   },
   {
     "title": "Calculating Coverage",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "calculating-coverage"
   },
   {
     "title": "The Coverage Probability",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "the-coverage-probability"
   },
   {
     "title": "Ad-hoc Interval Estimates",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "ad-hoc-interval-estimates"
   },
   {
     "title": "Calibrated Interval Estimates",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "calibrated-interval-estimates"
   },
   {
     "title": "Using the Sampling Distribution for Calibration",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "using-the-sampling-distribution-for-calibration"
-  },
-  {
-    "title": "Review—Our Annotations",
-    "level": "subsubsection",
-    "page": 36,
-    "anchor": "reviewour-annotations"
   },
   {
     "title": "Using the Sampling Distribution for Calibration",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "using-the-sampling-distribution-for-calibration-1"
   },
   {
     "title": "A Problem",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "a-problem"
   },
   {
     "title": "Communication",
     "level": "section",
-    "page": 36,
+    "page": 45,
     "anchor": "communication"
   },
   {
     "title": "Why Confidence Intervals?",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "why-confidence-intervals"
   },
   {
     "title": "Don’t Make this Mistake",
     "level": "subsection",
-    "page": 36,
+    "page": 45,
     "anchor": "dont-make-this-mistake"
-  },
-  {
-    "title": "Footnotes",
-    "level": "subsection",
-    "page": 36,
-    "anchor": "footnotes"
   },
   {
     "title": "Quality Assurance and Poisson Approximation",
     "level": "chapter",
-    "page": 37
+    "page": 46
   },
   {
     "title": "Our usual intervals fail here",
     "level": "section",
-    "page": 37,
+    "page": 46,
     "anchor": "our-usual-intervals-fail-here",
     "line": 9
   },
   {
     "title": "What do three bad bottles tell us?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-do-three-bad-bottles-tell-us",
     "line": 23
   },
   {
     "title": "What the normal interval says",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-the-normal-interval-says",
     "line": 165
   },
   {
     "title": "What the hypergeometric interval says",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-the-hypergeometric-interval-says",
     "line": 332
   },
   {
     "title": "How often do these intervals cover?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "how-often-do-these-intervals-cover",
     "line": 347
   },
   {
     "title": "Where coverage fails",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "where-coverage-fails",
     "line": 462
   },
   {
     "title": "Why a fingernail becomes a gap",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "why-a-fingernail-becomes-a-gap",
     "line": 542
   },
   {
     "title": "Why the width changes so much",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "why-the-width-changes-so-much",
     "line": 672
   },
   {
     "title": "A prior is a brittle repair",
     "level": "section",
-    "page": 37,
+    "page": 46,
     "anchor": "a-prior-is-a-brittle-repair",
     "line": 731
   },
   {
     "title": "Can we get off the boundary?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "can-we-get-off-the-boundary",
     "line": 733
   },
   {
     "title": "What if the prior is wrong?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-if-the-prior-is-wrong",
     "line": 820
   },
   {
     "title": "Calibration gives a reliable rule",
     "level": "section",
-    "page": 37,
+    "page": 46,
     "anchor": "calibration-gives-a-reliable-rule",
     "line": 860
   },
   {
     "title": "What we can guarantee",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-we-can-guarantee",
     "line": 862
   },
   {
     "title": "Which rates could have produced our estimate?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "which-rates-could-have-produced-our-estimate",
     "line": 996
   },
   {
     "title": "What the normal approximation buys us",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-the-normal-approximation-buys-us",
     "line": 1097
   },
   {
     "title": "Does the approximate rule cover?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "does-the-approximate-rule-cover",
     "line": 1126
   },
   {
     "title": "When the normal approximation works",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "when-the-normal-approximation-works",
     "line": 1179
   },
   {
     "title": "What the normal cannot capture",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-the-normal-cannot-capture",
     "line": 1206
   },
   {
     "title": "What Poisson preserves",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-poisson-preserves",
     "line": 1256
   },
   {
     "title": "Why individual probabilities matter",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "why-individual-probabilities-matter",
     "line": 1289
   },
   {
     "title": "What do three bad bottles tell us?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-do-three-bad-bottles-tell-us-1",
     "line": 1330
   },
   {
     "title": "What if we wanna know more?",
     "level": "section",
-    "page": 37,
+    "page": 46,
     "anchor": "what-if-we-wanna-know-more",
     "line": 1390
   },
   {
     "title": "How much more data?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "how-much-more-data",
     "line": 1403
   },
   {
     "title": "Why the normal rule changes near zero",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "why-the-normal-rule-changes-near-zero",
     "line": 1436
   },
   {
     "title": "When the bounds tighten faster",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "when-the-bounds-tighten-faster",
     "line": 1470
   },
   {
     "title": "At what true rate?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "at-what-true-rate",
     "line": 1485
   },
   {
     "title": "Enough data for a narrow interval",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "enough-data-for-a-narrow-interval",
     "line": 1517
   },
   {
     "title": "What no bad bottles tells us",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-no-bad-bottles-tells-us",
     "line": 1560
   },
   {
     "title": "How high could the rate be?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "how-high-could-the-rate-be",
     "line": 1605
   },
   {
     "title": "Enough data for power",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "enough-data-for-power",
     "line": 1656
   },
   {
     "title": "What is this sawtooth?",
     "level": "section",
-    "page": 37,
+    "page": 46,
     "anchor": "what-is-this-sawtooth",
     "line": 1749
   },
   {
     "title": "Why the answer wasn’t smooth",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "why-the-answer-wasnt-smooth",
     "line": 1765
   },
   {
     "title": "Why the count moves in steps",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "why-the-count-moves-in-steps",
     "line": 1802
   },
   {
     "title": "How steps become teeth",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "how-steps-become-teeth",
     "line": 1861
   },
   {
     "title": "What the normal formula gives us",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-the-normal-formula-gives-us",
     "line": 1877
   },
   {
     "title": "So what do we do about it?",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "so-what-do-we-do-about-it",
     "line": 1907
   },
   {
     "title": "What the exact calculation changes",
     "level": "subsection",
-    "page": 37,
+    "page": 46,
     "anchor": "what-the-exact-calculation-changes",
     "line": 1922
   },
   {
     "title": "Sampling",
     "level": "chapter",
-    "page": 38
+    "page": 47
   },
   {
     "title": "Surveys",
     "level": "section",
-    "page": 38,
+    "page": 47,
     "anchor": "surveys"
   },
   {
     "title": "What A Population Looks Like",
     "level": "subsection",
-    "page": 38,
+    "page": 47,
     "anchor": "what-a-population-looks-like"
   },
   {
     "title": "What We’re Estimating",
     "level": "subsection",
-    "page": 38,
+    "page": 47,
     "anchor": "what-were-estimating"
   },
   {
     "title": "Estimating It",
     "level": "subsection",
-    "page": 38,
+    "page": 47,
     "anchor": "estimating-it"
   },
   {
     "title": "Convenience Sampling",
     "level": "subsection",
-    "page": 38,
+    "page": 47,
     "anchor": "convenience-sampling"
   },
   {
     "title": "Sampling with Replacement",
     "level": "subsection",
-    "page": 38,
+    "page": 47,
     "anchor": "sampling-with-replacement"
   },
   {
     "title": "Sampling without Replacement",
     "level": "subsection",
-    "page": 38,
+    "page": 47,
     "anchor": "sampling-without-replacement"
   },
   {
     "title": "Which do you think works best?",
     "level": "subsection",
-    "page": 38,
+    "page": 47,
     "anchor": "which-do-you-think-works-best"
   },
   {
     "title": "Fake Data Simulation",
     "level": "subsection",
-    "page": 38,
+    "page": 47,
     "anchor": "fake-data-simulation"
   },
   {
     "title": "Experiments",
     "level": "section",
-    "page": 38,
+    "page": 47,
     "anchor": "experiments"
   },
   {
     "title": "Introduction",
     "level": "chapter",
-    "page": 39
+    "page": 48
   },
   {
     "title": "Plan for Today",
     "level": "subsection",
-    "page": 39,
+    "page": 48,
     "anchor": "plan-for-today"
   },
   {
     "title": "Style",
     "level": "subsection",
-    "page": 39,
+    "page": 48,
     "anchor": "style"
   },
   {
     "title": "What This Class Is About",
     "level": "section",
-    "page": 39,
+    "page": 48,
     "anchor": "what-this-class-is-about"
   },
   {
     "title": "The Social Pressure Experiment",
     "level": "subsection",
-    "page": 39,
+    "page": 48,
     "anchor": "the-social-pressure-experiment"
   },
   {
     "title": "A Missed Opportunity?",
     "level": "subsection",
-    "page": 39,
+    "page": 48,
     "anchor": "a-missed-opportunity"
   },
   {
     "title": "Your Imaginary Mailer Campaign",
     "level": "subsection",
-    "page": 39,
+    "page": 48,
     "anchor": "your-imaginary-mailer-campaign"
   },
   {
     "title": "Step 1a. Individual-Level Prediction",
     "level": "subsection",
-    "page": 39,
+    "page": 48,
     "anchor": "step-1a.-individual-level-prediction"
   },
   {
     "title": "Step 1b. Summarizing Our Predictions",
     "level": "subsection",
-    "page": 39,
+    "page": 48,
     "anchor": "step-1b.-summarizing-our-predictions"
   },
   {
     "title": "Step 2. Inference",
     "level": "subsection",
-    "page": 39,
+    "page": 48,
     "anchor": "step-2.-inference"
-  },
-  {
-    "title": "Practice working with Distribution Plots",
-    "level": "subsubsection",
-    "page": 39,
-    "anchor": "practice-working-with-distribution-plots"
   },
   {
     "title": "Step 3. Causality",
     "level": "subsection",
-    "page": 39,
+    "page": 48,
     "anchor": "step-3.-causality"
   },
   {
     "title": "The Syllabus",
     "level": "section",
-    "page": 39,
+    "page": 48,
     "anchor": "the-syllabus"
   },
   {
     "title": "Letters",
     "level": "section",
-    "page": 39,
+    "page": 48,
     "anchor": "letters"
   },
   {
     "title": "Terminology",
     "level": "section",
-    "page": 39,
+    "page": 48,
     "anchor": "sec-terminology"
   },
   {
     "title": "The Standard Deviation is Standard",
     "level": "chapter",
-    "page": 40
+    "page": 49
   },
   {
     "title": "Variance",
     "level": "section",
-    "page": 40,
+    "page": 49,
     "anchor": "variance"
   },
   {
     "title": "Variance",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "variance-1"
   },
   {
     "title": "Spread: Quick Practice",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "spread-quick-practice"
-  },
-  {
-    "title": "Quick Practice",
-    "level": "subsubsection",
-    "page": 40,
-    "anchor": "quick-practice"
-  },
-  {
-    "title": "Interpretation",
-    "level": "subsubsection",
-    "page": 40,
-    "anchor": "interpretation"
   },
   {
     "title": "Two Draws",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "two-draws"
   },
   {
     "title": "With Replacement: Joint and Marginal Distributions",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "with-replacement-joint-and-marginal-distributions"
   },
   {
     "title": "Without Replacement: Joint and Marginal Distributions",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "without-replacement-joint-and-marginal-distributions"
   },
   {
     "title": "Horizontal Slice",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "horizontal-slice"
   },
   {
     "title": "Vertical Slice",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "vertical-slice"
   },
   {
     "title": "Independence: Definition and Equivalent Condition",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "independence-definition-and-equivalent-condition"
   },
   {
     "title": "Calls, Two People",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "calls-two-people"
   },
   {
     "title": "Responses, Two People",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "responses-two-people"
   },
   {
     "title": "Responses, Four People (0, 0, 1, 1)",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "responses-four-people-0-0-1-1"
   },
   {
     "title": "Responses, Four People (0, 0, 0, 1)",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "responses-four-people-0-0-0-1"
   },
   {
     "title": "Products: With Replacement",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "products-with-replacement"
   },
   {
     "title": "Products: Without Replacement",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "products-without-replacement"
   },
   {
     "title": "What Is Special about the Binomial?",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "what-is-special-about-the-binomial"
   },
   {
     "title": "What Is Special about the Binomial?",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "what-is-special-about-the-binomial-1"
   },
   {
     "title": "One Uniform Draw",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "one-uniform-draw"
   },
   {
     "title": "Centered Responses",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "centered-responses"
   },
   {
     "title": "Centered Products",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "centered-products"
   },
   {
     "title": "The Variance of the Sample Mean",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "the-variance-of-the-sample-mean"
   },
   {
     "title": "Return to the Sampling Picture",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "return-to-the-sampling-picture"
   },
   {
     "title": "What Changes across the Columns?",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "what-changes-across-the-columns"
   },
   {
     "title": "With replacement",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "with-replacement"
   },
   {
     "title": "Without replacement",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "without-replacement"
   },
   {
     "title": "Random-start cycle",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "random-start-cycle"
   },
   {
     "title": "A Non-Binary Expectation",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "a-non-binary-expectation"
   },
   {
     "title": "A Non-Binary Expectation: Solution",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "a-non-binary-expectation-solution"
   },
   {
     "title": "Binary Variance",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "binary-variance"
   },
   {
     "title": "A Binary Application",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "a-binary-application"
   },
   {
     "title": "Sampling without Replacement",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "sampling-without-replacement"
   },
   {
     "title": "Covariance",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "covariance"
   },
   {
     "title": "Finishing the Calculation",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "finishing-the-calculation"
   },
   {
     "title": "Markov’s Inequality and Concentration",
     "level": "section",
-    "page": 40,
+    "page": 49,
     "anchor": "markovs-inequality-and-concentration"
   },
   {
     "title": "Recall: Indicators",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "recall-indicators"
   },
   {
     "title": "Recall: Expectations of Indicators",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "recall-expectations-of-indicators"
   },
   {
     "title": "How Much Can Lie Above t?",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "how-much-can-lie-above-t"
   },
   {
     "title": "Bound the Indicator",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "bound-the-indicator"
   },
   {
     "title": "The Same Values as Heights",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "the-same-values-as-heights"
   },
   {
     "title": "Markov’s Inequality",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "markovs-inequality"
   },
   {
     "title": "Why Must X Be Nonnegative?",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "why-must-x-be-nonnegative"
   },
   {
     "title": "A Hint for Chebyshev’s Inequality",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "a-hint-for-chebyshevs-inequality"
   },
   {
     "title": "Chebyshev’s Inequality: Your Turn",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "chebyshevs-inequality-your-turn"
   },
   {
     "title": "Chebyshev’s Inequality: Visual Solution",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "chebyshevs-inequality-visual-solution"
   },
   {
     "title": "The Standard Deviation is Standard",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "the-standard-deviation-is-standard"
   },
   {
     "title": "Two Moments Give You an Interval",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "two-moments-give-you-an-interval"
   },
   {
     "title": "From Upper Bounds to Lower Bounds",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "from-upper-bounds-to-lower-bounds"
   },
   {
     "title": "Bounding the Error",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "bounding-the-error"
   },
   {
     "title": "A Guaranteed 95% Interval",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "a-guaranteed-95-interval"
   },
   {
     "title": "Binomial: Exact and Guaranteed",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "binomial-exact-and-guaranteed"
   },
   {
     "title": "Without Replacement: Exact and Guaranteed",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "without-replacement-exact-and-guaranteed"
   },
   {
     "title": "Algebra Reference",
     "level": "section",
-    "page": 40,
+    "page": 49,
     "anchor": "algebra-reference"
   },
   {
     "title": "Squaring Sums",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "sec-sds-squaring-sums"
   },
   {
     "title": "Squaring Sums: More Terms",
     "level": "subsection",
-    "page": 40,
+    "page": 49,
     "anchor": "squaring-sums-more-terms"
   },
   {
-    "title": "Footnotes",
+    "title": "Randomization and Sampling",
+    "level": "chapter",
+    "page": 50
+  },
+  {
+    "title": "What Ordinary Sampling Is",
+    "level": "section",
+    "page": 50,
+    "anchor": "what-ordinary-sampling-is"
+  },
+  {
+    "title": "What Ordinary Sampling Is",
     "level": "subsection",
-    "page": 40,
-    "anchor": "footnotes"
+    "page": 50,
+    "anchor": "what-ordinary-sampling-is-1"
+  },
+  {
+    "title": "We Could Have Done This in Our Turnout Poll",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "we-could-have-done-this-in-our-turnout-poll"
+  },
+  {
+    "title": "It Wouldn’t Have Made a Difference",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "it-wouldnt-have-made-a-difference"
+  },
+  {
+    "title": "The Caveat in Small Samples",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "the-caveat-small-samples-small-populations"
+  },
+  {
+    "title": "Ordinary Sampling and Potential Outcomes",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "ordinary-sampling-in-two-stages"
+  },
+  {
+    "title": "Why We’re Talking About It",
+    "level": "section",
+    "page": 50,
+    "anchor": "why-so-much"
+  },
+  {
+    "title": "Imagining Something That Isn’t There",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "imagining-something-that-isnt-there"
+  },
+  {
+    "title": "We Have to Flip Coins to Get Independence",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "coin-flip-randomization"
+  },
+  {
+    "title": "The Same Probability Model",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "exactly-the-same-probability-model"
+  },
+  {
+    "title": "Activity: Treatment and Judging Chocolates",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "activity-treatment-and-judging-chocolates"
+  },
+  {
+    "title": "One Conceptual Caveat",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "one-conceptual-caveat"
+  },
+  {
+    "title": "What Observations Tell Us",
+    "level": "section",
+    "page": 50,
+    "anchor": "what-observations-tell-us"
+  },
+  {
+    "title": "Asking Your Neighbor",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "asking-your-neighbor"
+  },
+  {
+    "title": "The Same Distribution",
+    "level": "section",
+    "page": 50,
+    "anchor": "the-same-distribution"
+  },
+  {
+    "title": "What Population Are We Sampling?",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "what-population-are-we-sampling"
+  },
+  {
+    "title": "We Observe Independent Pairs",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "we-observe-independent-pairs"
+  },
+  {
+    "title": "Why Does This Matter?",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "why-does-this-matter"
+  },
+  {
+    "title": "How the Models Fit Together",
+    "level": "subsection",
+    "page": 50,
+    "anchor": "the-picture"
   },
   {
     "title": "Comparing Two Groups: Precision, Power and Allocation",
     "level": "chapter",
-    "page": 41
+    "page": 51
   },
   {
     "title": "Turnout in Georgia Before and After SB 202",
     "level": "section",
-    "page": 41,
+    "page": 51,
     "anchor": "turnout-in-georgia-before-and-after-sb-202"
   },
   {
     "title": "Sampling",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "sampling"
   },
   {
     "title": "Our Estimator",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "our-estimator"
   },
   {
     "title": "Survey design",
     "level": "section",
-    "page": 41,
+    "page": 51,
     "anchor": "survey-design"
   },
   {
     "title": "Power to detect success",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "designing-the-survey"
   },
   {
     "title": "Power Calculation",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "power-calculation"
   },
   {
     "title": "Exercise: How many calls?",
     "level": "section",
-    "page": 41,
+    "page": 51,
     "anchor": "how-many-calls"
   },
   {
     "title": "Exercise",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "exercise-1-how-many-calls"
   },
   {
     "title": "How many calls?",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "solution-1-how-many-calls"
   },
   {
     "title": "Exercise: Optimal Allocation",
     "level": "section",
-    "page": 41,
+    "page": 51,
     "anchor": "exercise-optimal-allocation"
   },
   {
     "title": "Exercise",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "exercise-2-choosing-the-allocation"
   },
   {
     "title": "Solution Part 1",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "allocation-optimum"
   },
   {
     "title": "Solution Part 2",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "allocation-price"
   },
   {
     "title": "Why does splitting evenly cost so little?",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "allocation-even-precision"
   },
   {
     "title": "When shouldn’t we use even allocation?",
     "level": "subsection",
-    "page": 41,
+    "page": 51,
     "anchor": "when-shouldnt-we-use-even-allocation"
   },
   {
     "title": "Why Randomization Works",
     "level": "chapter",
-    "page": 42
+    "page": 52
   },
   {
     "title": "Potential Outcomes",
     "level": "section",
-    "page": 42,
+    "page": 52,
     "anchor": "potential-outcomes"
   },
   {
     "title": "Survey vs. Experiment",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "survey-vs.-experiment"
   },
   {
     "title": "Black vs. non-Black Voters in GA",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "black-vs.-non-black-voters-in-ga"
   },
   {
     "title": "The Potential Outcomes Formalism",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "the-potential-outcomes-formalism"
   },
   {
     "title": "Recipients of Threatening Letters vs. Others in MI",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "recipients-of-threatening-letters-vs.-others-in-mi"
   },
   {
     "title": "Sampling vs. Randomization",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "sampling-vs.-randomization"
   },
   {
     "title": "Potential Outcomes as Functions",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "potential-outcomes-as-functions"
   },
   {
     "title": "Potential Outcomes as Functions",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "potential-outcomes-as-functions-1"
   },
   {
     "title": "The Fundamental Problem of Causal Inference",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "the-fundamental-problem-of-causal-inference"
   },
   {
     "title": "The Fundamental Problem of Causal Inference",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "the-fundamental-problem-of-causal-inference-1"
   },
   {
     "title": "What does the ATE tell us about Individual Effects?",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "what-does-the-ate-tell-us-about-individual-effects"
   },
   {
     "title": "Randomization and Its Implications",
     "level": "section",
-    "page": 42,
+    "page": 52,
     "anchor": "randomization-and-its-implications"
   },
   {
     "title": "The Fundamental Solution is Randomization",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "the-fundamental-solution-is-randomization"
   },
   {
     "title": "Formalizing Shuffling",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "formalizing-shuffling"
   },
   {
     "title": "The Indicator Trick",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "the-indicator-trick"
   },
   {
     "title": "How to Write Subsample Means",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "how-to-write-subsample-means"
   },
   {
     "title": "Proving Unbiasedness",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "proving-unbiasedness"
   },
   {
     "title": "Dropping Treatment Groups",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "dropping-treatment-groups"
   },
   {
     "title": "What We See and What We Don’t",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "what-we-see-and-what-we-dont"
   },
   {
     "title": "That’s What We Got Today",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "thats-what-we-got-today"
   },
   {
     "title": "When Does Someone Have Two Potential Outcomes?",
     "level": "section",
-    "page": 42,
+    "page": 52,
     "anchor": "when-does-someone-have-two-potential-outcomes"
   },
   {
     "title": "Texts I Got Around Election Day",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "texts-i-got-around-election-day"
   },
   {
     "title": "The Ones That Read Like the Letters",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "the-ones-that-read-like-the-letters"
   },
   {
     "title": "One of Each, Side by Side",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "one-of-each-side-by-side"
   },
   {
     "title": "What Does Each End of the Pair Mean?",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "what-does-each-end-of-the-pair-mean"
   },
   {
     "title": "Georgia: Black vs. non-Black Voters",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "georgia-black-vs.-non-black-voters"
   },
   {
     "title": "Gerber, Green and Larimer: the Letters",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "gerber-green-and-larimer-the-letters"
   },
   {
     "title": "The Texts: Is There Another Version of Me?",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "the-texts-is-there-another-version-of-me"
   },
   {
     "title": "What Each One Would Tell Us",
     "level": "subsection",
-    "page": 42,
+    "page": 52,
     "anchor": "what-each-one-would-tell-us"
   },
   {
-    "title": "Footnotes",
+    "title": "The Math of Independent Pairs",
+    "level": "chapter",
+    "page": 53
+  },
+  {
+    "title": "Random Mechanisms",
+    "level": "section",
+    "page": 53,
+    "anchor": "random-mechanisms"
+  },
+  {
+    "title": "Imagining Something That Isn’t There",
     "level": "subsection",
-    "page": 42,
-    "anchor": "footnotes"
+    "page": 53,
+    "anchor": "imagining-something-that-isnt-there"
+  },
+  {
+    "title": "Michigan: The Ideal Case",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "michigan-the-ideal-case"
+  },
+  {
+    "title": "Imagining Sampling: NSW",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "imagining-sampling-nsw"
+  },
+  {
+    "title": "Imagining Randomization: Georgia",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "imagining-randomization-georgia"
+  },
+  {
+    "title": "Imagining Randomization More Easily: California",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "imagining-randomization-more-easily-california"
+  },
+  {
+    "title": "Conditioning",
+    "level": "section",
+    "page": 53,
+    "anchor": "expectations"
+  },
+  {
+    "title": "Subpopulations and Two-Stage Sampling",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "subpopulations-and-two-stage-sampling"
+  },
+  {
+    "title": "Conditional Probability",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "conditional-probability-and-expectation"
+  },
+  {
+    "title": "Conditional Expectation and Variance",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "conditional-expectation-and-variance"
+  },
+  {
+    "title": "Two Things to Distinguish",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "two-things-to-distinguish"
+  },
+  {
+    "title": "Another Two",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "another-two"
+  },
+  {
+    "title": "🔧 The ‘When’ Rule",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-when-rule"
+  },
+  {
+    "title": "🔧 Conditioning on Something Independent",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-independent-conditioning"
+  },
+  {
+    "title": "🔧 Linearity",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-linearity"
+  },
+  {
+    "title": "Identification",
+    "level": "section",
+    "page": 53,
+    "anchor": "identification"
+  },
+  {
+    "title": "What If Every Michigan Household Got the Letter?",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "two-estimands-in-michigan"
+  },
+  {
+    "title": "Identification in Michigan",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "identification-in-michigan"
+  },
+  {
+    "title": "Causality in California?",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "california"
+  },
+  {
+    "title": "Bias and Variance",
+    "level": "section",
+    "page": 53,
+    "anchor": "location"
+  },
+  {
+    "title": "Two Stories, One Estimation Problem",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "a-new-model-for-sampling-pairs"
+  },
+  {
+    "title": "🔧 Preflipping Is Stratified Sampling",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-conditional-independence"
+  },
+  {
+    "title": "Conditional Bias and Variance",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "conditional-from-stratified"
+  },
+  {
+    "title": "Unconditioning",
+    "level": "section",
+    "page": 53,
+    "anchor": "unconditioning"
+  },
+  {
+    "title": "From Conditional to Unconditional",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "from-conditional-to-unconditional"
+  },
+  {
+    "title": "🔧 The Law of Iterated Expectations",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "the-law-of-iterated-expectations"
+  },
+  {
+    "title": "Iterated Expectations with Unequal Group Sizes",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "unequal-group-sizes"
+  },
+  {
+    "title": "🔧 Iterated Expectations: California",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "the-law-of-iterated-expectations-california"
+  },
+  {
+    "title": "A Plot-Reading Exercise",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "a-plot-reading-exercise"
+  },
+  {
+    "title": "Spread Within and Between Groups",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "spread-within-and-between-groups"
+  },
+  {
+    "title": "🔧 The Law of Total Variance",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-total-variance"
+  },
+  {
+    "title": "Check Your Understanding",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "check-your-understanding"
+  },
+  {
+    "title": "Is It Unbiased Unconditionally?",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "is-it-unbiased-unconditionally"
+  },
+  {
+    "title": "The Variance of the Subsample Mean",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "the-variance-of-the-subsample-mean"
+  },
+  {
+    "title": "Compared With Complete Randomization",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "compared-with-complete-randomization"
+  },
+  {
+    "title": "Estimating Variance: What We Don’t Know ★",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-estimating-variance"
+  },
+  {
+    "title": "Estimating the Variance: Plugging In ★",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "estimating-the-variance-plugging-in"
+  },
+  {
+    "title": "Appendix: Direct Calculations",
+    "level": "section",
+    "page": 53,
+    "anchor": "calculation-from-class"
+  },
+  {
+    "title": "🔧 Each Pair Is Independent of the Other Labels",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-independent-pairs"
+  },
+  {
+    "title": "Irrelevance of independent conditioning variables",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-irrelevance"
+  },
+  {
+    "title": "🔧 The Indicator Trick ★",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-indicator-trick"
+  },
+  {
+    "title": "🔧 The Law of Iterated Iterated Expectations1 ★",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-iterated-iterated"
+  },
+  {
+    "title": "🔧 Factoring Conditional Expectations",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "sec-conditional-factorization"
+  },
+  {
+    "title": "A Subsample Mean is Conditionally Unbiased",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "direct-unbiasedness-proof"
+  },
+  {
+    "title": "The Expanded Variance Calculation",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "expanded-variance-calculation"
+  },
+  {
+    "title": "Step 1. Total Variance",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "expanded-total-variance"
+  },
+  {
+    "title": "Step 2. Centering and Squaring",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "expanded-centering"
+  },
+  {
+    "title": "Step 3. Taking Expectations Term-by-Term",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "step-3.-taking-expectations-term-by-term"
+  },
+  {
+    "title": "Step 4. Putting the Pieces Together",
+    "level": "subsection",
+    "page": 53,
+    "anchor": "step-4.-putting-the-pieces-together"
+  },
+  {
+    "title": "Why Was It So Hard to Prove Smoking Causes Cancer?",
+    "level": "chapter",
+    "page": 54
+  },
+  {
+    "title": "A History of Smoking Research",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "why-hard"
+  },
+  {
+    "title": "Good Evidence",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "good-evidence"
+  },
+  {
+    "title": "Bad Evidence",
+    "level": "section",
+    "page": 54,
+    "anchor": "bad-evidence"
+  },
+  {
+    "title": "External Validity Fails",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "external-fails"
+  },
+  {
+    "title": "Internal Validity Fails",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "internal-fails"
+  },
+  {
+    "title": "Both Fail",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "both-fail"
+  },
+  {
+    "title": "Miracles",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "miracles"
+  },
+  {
+    "title": "Justifying Your Evidence",
+    "level": "section",
+    "page": 54,
+    "anchor": "justifying"
+  },
+  {
+    "title": "Justifying Your Evidence",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "justifying-evidence"
+  },
+  {
+    "title": "Hidden Covariates",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "hidden-covariates"
+  },
+  {
+    "title": "Spin",
+    "level": "section",
+    "page": 54,
+    "anchor": "the-paper"
+  },
+  {
+    "title": "What Tobacco Companies Were Up Against",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "what-tobacco-faced"
+  },
+  {
+    "title": "How Did They Explain It?",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "paper-constitutional"
+  },
+  {
+    "title": "Hormone X",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "hormone-x"
+  },
+  {
+    "title": "Cornfield’s Conditions",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "cornfield-conditions"
+  },
+  {
+    "title": "The Lobby’s Assumptions",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "cornfield-assumptions"
+  },
+  {
+    "title": "Why Cornfield’s Bound Holds",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "cornfield-proof"
+  },
+  {
+    "title": "Testing a Real Trait: Coffee",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "cornfield-coffee"
+  },
+  {
+    "title": "Identification Intervals",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "identification-intervals"
+  },
+  {
+    "title": "Sharpening Cornfield’s Bound",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "cornfield-sharpening"
+  },
+  {
+    "title": "For Thursday",
+    "level": "section",
+    "page": 54,
+    "anchor": "thursday"
+  },
+  {
+    "title": "Scavenger Hunt",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "for-thursday"
+  },
+  {
+    "title": "Key Terms",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "key-terms"
+  },
+  {
+    "title": "Appendix",
+    "level": "section",
+    "page": 54,
+    "anchor": "appendix"
+  },
+  {
+    "title": "Reading Balance Tables in Papers",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "balance-mechanics"
+  },
+  {
+    "title": "LaLonde’s Tables",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "lalonde-tables"
+  },
+  {
+    "title": "The Lung Health Study",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "encouragement"
+  },
+  {
+    "title": "Intent to Treat",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "encouragement-itt"
+  },
+  {
+    "title": "How Effective Was the Encouragement?",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "encouragement-compliance"
+  },
+  {
+    "title": "From the Offer to Quitting",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "encouragement-iv"
+  },
+  {
+    "title": "Bonus Question: Uncertainty for the Ratio",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "encouragement-se"
+  },
+  {
+    "title": "Paper Arguments",
+    "level": "section",
+    "page": 54,
+    "anchor": "paper-arguments"
+  },
+  {
+    "title": "The Mice",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "paper-mice"
+  },
+  {
+    "title": "Patching the Hypothesis",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "paper-miracles"
+  },
+  {
+    "title": "Cornfield’s Balance Table",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "paper-balance"
+  },
+  {
+    "title": "Wireframe",
+    "level": "section",
+    "page": 54,
+    "anchor": "wireframe"
+  },
+  {
+    "title": "Why Was It Hard to Prove Smoking Causes Cancer?",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-why-hard"
+  },
+  {
+    "title": "Good Evidence",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-good-evidence"
+  },
+  {
+    "title": "Bad Evidence",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-bad-evidence"
+  },
+  {
+    "title": "Covariates",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-covariates"
+  },
+  {
+    "title": "How People Show Validity",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-show-validity"
+  },
+  {
+    "title": "They Said It Was Like This",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-like-this"
+  },
+  {
+    "title": "They Said It Was Like That",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-like-that"
+  },
+  {
+    "title": "They Said: Mice Aren’t People",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-mice"
+  },
+  {
+    "title": "They Said: Different People, Same Answer",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-same-answer"
+  },
+  {
+    "title": "Where It Lands: Randomized Encouragement",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-encouragement"
+  },
+  {
+    "title": "For Thursday",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "wf-thursday"
+  },
+  {
+    "title": "First Draft (Nov 30)",
+    "level": "section",
+    "page": 54,
+    "anchor": "first-draft"
+  },
+  {
+    "title": "Two Things We Imagine",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "two-things"
+  },
+  {
+    "title": "Internal Validity",
+    "level": "section",
+    "page": 54,
+    "anchor": "internal"
+  },
+  {
+    "title": "Who Are These People?",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "who-are-these-people"
+  },
+  {
+    "title": "Pretend CPS Is the Control Group",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "pretend-cps-is-the-control-group"
+  },
+  {
+    "title": "Where Identification Breaks",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "where-identification-breaks"
+  },
+  {
+    "title": "Imperfect Comparisons, Again",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "imperfect-comparisons-again"
+  },
+  {
+    "title": "Smoking: All We Have Is the Comparison",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "smoking-all-we-have-is-the-comparison"
+  },
+  {
+    "title": "Hormone X",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "hormone-x-1"
+  },
+  {
+    "title": "How Lopsided Is 9×?",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "how-lopsided-is-9"
+  },
+  {
+    "title": "External Validity",
+    "level": "section",
+    "page": 54,
+    "anchor": "external"
+  },
+  {
+    "title": "Valid for Whom?",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "valid-for-whom"
+  },
+  {
+    "title": "A Balance Table for Mice",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "a-balance-table-for-mice"
+  },
+  {
+    "title": "Randomizing Encouragement",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "randomizing-encouragement"
+  },
+  {
+    "title": "For Thursday",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "thursday"
+  },
+  {
+    "title": "Little Intervals",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "little-intervals"
+  },
+  {
+    "title": "Why We Like Randomization",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "why-randomization"
+  },
+  {
+    "title": "Two Tests for the Hidden Row",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "hormone-x-tests"
+  },
+  {
+    "title": "Valid for Whom?",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "lhs-whom"
+  },
+  {
+    "title": "Balance Tables",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "balance-table"
+  },
+  {
+    "title": "How Common Would It Have to Be?",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "hormone-x-bound"
+  },
+  {
+    "title": "Find These",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "find-these"
+  },
+  {
+    "title": "Smoking’s Evidence Problem",
+    "level": "section",
+    "page": 54,
+    "anchor": "smoking-problem"
+  },
+  {
+    "title": "People",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "smoking-people"
+  },
+  {
+    "title": "Mice",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "smoking-mice"
+  },
+  {
+    "title": "Randomized Encouragement",
+    "level": "section",
+    "page": 54,
+    "anchor": "encouragement-section"
+  },
+  {
+    "title": "Randomize the Program",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "encouragement"
+  },
+  {
+    "title": "Intent to Treat",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "itt"
+  },
+  {
+    "title": "For Thursday",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "for-thursday"
+  },
+  {
+    "title": "Reading a 1959 Paper",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "key-terms"
+  },
+  {
+    "title": "Randomized Encouragement",
+    "level": "section",
+    "page": 54,
+    "anchor": "encouragement-section"
+  },
+  {
+    "title": "The Lung Health Study",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "encouragement-lib"
+  },
+  {
+    "title": "Intent to Treat",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "encouragement-itt-lib"
+  },
+  {
+    "title": "How Effective Was the Encouragement?",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "encouragement-compliance-lib"
+  },
+  {
+    "title": "From the Offer to Quitting",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "encouragement-iv-lib"
+  },
+  {
+    "title": "Exercise: NSW",
+    "level": "section",
+    "page": 54,
+    "anchor": "exercise-nsw"
+  },
+  {
+    "title": "Exercise",
+    "level": "subsection",
+    "page": 54,
+    "anchor": "nsw-exercise"
   },
   {
     "title": "Practice Midterm 1",
     "level": "chapter",
-    "page": 43
+    "page": 55
   },
   {
     "title": "Problem 1",
     "level": "section",
-    "page": 43,
+    "page": 55,
     "anchor": "problem-1",
     "line": 39
   },
   {
     "title": "Problem 2",
     "level": "section",
-    "page": 43,
+    "page": 55,
     "anchor": "problem-2",
     "line": 72
   },
   {
     "title": "Problem 3",
     "level": "section",
-    "page": 43,
+    "page": 55,
     "anchor": "problem-3",
     "line": 94
   },
   {
     "title": "Problem 4",
     "level": "section",
-    "page": 43,
+    "page": 55,
     "anchor": "problem-4",
     "line": 165
   },
   {
     "title": "Problem 5",
     "level": "section",
-    "page": 43,
+    "page": 55,
     "anchor": "problem-5",
     "line": 240
   },
   {
-    "title": "HW6: Variance of Comparisons",
+    "title": "20  HW6: Variance of Comparisons – Prediction, Inference, and Causality",
     "level": "chapter",
-    "page": 44
+    "page": 56
+  },
+  {
+    "title": "Table of contents",
+    "level": "subsection",
+    "page": 56,
+    "anchor": "toc-title"
   },
   {
     "title": "Summary",
     "level": "section",
-    "page": 44,
+    "page": 56,
     "anchor": "summary"
   },
   {
     "title": "Calculus Review: Linear Approximation",
     "level": "section",
-    "page": 44,
+    "page": 56,
     "anchor": "calculus-review-linear-approximation"
   },
   {
     "title": "Variance Calculation for Comparisons",
     "level": "section",
-    "page": 44,
+    "page": 56,
     "anchor": "variance-calculation-for-comparisons"
   },
   {
     "title": "Differences in Means",
     "level": "subsection",
-    "page": 44,
+    "page": 56,
     "anchor": "differences-in-means"
   },
   {
     "title": "Ratios of Means",
     "level": "subsection",
-    "page": 44,
+    "page": 56,
     "anchor": "ratios-of-means"
   },
   {
     "title": "Sample Size and Allocation",
     "level": "section",
-    "page": 44,
+    "page": 56,
     "anchor": "sample-size-and-allocation"
   },
   {
     "title": "Review: power for the turnout gap",
     "level": "subsubsection",
-    "page": 44,
+    "page": 56,
     "anchor": "review-power-for-the-turnout-gap"
   },
   {
     "title": "The alternative world",
     "level": "subsubsection",
-    "page": 44,
+    "page": 56,
     "anchor": "the-alternative-world"
   },
   {
     "title": "McIntosh County",
     "level": "section",
-    "page": 44,
+    "page": 56,
+    "anchor": "mcintosh-county"
+  },
+  {
+    "title": "HW6: Variance of Comparisons",
+    "level": "chapter",
+    "page": 57
+  },
+  {
+    "title": "Summary",
+    "level": "section",
+    "page": 57,
+    "anchor": "summary"
+  },
+  {
+    "title": "Calculus Review: Linear Approximation",
+    "level": "section",
+    "page": 57,
+    "anchor": "calculus-review-linear-approximation"
+  },
+  {
+    "title": "Variance Calculation for Comparisons",
+    "level": "section",
+    "page": 57,
+    "anchor": "variance-calculation-for-comparisons"
+  },
+  {
+    "title": "Differences in Means",
+    "level": "subsection",
+    "page": 57,
+    "anchor": "differences-in-means"
+  },
+  {
+    "title": "Ratios of Means",
+    "level": "subsection",
+    "page": 57,
+    "anchor": "ratios-of-means"
+  },
+  {
+    "title": "Sample Size and Allocation",
+    "level": "section",
+    "page": 57,
+    "anchor": "sample-size-and-allocation"
+  },
+  {
+    "title": "Review: power for the turnout gap",
+    "level": "subsubsection",
+    "page": 57,
+    "anchor": "review-power-for-the-turnout-gap"
+  },
+  {
+    "title": "The alternative world",
+    "level": "subsubsection",
+    "page": 57,
+    "anchor": "the-alternative-world"
+  },
+  {
+    "title": "McIntosh County",
+    "level": "section",
+    "page": 57,
     "anchor": "mcintosh-county"
   },
   {
     "title": "Footnotes",
     "level": "subsection",
-    "page": 44,
+    "page": 57,
     "anchor": "footnotes"
+  },
+  {
+    "title": "20  Homework: Power and the Cost of a Study – Prediction, Inference, and Causality",
+    "level": "chapter",
+    "page": 58
+  },
+  {
+    "title": "Table of contents",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "toc-title"
+  },
+  {
+    "title": "Summary",
+    "level": "section",
+    "page": 58,
+    "anchor": "summary"
+  },
+  {
+    "title": "Speed Round (Optional)",
+    "level": "section",
+    "page": 58,
+    "anchor": "speed-round"
+  },
+  {
+    "title": "1. Expectation and variance",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "speed-expectation"
+  },
+  {
+    "title": "2. Read an interval",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "speed-interval"
+  },
+  {
+    "title": "3. Label the power picture",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "speed-power"
+  },
+  {
+    "title": "4. A sketch and a derivative",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "speed-sketch"
+  },
+  {
+    "title": "What would help?",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "speed-feedback"
+  },
+  {
+    "title": "Was NSW Big Enough?",
+    "level": "section",
+    "page": 58,
+    "anchor": "warm-up-0"
+  },
+  {
+    "title": "Sizing the Study",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "sizing-the-study"
+  },
+  {
+    "title": "What if controls were free?",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "free-controls"
+  },
+  {
+    "title": "Allocating a Fixed Budget",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "fixed-budget"
+  },
+  {
+    "title": "When an Underpowered Study Looks Successful",
+    "level": "section",
+    "page": 58,
+    "anchor": "underpowered-studies"
+  },
+  {
+    "title": "What happens among the significant results?",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "nsw-type-m-s"
+  },
+  {
+    "title": "Final Project: The Skeleton of a Paper",
+    "level": "section",
+    "page": 58,
+    "anchor": "final-project"
+  },
+  {
+    "title": "Reading Tests and p-Values",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "tests-and-confidence-regions"
+  },
+  {
+    "title": "Tests",
+    "level": "subsubsection",
+    "page": 58,
+    "anchor": "tests"
+  },
+  {
+    "title": "p-Values",
+    "level": "subsubsection",
+    "page": 58,
+    "anchor": "p-values"
+  },
+  {
+    "title": "The Skeleton",
+    "level": "subsection",
+    "page": 58,
+    "anchor": "final-project-skeleton"
+  },
+  {
+    "title": "Appendix: How conservative is the bound? (Optional)",
+    "level": "section",
+    "page": 58,
+    "anchor": "bound-note"
   },
   {
     "title": "Homework: Bootstrap",
     "level": "chapter",
-    "page": 45
+    "page": 59
   },
   {
     "title": "Bootstrap vs. Binomial",
     "level": "subsection",
-    "page": 45,
+    "page": 59,
     "anchor": "bootstrap-vs.-binomial"
   },
   {
     "title": "Coverage: How Many Bootstrap Reps Do You Need?",
     "level": "subsection",
-    "page": 45,
+    "page": 59,
     "anchor": "coverage-how-many-bootstrap-reps-do-you-need"
   },
   {
     "title": "Binary case",
     "level": "subsubsection",
-    "page": 45,
+    "page": 59,
     "anchor": "binary-case"
   },
   {
     "title": "Checking Coverage in the Vote-History Example",
     "level": "subsection",
-    "page": 45,
+    "page": 59,
     "anchor": "checking-coverage-in-the-vote-history-example"
   },
   {
     "title": "Think, Don’t Calculate",
     "level": "subsection",
-    "page": 45,
+    "page": 59,
     "anchor": "think-dont-calculate"
   },
   {
     "title": "Calculating Sampling Distributions",
     "level": "subsection",
-    "page": 45,
+    "page": 59,
     "anchor": "calculating-sampling-distributions"
   },
   {
     "title": "What Changes If You Change This",
     "level": "subsection",
-    "page": 45,
+    "page": 59,
     "anchor": "what-changes-if-you-change-this"
   },
   {
     "title": "Appendix: Throwing Rolls Away",
     "level": "subsection",
-    "page": 45,
+    "page": 59,
     "anchor": "appendix-throwing-rolls-away"
   },
   {
     "title": "Footnotes",
     "level": "subsection",
-    "page": 45,
+    "page": 59,
     "anchor": "footnotes"
   },
   {
     "title": "9  Homework: Calibration with Binary Outcomes – Prediction, Inference, and Causality",
     "level": "chapter",
-    "page": 46
+    "page": 60
   },
   {
     "title": "Table of contents",
     "level": "subsection",
-    "page": 46,
+    "page": 60,
     "anchor": "toc-title"
   },
   {
     "title": "Summary",
     "level": "subsection",
-    "page": 46,
+    "page": 60,
     "anchor": "summary"
   },
   {
     "title": "The Point",
     "level": "subsection",
-    "page": 46,
+    "page": 60,
     "anchor": "the-point"
   },
   {
     "title": "The Data",
     "level": "subsection",
-    "page": 46,
+    "page": 60,
     "anchor": "the-data"
   },
   {
     "title": "Warm Up",
     "level": "subsection",
-    "page": 46,
+    "page": 60,
     "anchor": "warm-up"
   },
   {
     "title": "That function width from last week’s homework",
     "level": "subsubsection",
-    "page": 46,
+    "page": 60,
     "anchor": "that-function-width-from-last-weeks-homework"
   },
   {
     "title": "Improving Speed and Precision at The Same Time",
     "level": "subsection",
-    "page": 46,
+    "page": 60,
     "anchor": "sec-improving-speed-and-precision"
   },
   {
     "title": "Visualizing Calibration",
     "level": "subsection",
-    "page": 46,
+    "page": 60,
     "anchor": "visualizing-calibration"
   },
   {
     "title": "Extra Credit: Sampling without Replacement",
     "level": "subsection",
-    "page": 46,
+    "page": 60,
     "anchor": "extra-credit-sampling-without-replacement"
   },
   {
     "title": "6  Homework: The Idea of Calibration – Prediction, Inference, and Causality",
     "level": "chapter",
-    "page": 47
+    "page": 61
   },
   {
     "title": "Table of contents",
     "level": "subsection",
-    "page": 47,
+    "page": 61,
     "anchor": "toc-title"
   },
   {
     "title": "A Die",
     "level": "section",
-    "page": 47,
+    "page": 61,
     "anchor": "a-die"
   },
   {
     "title": "A population of six sides",
     "level": "subsection",
-    "page": 47,
+    "page": 61,
     "anchor": "a-population-of-six-sides"
   },
   {
     "title": "Marginalization",
     "level": "subsection",
-    "page": 47,
+    "page": 61,
     "anchor": "marginalization"
   },
   {
     "title": "Estimation",
     "level": "subsection",
-    "page": 47,
+    "page": 61,
     "anchor": "estimation"
   },
   {
     "title": "Sample Size One",
     "level": "subsubsection",
-    "page": 47,
+    "page": 61,
     "anchor": "sample-size-one"
   },
   {
     "title": "Sample Size Two",
     "level": "subsubsection",
-    "page": 47,
+    "page": 61,
     "anchor": "sample-size-two"
   },
   {
     "title": "Simulating",
     "level": "section",
-    "page": 47,
+    "page": 61,
     "anchor": "simulating"
   },
   {
     "title": "NBA Data",
     "level": "section",
-    "page": 47,
+    "page": 61,
     "anchor": "nba-data"
   },
   {
     "title": "A population of six players",
     "level": "subsection",
-    "page": 47,
+    "page": 61,
     "anchor": "a-population-of-six-players"
   },
   {
     "title": "Two Samples",
     "level": "subsection",
-    "page": 47,
+    "page": 61,
     "anchor": "two-samples"
   },
   {
     "title": "An Estimation Problem",
     "level": "subsection",
-    "page": 47,
+    "page": 61,
     "anchor": "an-estimation-problem"
   },
   {
     "title": "Two Populations",
     "level": "section",
-    "page": 47,
+    "page": 61,
     "anchor": "two-populations"
   },
   {
     "title": "19  Homework: Comparing Estimators – Prediction, Inference, and Causality",
     "level": "chapter",
-    "page": 48
+    "page": 62
   },
   {
     "title": "Table of contents",
     "level": "subsection",
-    "page": 48,
+    "page": 62,
     "anchor": "toc-title"
   },
   {
     "title": "Introduction",
     "level": "section",
-    "page": 48,
+    "page": 62,
     "anchor": "introduction",
     "line": 38
   },
   {
     "title": "Summary",
     "level": "subsection",
-    "page": 48,
+    "page": 62,
     "anchor": "summary",
     "line": 40
   },
   {
     "title": "The Point",
     "level": "subsection",
-    "page": 48,
+    "page": 62,
     "anchor": "the-point",
     "line": 55
   },
   {
     "title": "Bias, Variance, and Tradeoffs",
     "level": "section",
-    "page": 48,
+    "page": 62,
     "anchor": "bias-variance-and-tradeoffs",
     "line": 60
   },
   {
     "title": "Review: Prior-Based Estimators",
     "level": "subsection",
-    "page": 48,
+    "page": 62,
     "anchor": "review-prior-based-estimators",
     "line": 62
   },
   {
     "title": "The Bias/Variance Tradeoff",
     "level": "subsection",
-    "page": 48,
+    "page": 62,
     "anchor": "the-biasvariance-tradeoff",
     "line": 81
   },
   {
     "title": "Consistency",
     "level": "subsection",
-    "page": 48,
+    "page": 62,
     "anchor": "consistency",
     "line": 342
   },
   {
     "title": "Convergence in Probability",
     "level": "section",
-    "page": 48,
+    "page": 62,
     "anchor": "convergence-in-probability",
     "line": 397
   },
   {
     "title": "What Consistency Implies",
     "level": "subsection",
-    "page": 48,
+    "page": 62,
     "anchor": "what-consistency-implies",
     "line": 461
   },
   {
     "title": "Negligible and Non-Negligible Bias",
     "level": "subsection",
-    "page": 48,
+    "page": 62,
     "anchor": "negligible-and-non-negligible-bias",
     "line": 472
   },
   {
     "title": "How Big a Sample?",
     "level": "subsection",
-    "page": 48,
+    "page": 62,
     "anchor": "how-big-a-sample",
     "line": 509
   },
   {
     "title": "The Rotational Design, Revisited",
     "level": "section",
-    "page": 48,
+    "page": 62,
     "anchor": "the-rotational-design-revisited",
     "line": 529
   },
   {
     "title": "Extra Credit: An Arrangement You Don’t Know",
     "level": "subsection",
-    "page": 48,
+    "page": 62,
     "anchor": "extra-credit-an-arrangement-you-dont-know",
     "line": 585
   },
   {
     "title": "3  Homework: Basic Descriptive Statistics – Prediction, Inference, and Causality",
     "level": "chapter",
-    "page": 49
+    "page": 63
   },
   {
     "title": "Table of contents",
     "level": "subsection",
-    "page": 49,
+    "page": 63,
     "anchor": "toc-title"
   },
   {
     "title": "Mean and Standard Deviation",
     "level": "section",
-    "page": 49,
+    "page": 63,
     "anchor": "mean-and-standard-deviation"
   },
   {
     "title": "Definitions",
     "level": "subsection",
-    "page": 49,
+    "page": 63,
     "anchor": "definitions"
   },
   {
     "title": "Calculations",
     "level": "subsection",
-    "page": 49,
+    "page": 63,
     "anchor": "calculations"
   },
   {
     "title": "Properties",
     "level": "subsection",
-    "page": 49,
+    "page": 63,
     "anchor": "properties"
   },
   {
     "title": "Visualization",
     "level": "subsection",
-    "page": 49,
+    "page": 63,
     "anchor": "visualization"
   },
   {
     "title": "Supreme Court Justices",
     "level": "section",
-    "page": 49,
+    "page": 63,
     "anchor": "supreme-court-justices"
   },
   {
     "title": "The Data",
     "level": "subsection",
-    "page": 49,
+    "page": 63,
     "anchor": "the-data"
   },
   {
     "title": "Breaking Down the Data",
     "level": "subsection",
-    "page": 49,
+    "page": 63,
     "anchor": "breaking-down-the-data"
   },
   {
     "title": "Frequencies, Indicators and Means",
     "level": "section",
-    "page": 49,
+    "page": 63,
     "anchor": "frequencies-indicators-and-means"
   },
   {
     "title": "Introduction",
     "level": "subsection",
-    "page": 49,
+    "page": 63,
     "anchor": "introduction"
   },
   {
     "title": "Calculating Frequencies in R",
     "level": "subsubsection",
-    "page": 49,
+    "page": 63,
     "anchor": "sec-freq-R"
   },
   {
     "title": "Visualization",
     "level": "subsection",
-    "page": 49,
+    "page": 63,
     "anchor": "visualization-1"
   },
   {
     "title": "Exercises",
     "level": "subsection",
-    "page": 49,
+    "page": 63,
     "anchor": "exercises"
   },
   {
     "title": "QTM 285 — Final Project Topics",
     "level": "chapter",
-    "page": 50
+    "page": 64
   },
   {
     "title": "topics-doc",
     "level": "section",
-    "page": 50,
+    "page": 64,
     "anchor": "topics-doc"
   },
   {
     "title": "1. Does anti-LGBTQ political messaging win elections?",
     "level": "subsection",
-    "page": 50,
+    "page": 64,
     "anchor": "does-anti-lgbtq-political-messaging-win-elections"
   },
   {
     "title": "2. What do résumé experiments tell us about discrimination?",
     "level": "subsection",
-    "page": 50,
+    "page": 64,
     "anchor": "what-do-résumé-experiments-tell-us-about-discrimination"
   },
   {
     "title": "3. What does hormone therapy do for women’s health?",
     "level": "subsection",
-    "page": 50,
+    "page": 64,
     "anchor": "what-does-hormone-therapy-do-for-womens-health"
   },
   {
     "title": "4. Can small incentives improve public health?",
     "level": "subsection",
-    "page": 50,
+    "page": 64,
     "anchor": "can-small-incentives-improve-public-health"
   },
   {
     "title": "5. Are healthcare algorithms measuring the right thing?",
     "level": "subsection",
-    "page": 50,
+    "page": 64,
     "anchor": "are-healthcare-algorithms-measuring-the-right-thing"
   },
   {
     "title": "6. Do student evaluations measure good teaching?",
     "level": "subsection",
-    "page": 50,
+    "page": 64,
     "anchor": "do-student-evaluations-measure-good-teaching"
   },
   {
     "title": "Calibrating Interval Estimates using the Bootstrap",
     "level": "chapter",
-    "page": 51
+    "page": 65
   },
   {
     "title": "Review",
     "level": "section",
-    "page": 51,
+    "page": 65,
     "anchor": "review"
   },
   {
     "title": "Point and Interval Estimation",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "point-and-interval-estimation"
   },
   {
     "title": "Calibration of Interval Estimates",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "calibration-of-interval-estimates"
   },
   {
     "title": "A Parametric Estimate of the Sampling Distribution",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "a-parametric-estimate-of-the-sampling-distribution"
   },
   {
     "title": "Sampling without Replacement",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "sampling-without-replacement"
   },
   {
     "title": "An Exercise",
     "level": "section",
-    "page": 51,
+    "page": 65,
     "anchor": "an-exercise"
   },
   {
     "title": "A Survey",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "a-survey"
   },
   {
     "title": "Our Sample",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "our-sample"
   },
   {
     "title": "One Bootstrap Sample",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "one-bootstrap-sample"
   },
   {
     "title": "Simulating a Few More Draws",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "simulating-a-few-more-draws"
   },
   {
     "title": "Our Tally",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "our-tally"
   },
   {
     "title": "A Rough Histogram",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "a-rough-histogram"
   },
   {
     "title": "A Fine Histogram",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "a-fine-histogram"
   },
   {
     "title": "The Estimate",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "the-estimate"
   },
   {
     "title": "Our Draws Against It",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "our-draws-against-it"
   },
   {
     "title": "The Bootstrap",
     "level": "section",
-    "page": 51,
+    "page": 65,
     "anchor": "the-bootstrap"
   },
   {
     "title": "The Bootstrap Interpretation in Our Turnout Poll",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "the-bootstrap-interpretation-in-our-turnout-poll"
   },
   {
     "title": "Bootstrapping",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "bootstrapping"
   },
   {
     "title": "The Bootstrap is Nonparametric",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "the-bootstrap-is-nonparametric"
   },
   {
     "title": "Beyond Binary Responses",
     "level": "section",
-    "page": 51,
+    "page": 65,
     "anchor": "beyond-binary-responses"
   },
   {
     "title": "Vote History",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "vote-history"
   },
   {
     "title": "No Parametric Form This Time",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "no-parametric-form-this-time"
   },
   {
     "title": "The Sampling Distribution of Average Vote History",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "the-sampling-distribution-of-average-vote-history"
   },
   {
     "title": "The Bootstrap Sampling Distribution of Average Vote History",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "the-bootstrap-sampling-distribution-of-average-vote-history"
   },
   {
     "title": "But We Can’t Argue That It Should",
     "level": "subsection",
-    "page": 51,
+    "page": 65,
     "anchor": "but-we-cant-argue-that-it-should"
-  },
-  {
-    "title": "Footnotes",
-    "level": "subsection",
-    "page": 51,
-    "anchor": "footnotes"
   },
   {
     "title": "Calibrating Interval Estimates with Binary Observations",
     "level": "chapter",
-    "page": 52
+    "page": 66
   },
   {
     "title": "Sampling and Calibration Review",
     "level": "section",
-    "page": 52,
+    "page": 66,
     "anchor": "sampling-and-calibration-review"
   },
   {
     "title": "Before the Election",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "before-the-election"
-  },
-  {
-    "title": "Your Sample",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "your-sample"
-  },
-  {
-    "title": "The Population",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "the-population"
   },
   {
     "title": "After the Election",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "after-the-election"
-  },
-  {
-    "title": "Your Sample",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "your-sample-1"
-  },
-  {
-    "title": "The Population",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "the-population-1"
   },
   {
     "title": "The Competition",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "the-competition"
   },
   {
     "title": "Calibration using the Sampling Distribution",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "calibration-using-the-sampling-distribution"
   },
   {
     "title": "Question",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "question"
   },
   {
     "title": "Calibration in Reality",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "calibration-in-reality"
   },
   {
     "title": "Probability Review",
     "level": "section",
-    "page": 52,
+    "page": 66,
     "anchor": "probability-review"
   },
   {
     "title": "Warm-up: Card Probabilities",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "warm-up-card-probabilities"
   },
   {
     "title": "Two Cards with Replacement",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "two-cards-with-replacement"
   },
   {
     "title": "Thinking about Marginalization",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "thinking-about-marginalization"
   },
   {
     "title": "Starting Simple",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "starting-simple"
   },
   {
     "title": "Finding the Distribution of \\(Y_1\\) in a Small Population",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "finding-the-distribution-of-y_1-in-a-small-population"
-  },
-  {
-    "title": "Generalizing to Larger Populations",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "generalizing-to-larger-populations"
   },
   {
     "title": "Finding the Distribution of \\(Y_1\\) in a Large Population",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "finding-the-distribution-of-y_1-in-a-large-population"
-  },
-  {
-    "title": "The Population",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "the-population-2"
-  },
-  {
-    "title": "The Joint",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "the-joint"
-  },
-  {
-    "title": "The Marginal",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "the-marginal"
-  },
-  {
-    "title": "Generalizing to Larger Populations",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "generalizing-to-larger-populations-1"
   },
   {
     "title": "Exercise: Two Calls to A Small Population",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "sec-two-calls-to-small"
   },
   {
     "title": "From Sampling to Coin Flip Sums: Two Responses",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "sec-sampling-to-sums-two"
-  },
-  {
-    "title": "The Joint",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "the-joint-1"
-  },
-  {
-    "title": "Partially Marginalized",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "partially-marginalized"
-  },
-  {
-    "title": "Fully Marginalized",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "fully-marginalized"
   },
   {
     "title": "From Sampling to Coin Flip Sums: \\(n\\) Responses.",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "from-sampling-to-coin-flip-sums-n-responses."
-  },
-  {
-    "title": "Partially Marginalized",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "partially-marginalized-1"
   },
   {
     "title": "The Binomial Distribution",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "the-binomial-distribution"
   },
   {
     "title": "Payoff",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "payoff"
   },
   {
     "title": "Sampling without Replacement",
     "level": "section",
-    "page": 52,
+    "page": 66,
     "anchor": "sampling-without-replacement"
   },
   {
     "title": "Warm-up: Card Probabilities without Replacement",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "warm-up-card-probabilities-without-replacement"
   },
   {
     "title": "The Pattern",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "the-pattern"
   },
   {
     "title": "Marginalization",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "marginalization"
-  },
-  {
-    "title": "Partially Marginalized",
-    "level": "subsubsection",
-    "page": 52,
-    "anchor": "partially-marginalized-2"
   },
   {
     "title": "The Hypergeometric Distribution",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "the-hypergeometric-distribution"
   },
   {
     "title": "Calibration using the Binomial Distribution",
     "level": "section",
-    "page": 52,
+    "page": 66,
     "anchor": "calibration-using-the-binomial-distribution"
   },
   {
     "title": "Looking Back on Your Success",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "looking-back-on-your-success"
   },
   {
     "title": "Calibration Comparison",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "calibration-comparison"
   },
   {
     "title": "Our Competitors’ Calibration",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "our-competitors-calibration"
   },
   {
     "title": "All of Our Competitors",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "all-of-our-competitors"
   },
   {
     "title": "Why Does it Work?",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "why-does-it-work"
   },
   {
     "title": "The Estimate Works. Why Does it Work?",
     "level": "subsection",
-    "page": 52,
+    "page": 66,
     "anchor": "the-estimate-works.-why-does-it-work"
-  },
-  {
-    "title": "Footnotes",
-    "level": "subsection",
-    "page": 52,
-    "anchor": "footnotes"
   },
   {
     "title": "Normal Approximation and Sample Size Calculation",
     "level": "chapter",
-    "page": 53
+    "page": 67
   },
   {
     "title": "Review",
     "level": "section",
-    "page": 53,
+    "page": 67,
     "anchor": "review"
   },
   {
     "title": "Where We Left Off: Exact and Guaranteed",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "where-we-left-off-exact-and-guaranteed"
   },
   {
     "title": "The Bootstrap",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "the-bootstrap"
   },
   {
     "title": "Normal Approximation",
     "level": "section",
-    "page": 53,
+    "page": 67,
     "anchor": "normal-approximation"
   },
   {
     "title": "The Normal Distribution",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "the-normal-distribution"
   },
   {
     "title": "Normal Approximation",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "normal-approximation-1"
   },
   {
     "title": "The Width of Normal Distributions",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "the-width-of-normal-distributions"
   },
   {
     "title": "Calibration Using Normal Approximation",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "calibration-using-normal-approximation"
   },
   {
     "title": "When This Works",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "when-this-works"
   },
   {
     "title": "Normal Approximation in Context",
     "level": "section",
-    "page": 53,
+    "page": 67,
     "anchor": "normal-approximation-in-context"
   },
   {
     "title": "A Proportion when Sampling with Replacement",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "a-proportion-when-sampling-with-replacement"
   },
   {
     "title": "A Proportion when Sampling without Replacement",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "a-proportion-when-sampling-without-replacement"
   },
   {
     "title": "A Mean when Sampling with Replacement",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "a-mean-when-sampling-with-replacement"
   },
   {
     "title": "Using Normal Approximation",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "using-normal-approximation"
   },
   {
     "title": "Sample Size Calculation",
     "level": "section",
-    "page": 53,
+    "page": 67,
     "anchor": "sample-size-calculation"
   },
   {
     "title": "An Interval for Turnout in 2020",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "an-interval-for-turnout-in-2020"
   },
   {
     "title": "Thinking Speculatively About Intervals",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "thinking-speculatively-about-intervals"
   },
   {
     "title": "The Easy Version",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "the-easy-version"
   },
   {
     "title": "Starting from Scratch",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "starting-from-scratch"
   },
   {
     "title": "Why Can We Use 1/4?",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "why-can-we-use-14"
   },
   {
     "title": "Case Study",
     "level": "section",
-    "page": 53,
+    "page": 67,
     "anchor": "case-study"
   },
   {
     "title": "The National Supported Work Demonstration",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "the-national-supported-work-demonstration"
   },
   {
     "title": "Activities",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "activities"
   },
   {
     "title": "Solutions and Discussion",
     "level": "subsection",
-    "page": 53,
+    "page": 67,
     "anchor": "solutions-and-discussion"
   },
   {
     "title": "Point and Interval Estimates",
     "level": "chapter",
-    "page": 54
+    "page": 68
   },
   {
     "title": "Review",
     "level": "section",
-    "page": 54,
+    "page": 68,
     "anchor": "review"
   },
   {
     "title": "Friday’s Lab",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "fridays-lab"
   },
   {
     "title": "Sampling Code",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "sampling-code"
   },
   {
     "title": "Sampling Distribution",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "sampling-distribution"
   },
   {
     "title": "Fake Data Simulation",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "fake-data-simulation"
   },
   {
     "title": "Visualizing the Sampling Distribution",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "visualizing-the-sampling-distribution"
   },
   {
     "title": "Sampling Distributions in Real Studies",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "sampling-distributions-in-real-studies"
   },
   {
     "title": "What Do We Do with a Sampling Distribution?",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "what-do-we-do-with-a-sampling-distribution"
   },
   {
     "title": "Polling",
     "level": "section",
-    "page": 54,
+    "page": 68,
     "anchor": "polling"
   },
   {
     "title": "Context",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "context"
   },
   {
     "title": "Polling Results",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "polling-results"
   },
   {
     "title": "Sample Versus Population",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "sample-versus-population"
-  },
-  {
-    "title": "Before the Election",
-    "level": "subsubsection",
-    "page": 54,
-    "anchor": "before-the-election"
-  },
-  {
-    "title": "After the Election",
-    "level": "subsubsection",
-    "page": 54,
-    "anchor": "after-the-election"
   },
   {
     "title": "Success!",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "success"
-  },
-  {
-    "title": "Before the Election",
-    "level": "subsubsection",
-    "page": 54,
-    "anchor": "before-the-election-1"
-  },
-  {
-    "title": "After the Election",
-    "level": "subsubsection",
-    "page": 54,
-    "anchor": "after-the-election-1"
   },
   {
     "title": "Review: Connecting Sample and Population",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "review-connecting-sample-and-population"
   },
   {
     "title": "Our Poll",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "our-poll"
   },
   {
     "title": "Our First Friend’s Poll",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "our-first-friends-poll"
   },
   {
     "title": "Our Second Friend’s Poll",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "our-second-friends-poll"
   },
   {
     "title": "The Sampling Distribution of our Estimate",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "the-sampling-distribution-of-our-estimate"
   },
   {
     "title": "The Sampling Distribution in R",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "the-sampling-distribution-in-r"
   },
   {
     "title": "Annotating the Sampling Distribution Histogram",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "annotating-the-sampling-distribution-histogram"
   },
   {
     "title": "Revisiting our Questions",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "revisiting-our-questions"
   },
   {
     "title": "Interval Estimation",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "interval-estimation"
   },
   {
     "title": "Interval Estimation: Our Friends’ Polls",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "interval-estimation-our-friends-polls"
   },
   {
     "title": "Interval Estimation: 100 Polls",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "interval-estimation-100-polls"
   },
   {
     "title": "Coverage Probability and Sampling Distributions",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "coverage-probability-and-sampling-distributions"
   },
   {
     "title": "Calculating Coverage",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "calculating-coverage"
   },
   {
     "title": "The Coverage Probability",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "the-coverage-probability"
   },
   {
     "title": "Ad-hoc Interval Estimates",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "ad-hoc-interval-estimates"
   },
   {
     "title": "Calibrated Interval Estimates",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "calibrated-interval-estimates"
   },
   {
     "title": "Using the Sampling Distribution for Calibration",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "using-the-sampling-distribution-for-calibration"
-  },
-  {
-    "title": "Review—Our Annotations",
-    "level": "subsubsection",
-    "page": 54,
-    "anchor": "reviewour-annotations"
   },
   {
     "title": "Using the Sampling Distribution for Calibration",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "using-the-sampling-distribution-for-calibration-1"
   },
   {
     "title": "A Problem",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "a-problem"
   },
   {
     "title": "Communication",
     "level": "section",
-    "page": 54,
+    "page": 68,
     "anchor": "communication"
   },
   {
     "title": "Why Confidence Intervals?",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "why-confidence-intervals"
   },
   {
     "title": "Don’t Make this Mistake",
     "level": "subsection",
-    "page": 54,
+    "page": 68,
     "anchor": "dont-make-this-mistake"
-  },
-  {
-    "title": "Footnotes",
-    "level": "subsection",
-    "page": 54,
-    "anchor": "footnotes"
   },
   {
     "title": "Sampling",
     "level": "chapter",
-    "page": 55
+    "page": 69
   },
   {
     "title": "Surveys",
     "level": "section",
-    "page": 55,
+    "page": 69,
     "anchor": "surveys"
   },
   {
     "title": "What A Population Looks Like",
     "level": "subsection",
-    "page": 55,
+    "page": 69,
     "anchor": "what-a-population-looks-like"
   },
   {
     "title": "What We’re Estimating",
     "level": "subsection",
-    "page": 55,
+    "page": 69,
     "anchor": "what-were-estimating"
   },
   {
     "title": "Estimating It",
     "level": "subsection",
-    "page": 55,
+    "page": 69,
     "anchor": "estimating-it"
   },
   {
     "title": "Convenience Sampling",
     "level": "subsection",
-    "page": 55,
+    "page": 69,
     "anchor": "convenience-sampling"
   },
   {
     "title": "Sampling with Replacement",
     "level": "subsection",
-    "page": 55,
+    "page": 69,
     "anchor": "sampling-with-replacement"
   },
   {
     "title": "Sampling without Replacement",
     "level": "subsection",
-    "page": 55,
+    "page": 69,
     "anchor": "sampling-without-replacement"
   },
   {
     "title": "Which do you think works best?",
     "level": "subsection",
-    "page": 55,
+    "page": 69,
     "anchor": "which-do-you-think-works-best"
   },
   {
     "title": "Fake Data Simulation",
     "level": "subsection",
-    "page": 55,
+    "page": 69,
     "anchor": "fake-data-simulation"
   },
   {
     "title": "Experiments",
     "level": "section",
-    "page": 55,
+    "page": 69,
     "anchor": "experiments"
   },
   {
     "title": "Introduction",
     "level": "chapter",
-    "page": 56
+    "page": 70
   },
   {
     "title": "Plan for Today",
     "level": "subsection",
-    "page": 56,
+    "page": 70,
     "anchor": "plan-for-today"
   },
   {
     "title": "Style",
     "level": "subsection",
-    "page": 56,
+    "page": 70,
     "anchor": "style"
   },
   {
     "title": "What This Class Is About",
     "level": "section",
-    "page": 56,
+    "page": 70,
     "anchor": "what-this-class-is-about"
   },
   {
     "title": "The Social Pressure Experiment",
     "level": "subsection",
-    "page": 56,
+    "page": 70,
     "anchor": "the-social-pressure-experiment"
   },
   {
     "title": "A Missed Opportunity?",
     "level": "subsection",
-    "page": 56,
+    "page": 70,
     "anchor": "a-missed-opportunity"
   },
   {
     "title": "Your Imaginary Mailer Campaign",
     "level": "subsection",
-    "page": 56,
+    "page": 70,
     "anchor": "your-imaginary-mailer-campaign"
   },
   {
     "title": "Step 1a. Individual-Level Prediction",
     "level": "subsection",
-    "page": 56,
+    "page": 70,
     "anchor": "step-1a.-individual-level-prediction"
   },
   {
     "title": "Step 1b. Summarizing Our Predictions",
     "level": "subsection",
-    "page": 56,
+    "page": 70,
     "anchor": "step-1b.-summarizing-our-predictions"
   },
   {
     "title": "Step 2. Inference",
     "level": "subsection",
-    "page": 56,
+    "page": 70,
     "anchor": "step-2.-inference"
-  },
-  {
-    "title": "Practice working with Distribution Plots",
-    "level": "subsubsection",
-    "page": 56,
-    "anchor": "practice-working-with-distribution-plots"
   },
   {
     "title": "Step 3. Causality",
     "level": "subsection",
-    "page": 56,
+    "page": 70,
     "anchor": "step-3.-causality"
   },
   {
     "title": "The Syllabus",
     "level": "section",
-    "page": 56,
+    "page": 70,
     "anchor": "the-syllabus"
   },
   {
     "title": "Letters",
     "level": "section",
-    "page": 56,
+    "page": 70,
     "anchor": "letters"
   },
   {
     "title": "Terminology",
     "level": "section",
-    "page": 56,
+    "page": 70,
     "anchor": "sec-terminology"
   }
 ]

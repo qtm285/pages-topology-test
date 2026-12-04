@@ -32,6 +32,14 @@ function pairedDelimiter(open, close) {
   }
 }
 
+function keepArg(index, count) {
+  return (ctx) => {
+    const args = ctx.consumeArgs(count)
+    ctx.pushTokens(args[index])
+    return ""
+  }
+}
+
 window.__tldaKatexMacros = {
   // physics: text spacers (\q… family)
   "\\qq": "\\quad\\text{#1}\\quad",
@@ -58,9 +66,18 @@ window.__tldaKatexMacros = {
   "\\qc": ",",
 
   // physics: delimiters & operators
-  // \qty is stripped (zero-arg no-op): \qty(x) → (x), \qty[x] → [x].
-  // The curly-brace case \qty{x} loses its braces — no clean KaTeX equivalent.
-  "\\qty": "",
+  // \qty dispatches on its delimiter: \qty(x) → (x), \qty[x] → [x], and
+  // \qty{x} keeps visible braces, as physics does. The same definition as the
+  // course's own KaTeX header (server/lib/fixtures/course-release/_quarto.yml);
+  // the old "" no-op dropped the braces. KaTeX binds the following group to #1
+  // once the expansion names it, so only the curly branch needs one.
+  "\\qty": (ctx) => {
+    const next = ctx.future()
+    if (next && next.text === "{") {
+      return "\\left\\{#1\\right\\}"
+    }
+    return ""
+  },
   "\\abs": "\\left|#1\\right|",
   "\\norm": "\\left\\|#1\\right\\|",
   "\\eval": "\\left.#1\\right|",
@@ -83,6 +100,9 @@ window.__tldaKatexMacros = {
   // silently literal at the renderer switch. Found by the used-minus-defined
   // gate rather than by anyone noticing a formula.
   "\\cross": "\\times",
+  "\\rmse": "\\operatorname{rmse}",
+  "\\MSE": "\\operatorname{MSE}",
+  "\\class": keepArg(1, 2),
   "\\tr": "\\operatorname{Tr}",
   "\\Tr": "\\operatorname{Tr}",
   "\\rank": "\\operatorname{rank}",
@@ -114,6 +134,8 @@ window.__tldaKatexMacros = {
   "\\argmin": "\\operatorname{argmin}",
   "\\invlogit": "\\operatorname{logit}^{-1}",
   "\\hVar": "\\widehat{\\operatorname{V}}",
+  "\\texttip": keepArg(0, 2),
+  "\\mathtip": keepArg(0, 2),
 
   // Paired delimiters. Skip, 2026-09-12: "i said \p \cb \sb".
   //
@@ -125,4 +147,7 @@ window.__tldaKatexMacros = {
   "\\p": pairedDelimiter("(", ")"),
   "\\sb": pairedDelimiter("[", "]"),
   "\\cb": pairedDelimiter("\\{", "\\}"),
+  "\\pp": "\\left(#1\\right)",
+  "\\sbb": "\\left[#1\\right]",
+  "\\cbb": "\\left\\{#1\\right\\}",
 }

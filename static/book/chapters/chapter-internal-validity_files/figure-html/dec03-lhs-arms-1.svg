@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='345.60pt' height='172.80pt' viewBox='0 0 345.60 172.80'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHwzNDUuNjB8MC4wMHwxNzIuODA='>
+    <rect x='0.00' y='0.00' width='345.60' height='172.80' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwzNDUuNjB8MC4wMHwxNzIuODA=)'>
+<rect x='0.00' y='0.00' width='345.60' height='172.80' style='stroke-width: 1.07; stroke: none;' />
+<rect x='57.31' y='7.97' width='232.50' height='148.71' style='stroke-width: 1.07; stroke: none;' />
+<polyline points='106.99,156.68 106.99,7.97 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='206.35,156.68 206.35,7.97 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='57.31,116.12 289.81,116.12 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='57.31,48.53 289.81,48.53 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='57.31,156.68 57.31,7.97 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='156.67,156.68 156.67,7.97 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='256.03,156.68 256.03,7.97 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='57.31' y1='156.68' x2='57.31' y2='7.97' style='stroke-width: 1.28; stroke: #808080; stroke-opacity: 0.35; stroke-linecap: butt;' />
+<circle cx='102.02' cy='48.53' r='4.20' style='stroke-width: 0.71; stroke: #F8766D; stroke-opacity: 0.90; fill: #F8766D; fill-opacity: 0.90;' />
+<circle cx='236.98' cy='116.12' r='4.20' style='stroke-width: 0.71; stroke: #00BFC4; stroke-opacity: 0.90; fill: #00BFC4; fill-opacity: 0.90;' />
+<text x='32.64' y='119.27' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='49.34px' lengthAdjust='spacingAndGlyphs'>quit program</text>
+<text x='32.64' y='51.68' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='40.58px' lengthAdjust='spacingAndGlyphs'>usual care</text>
+<text x='57.31' y='163.90' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='12.72px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='156.67' y='163.90' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='17.61px' lengthAdjust='spacingAndGlyphs'>12%</text>
+<text x='256.03' y='163.90' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='34.22px' lengthAdjust='spacingAndGlyphs'>24% quit</text>
+</g>
+</g>
+</svg>

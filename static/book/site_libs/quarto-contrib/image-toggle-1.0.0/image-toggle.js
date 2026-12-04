@@ -17,12 +17,12 @@
   const watched = new WeakSet();
 
   // The toggle frames: direct children of the cells wrapper that hold one figure each,
-  // either a div wrapping a .cell or a bare .cell.
+  // either a div wrapping a .cell (or a plain image, as deck frames can be) or a bare .cell.
   function findFrames(cellsWrapper) {
     const frames = [];
     for (const child of Array.from(cellsWrapper.children)) {
       if (child.nodeType !== 1) continue;
-      if (child.tagName === 'DIV' && child.querySelector('.cell')) {
+      if (child.tagName === 'DIV' && (child.classList.contains('image-toggle-frame') || child.querySelector('.cell, img, svg'))) {
         frames.push(child);
       } else if (child.classList.contains('cell')) {
         frames.push(child);
@@ -35,20 +35,30 @@
   // time are ready at DOMContentLoaded; WebR figures are empty until webR boots
   // and runs, which takes minutes.
   function isReady(container) {
+    // Frames marked explicitly (the deck reader marks its own, which may be
+    // text, or empty) are complete as rendered: nothing to wait for.
+    const marked = container.querySelectorAll(':scope > .image-toggle-frame');
+    if (marked.length) return marked.length >= 2;
     if (container.querySelectorAll('img, svg').length < 2) return false;
-    const cellsWrapper = container.querySelector('[aria-describedby]');
-    if (!cellsWrapper) return false;
-    return findFrames(cellsWrapper).filter(f => f.querySelector('img, svg')).length >= 2;
+    return findFrames(cellsWrapperOf(container)).filter(f => f.querySelector('img, svg')).length >= 2;
+  }
+
+  // Quarto wraps a captioned figure's frames in an [aria-describedby] div.
+  // An uncaptioned container (as the deck reader makes) holds them directly.
+  // Explicitly marked frames are the container's own children, and their
+  // contents may hold captioned figures of their own: those win.
+  function cellsWrapperOf(container) {
+    if (container.querySelector(':scope > .image-toggle-frame')) return container;
+    return container.querySelector('[aria-describedby]') || container;
   }
 
   // Initialize when the plots arrive. One observer per container, disconnected
   // the moment it fires, so a container is never initialized twice.
   function watchForImages(container) {
     if (watched.has(container)) return;
-    // The figure wrapper is baked at render time. A container without one — a
-    // .image-toggle with no id, so no caption — will never grow one, and
-    // initImageToggle would bail on it anyway. Nothing to wait for.
-    if (!container.querySelector('[aria-describedby]')) return;
+    // Frames are baked at render time; a container with fewer than two will
+    // never grow more, and initImageToggle would bail on it. Nothing to wait for.
+    if (findFrames(cellsWrapperOf(container)).length < 2) return;
     watched.add(container);
     const observer = new MutationObserver(() => {
       if (!isReady(container)) return;
@@ -74,14 +84,15 @@
     const useScroll = (mode === 'scroll' || mode === 'both');
     const useHover = (mode === 'hover' || mode === 'both');
     const useSteps = (mode === 'steps') && stepsSelector;
-    const useSidebar = (layout === 'sidebar') && stepsSelector;
+    // 'pin' lays out like 'sidebar' and then pins figure and steps together
+    // while scrolling flips the frames: nothing on screen moves mid-flipbook.
+    const usePin = (layout === 'pin') && stepsSelector;
+    const useSidebar = (layout === 'sidebar' || usePin) && stepsSelector;
     
     let currentIndex = 0;
     let autoEnabled = (useScroll || useHover || useSteps);
 
-    // Find the wrapper div that contains the cells (aria-describedby div)
-    const cellsWrapper = container.querySelector('[aria-describedby]');
-    if (!cellsWrapper) return;
+    const cellsWrapper = cellsWrapperOf(container);
 
     const cells = findFrames(cellsWrapper);
     if (cells.length < 2) return;
@@ -281,12 +292,20 @@
         // Steps column
         const stepsCol = document.createElement('div');
         stepsCol.className = 'image-toggle-steps';
-        
+
         // Move step elements into the steps column
         stepElements.forEach(step => {
           stepsCol.appendChild(step);
         });
         sidebar.appendChild(stepsCol);
+
+        if (usePin) {
+          const stage = document.createElement('div');
+          stage.className = 'image-toggle-stage';
+          stage.appendChild(figureCol);
+          stage.appendChild(stepsCol);
+          sidebar.appendChild(stage);
+        }
         
         // If we have nested groups, set up the collapsible structure
         if (hasNestedGroups) {
@@ -357,12 +376,57 @@
         });
       }
       
+      // Pin: the figure and its steps sit on a sticky stage inside a runway
+      // taller than the stage by one flip distance per frame change. Scrolling
+      // through the runway is ordinary page scrolling; the stage holds still
+      // and the scroll position picks the frame. A stage taller than the
+      // viewport cannot be pinned whole, so it falls back to the sidebar
+      // behaviour rather than clip the text.
+      const pinRunway = usePin ? container.closest('.image-toggle-sidebar') : null;
+      const pinStage = pinRunway ? pinRunway.querySelector('.image-toggle-stage') : null;
+      let pinned = false;
+      function flipDistance() { return window.innerHeight * 0.25; }
+      function layoutPin() {
+        if (!pinRunway) return;
+        pinRunway.style.height = '';
+        // Measure the stage as it would be pinned: pinned styling can change
+        // its height (steps with no text take no room there).
+        pinRunway.classList.add('pinned');
+        pinned = pinStage.offsetHeight <= window.innerHeight;
+        pinRunway.classList.toggle('pinned', pinned);
+        if (pinned) {
+          pinRunway.style.height = (pinStage.offsetHeight + (cells.length - 1) * flipDistance()) + 'px';
+        }
+      }
+      layoutPin();
+      window.addEventListener('resize', () => { layoutPin(); onStepsScroll(); });
+      window.addEventListener('load', () => { layoutPin(); onStepsScroll(); });
+
+      function pinnedIndex() {
+        const travelled = -pinRunway.getBoundingClientRect().top;
+        const progress = travelled / ((cells.length - 1) * flipDistance());
+        return Math.max(0, Math.min(cells.length - 1, Math.floor(progress * cells.length)));
+      }
+
       function onStepsScroll() {
         if (!autoEnabled) return;
-        
-        // Trigger point: higher (earlier) for non-sidebar since steps are shorter
-        const viewportMiddle = useSidebar 
-          ? window.innerHeight * 0.4 
+
+        if (pinned) {
+          const targetIndex = pinnedIndex();
+          if (targetIndex !== currentIndex) showCell(targetIndex);
+          stepElements.forEach((el, i) => {
+            el.classList.toggle('active-step', i === targetIndex);
+            el.classList.toggle('future-step', i > targetIndex);
+          });
+          return;
+        }
+
+        // Trigger point. With the sticky figure, a step takes over just as it
+        // comes out from under the figure, so the frame matches the text being
+        // read right below it. Without it, steps are shorter: trigger lower.
+        const figureCol = useSidebar ? container.closest('.image-toggle-figure') : null;
+        const viewportMiddle = figureCol
+          ? figureCol.getBoundingClientRect().bottom + window.innerHeight * 0.05
           : window.innerHeight * 0.7;
         
         // Find which step is closest to the trigger point

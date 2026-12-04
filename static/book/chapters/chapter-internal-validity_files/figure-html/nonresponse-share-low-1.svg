@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='633.60pt' height='253.44pt' viewBox='0 0 633.60 253.44'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw2MzMuNjB8MC4wMHwyNTMuNDQ='>
+    <rect x='0.00' y='0.00' width='633.60' height='253.44' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw2MzMuNjB8MC4wMHwyNTMuNDQ=)'>
+<rect x='0.000000000000064' y='0.000000000000057' width='633.60' height='253.44' style='stroke-width: 1.07; stroke: none;' />
+<rect x='147.69' y='7.97' width='465.99' height='229.35' style='stroke-width: 1.07; stroke: none;' />
+<polyline points='147.69,230.49 613.67,230.49 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='147.69,158.59 613.67,158.59 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='147.69,86.70 613.67,86.70 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='147.69,14.80 613.67,14.80 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='253.59,237.32 253.59,7.97 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='374.63,237.32 374.63,7.97 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='495.67,237.32 495.67,7.97 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='147.69,194.54 613.67,194.54 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='147.69,122.64 613.67,122.64 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='147.69,50.75 613.67,50.75 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='193.08,237.32 193.08,7.97 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='314.11,237.32 314.11,7.97 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='435.15,237.32 435.15,7.97 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='556.18,237.32 556.18,7.97 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='314.11' y1='237.32' x2='314.11' y2='7.97' style='stroke-width: 1.49; stroke: #808080; stroke-opacity: 0.50; stroke-linecap: butt;' />
+<line x1='308.06' y1='50.75' x2='310.08' y2='50.75' style='stroke-width: 1.07; stroke: #EF476F; stroke-opacity: 0.50; stroke-linecap: butt;' />
+<line x1='298.98' y1='122.64' x2='304.03' y2='122.64' style='stroke-width: 1.07; stroke: #EF476F; stroke-opacity: 0.50; stroke-linecap: butt;' />
+<line x1='310.08' y1='50.75' x2='326.22' y2='50.75' style='stroke-width: 1.07; stroke: #118AB2; stroke-linecap: butt;' />
+<line x1='304.03' y1='122.64' x2='344.37' y2='122.64' style='stroke-width: 1.07; stroke: #118AB2; stroke-linecap: butt;' />
+<text x='77.83' y='197.69' text-anchor='middle' style='font-size: 8.80px;fill: none; font-family: "Arial";' textLength='139.72px' lengthAdjust='spacingAndGlyphs'>42% stopped pills in WHI (π = 58%)</text>
+<text x='77.83' y='125.79' text-anchor='middle' style='font-size: 8.80px;fill: #606C70; font-family: "Arial";' textLength='107.98px' lengthAdjust='spacingAndGlyphs'>5% nonresponse (π = 95%)</text>
+<text x='77.83' y='53.90' text-anchor='middle' style='font-size: 8.80px;fill: #606C70; font-family: "Arial";' textLength='107.98px' lengthAdjust='spacingAndGlyphs'>2% nonresponse (π = 98%)</text>
+<text x='193.08' y='244.54' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='17.36px' lengthAdjust='spacingAndGlyphs'>0.6×</text>
+<text x='314.11' y='244.54' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='48.66px' lengthAdjust='spacingAndGlyphs'>1× observed</text>
+<text x='435.15' y='244.54' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='17.36px' lengthAdjust='spacingAndGlyphs'>1.4×</text>
+<text x='556.18' y='244.54' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='17.36px' lengthAdjust='spacingAndGlyphs'>1.8×</text>
+</g>
+</g>
+</svg>

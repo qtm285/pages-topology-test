@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='345.60pt' height='207.36pt' viewBox='0 0 345.60 207.36'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHwzNDUuNjB8MC4wMHwyMDcuMzY='>
+    <rect x='0.00' y='0.00' width='345.60' height='207.36' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwzNDUuNjB8MC4wMHwyMDcuMzY=)'>
+<rect x='0.00' y='0.00' width='345.60' height='207.36' style='stroke-width: 1.07; stroke: none;' />
+<rect x='39.02' y='21.92' width='262.75' height='169.32' style='stroke-width: 1.07; stroke: none;' />
+<polyline points='39.02,169.57 301.76,169.57 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='39.02,119.25 301.76,119.25 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='39.02,56.26 301.76,56.26 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='72.64,191.24 72.64,21.92 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='150.72,191.24 150.72,21.92 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='248.47,191.24 248.47,21.92 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='39.02,191.24 301.76,191.24 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='39.02,147.90 301.76,147.90 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='39.02,90.61 301.76,90.61 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='39.02,21.92 301.76,21.92 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='39.02,191.24 39.02,21.92 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='106.27,191.24 106.27,21.92 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='195.17,191.24 195.17,21.92 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='301.76,191.24 301.76,21.92 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<rect x='95.51' y='21.92' width='206.26' height='169.32' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #118AB2; fill-opacity: 0.14;' />
+<line x1='95.51' y1='191.24' x2='95.51' y2='21.92' style='stroke-width: 2.88; stroke: #118AB2; stroke-linecap: butt;' />
+<text x='100.24' y='48.09' style='font-size: 10.81px; font-weight: bold;fill: #118AB2; font-family: "Arial";' textLength='27.31px' lengthAdjust='spacingAndGlyphs'>1.79×</text>
+<circle cx='139.35' cy='189.17' r='3.88' style='stroke-width: 0.71; stroke: #526066; fill: #526066;' />
+<circle cx='275.71' cy='176.26' r='3.88' style='stroke-width: 0.71; stroke: #526066; fill: #526066;' />
+<circle cx='211.55' cy='90.21' r='3.88' style='stroke-width: 0.71; stroke: #EF476F; fill: #EF476F;' />
+<text x='139.35' y='180.65' text-anchor='middle' style='font-size: 10.95px; font-weight: bold;fill: #526066; font-family: "Arial";' textLength='53.56px' lengthAdjust='spacingAndGlyphs'>unmarried</text>
+<text x='263.30' y='181.44' text-anchor='end' style='font-size: 10.95px; font-weight: bold;fill: #526066; font-family: "Arial";' textLength='29.23px' lengthAdjust='spacingAndGlyphs'>Black</text>
+<text x='211.55' y='108.08' text-anchor='middle' style='font-size: 10.95px; font-weight: bold;fill: #EF476F; font-family: "Arial";' textLength='79.92px' lengthAdjust='spacingAndGlyphs'>no '74 earnings</text>
+<text x='170.39' y='15.40' text-anchor='middle' style='font-size: 11.38px;fill: #606C70; font-family: "Arial";' textLength='88.34px' lengthAdjust='spacingAndGlyphs'>Cornfield’s bound</text>
+<text x='23.49' y='194.39' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='10.03px' lengthAdjust='spacingAndGlyphs'>1×</text>
+<text x='23.49' y='151.05' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='10.03px' lengthAdjust='spacingAndGlyphs'>2×</text>
+<text x='23.49' y='93.76' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='10.03px' lengthAdjust='spacingAndGlyphs'>5×</text>
+<text x='23.49' y='25.07' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='31.05px' lengthAdjust='spacingAndGlyphs'>15× risk</text>
+<text x='39.02' y='198.46' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='10.03px' lengthAdjust='spacingAndGlyphs'>1×</text>
+<text x='106.27' y='198.46' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='10.03px' lengthAdjust='spacingAndGlyphs'>2×</text>
+<text x='195.17' y='198.46' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='10.03px' lengthAdjust='spacingAndGlyphs'>5×</text>
+<text x='301.76' y='198.46' text-anchor='middle' style='font-size: 8.80px;fill: #AAAAAA; font-family: "Arial";' textLength='51.09px' lengthAdjust='spacingAndGlyphs'>15× common</text>
+</g>
+</g>
+</svg>
