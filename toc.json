@@ -704,52 +704,325 @@
     "page": 10
   },
   {
-    "title": "Table of contents",
-    "level": "subsection",
-    "page": 10,
-    "anchor": "toc-title"
-  },
-  {
-    "title": "Calibration",
+    "title": "Sampling and Calibration Review",
     "level": "section",
     "page": 10,
-    "anchor": "sec-calibration"
+    "anchor": "sampling-and-calibration-review",
+    "line": 6
   },
   {
     "title": "Before the Election",
     "level": "subsection",
     "page": 10,
-    "anchor": "before-the-election"
+    "anchor": "before-the-election",
+    "line": 9
   },
   {
-    "title": "Programming the calibration calculation",
+    "title": "Your Sample",
     "level": "subsubsection",
     "page": 10,
-    "anchor": "programming-the-calibration-calculation"
+    "anchor": "your-sample",
+    "line": 226
+  },
+  {
+    "title": "The Population",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "the-population",
+    "line": 237
+  },
+  {
+    "title": "After the Election",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "after-the-election",
+    "line": 260
+  },
+  {
+    "title": "Your Sample",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "your-sample-1",
+    "line": 273
+  },
+  {
+    "title": "The Population",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "the-population-1",
+    "line": 285
   },
   {
     "title": "The Competition",
     "level": "subsection",
     "page": 10,
-    "anchor": "the-competition"
+    "anchor": "the-competition",
+    "line": 305
   },
   {
     "title": "Calibration using the Sampling Distribution",
     "level": "subsection",
     "page": 10,
-    "anchor": "calibration-using-the-sampling-distribution"
+    "anchor": "calibration-using-the-sampling-distribution",
+    "line": 361
   },
   {
     "title": "Question",
     "level": "subsection",
     "page": 10,
-    "anchor": "question"
+    "anchor": "question",
+    "line": 387
   },
   {
     "title": "Calibration in Reality",
     "level": "subsection",
     "page": 10,
-    "anchor": "calibration-in-reality"
+    "anchor": "calibration-in-reality",
+    "line": 416
+  },
+  {
+    "title": "Probability Review",
+    "level": "section",
+    "page": 10,
+    "anchor": "probability-review",
+    "line": 467
+  },
+  {
+    "title": "Warm-up: Card Probabilities",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "warm-up-card-probabilities",
+    "line": 474
+  },
+  {
+    "title": "Two Cards with Replacement",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "two-cards-with-replacement",
+    "line": 499
+  },
+  {
+    "title": "Thinking about Marginalization",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "thinking-about-marginalization",
+    "line": 525
+  },
+  {
+    "title": "Starting Simple",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "starting-simple",
+    "line": 534
+  },
+  {
+    "title": "Finding the Distribution of Y_1 in a Small Population",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "finding-the-distribution-of-y_1-in-a-small-population",
+    "line": 569
+  },
+  {
+    "title": "Generalizing to Larger Populations",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "generalizing-to-larger-populations",
+    "line": 648
+  },
+  {
+    "title": "Finding the Distribution of Y_1 in a Large Population",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "finding-the-distribution-of-y_1-in-a-large-population",
+    "line": 655
+  },
+  {
+    "title": "The Population",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "the-population-2",
+    "line": 659
+  },
+  {
+    "title": "The Joint",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "the-joint",
+    "line": 672
+  },
+  {
+    "title": "The Marginal",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "the-marginal",
+    "line": 685
+  },
+  {
+    "title": "Generalizing to Larger Populations",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "generalizing-to-larger-populations-1",
+    "line": 696
+  },
+  {
+    "title": "Exercise: Two Calls to A Small Population",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "sec-two-calls-to-small",
+    "line": 719
+  },
+  {
+    "title": "From Sampling to Coin Flip Sums: Two Responses",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "sec-sampling-to-sums-two",
+    "line": 803
+  },
+  {
+    "title": "The Joint",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "the-joint-1",
+    "line": 807
+  },
+  {
+    "title": "Partially Marginalized",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "partially-marginalized",
+    "line": 821
+  },
+  {
+    "title": "Fully Marginalized",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "fully-marginalized",
+    "line": 832
+  },
+  {
+    "title": "From Sampling to Coin Flip Sums: n Responses.",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "from-sampling-to-coin-flip-sums-n-responses.",
+    "line": 887
+  },
+  {
+    "title": "Partially Marginalized",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "partially-marginalized-1",
+    "line": 918
+  },
+  {
+    "title": "The Binomial Distribution",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "the-binomial-distribution",
+    "line": 1026
+  },
+  {
+    "title": "Payoff",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "payoff",
+    "line": 1071
+  },
+  {
+    "title": "Sampling without Replacement",
+    "level": "section",
+    "page": 10,
+    "anchor": "sampling-without-replacement",
+    "line": 1159
+  },
+  {
+    "title": "Warm-up: Card Probabilities without Replacement",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "warm-up-card-probabilities-without-replacement",
+    "line": 1163
+  },
+  {
+    "title": "The Pattern",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "the-pattern",
+    "line": 1187
+  },
+  {
+    "title": "Marginalization",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "marginalization",
+    "line": 1196
+  },
+  {
+    "title": "Partially Marginalized",
+    "level": "subsubsection",
+    "page": 10,
+    "anchor": "partially-marginalized-2",
+    "line": 1227
+  },
+  {
+    "title": "The Hypergeometric Distribution",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "the-hypergeometric-distribution",
+    "line": 1314
+  },
+  {
+    "title": "Calibration using the Binomial Distribution",
+    "level": "section",
+    "page": 10,
+    "anchor": "calibration-using-the-binomial-distribution",
+    "line": 1367
+  },
+  {
+    "title": "Looking Back on Your Success",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "looking-back-on-your-success",
+    "line": 1369
+  },
+  {
+    "title": "Calibration Comparison",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "calibration-comparison",
+    "line": 1393
+  },
+  {
+    "title": "Our Competitors’ Calibration",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "our-competitors-calibration",
+    "line": 1426
+  },
+  {
+    "title": "All of Our Competitors",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "all-of-our-competitors",
+    "line": 1484
+  },
+  {
+    "title": "Why Does it Work?",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "why-does-it-work",
+    "line": 1510
+  },
+  {
+    "title": "The Estimate Works. Why Does it Work?",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "the-estimate-works.-why-does-it-work",
+    "line": 1548
+  },
+  {
+    "title": "Footnotes",
+    "level": "subsection",
+    "page": 10,
+    "anchor": "footnotes"
   },
   {
     "title": "Sampling with Replacement and the Binomial Distribution",
