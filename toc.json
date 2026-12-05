@@ -1602,81 +1602,316 @@
     "anchor": "appendix-throwing-rolls-away"
   },
   {
-    "title": "Means and Markov’s Inequality",
+    "title": "Random Variables and Moments",
     "level": "chapter",
     "page": 17
   },
   {
-    "title": "Table of contents",
+    "title": "Sampling, Location, and Spread",
     "level": "subsection",
     "page": 17,
-    "anchor": "toc-title"
+    "anchor": "sampling-location-and-spread",
+    "line": 6
   },
   {
-    "title": "How we got here",
+    "title": "Same Center, Different Widths",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "same-center-different-widths",
+    "line": 484
+  },
+  {
+    "title": "Random Variables",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "sec-random-variables",
+    "line": 507
+  },
+  {
+    "title": "Expectation and Location",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "expectation-and-location",
+    "line": 522
+  },
+  {
+    "title": "Spread and Centered Variables",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "spread-and-centered-variables",
+    "line": 597
+  },
+  {
+    "title": "Visualizing Variance",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "visualizing-variance",
+    "line": 679
+  },
+  {
+    "title": "What do we do when we don’t know the formula for the sampling distribution",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "what-do-we-do-when-we-dont-know-the-formula-for-the-sampling-distribution",
+    "line": 745
+  },
+  {
+    "title": "Marginalization",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "sec-rv-marginalization",
+    "line": 752
+  },
+  {
+    "title": "Probability as Expectation",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "probability-as-expectation",
+    "line": 999
+  },
+  {
+    "title": "The Indicator’s Distribution",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "the-indicators-distribution",
+    "line": 1016
+  },
+  {
+    "title": "Linearity of Expectations",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "linearity-of-expectations",
+    "line": 1040
+  },
+  {
+    "title": "Proof of Linearity",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "proof-of-linearity",
+    "line": 1053
+  },
+  {
+    "title": "Monotonicity of Expectations",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "monotonicity-of-expectations",
+    "line": 1077
+  },
+  {
+    "title": "Sampling Uniformly at Random",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "sampling-uniformly-at-random",
+    "line": 1092
+  },
+  {
+    "title": "Two Draws",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "two-draws",
+    "line": 1100
+  },
+  {
+    "title": "Average over the Population",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "average-over-the-population",
+    "line": 1137
+  },
+  {
+    "title": "Functions of a Uniform Draw",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "functions-of-a-uniform-draw",
+    "line": 1159
+  },
+  {
+    "title": "Unbiasedness of the Sample Mean",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "unbiasedness-of-the-sample-mean",
+    "line": 1171
+  },
+  {
+    "title": "What Is Special about the Binomial?",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "what-is-special-about-the-binomial",
+    "line": 1189
+  },
+  {
+    "title": "Factorization of Products of Independent Random Variables",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "factorization-of-products-of-independent-random-variables",
+    "line": 1199
+  },
+  {
+    "title": "Why These Are Equivalent",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "why-these-are-equivalent",
+    "line": 1213
+  },
+  {
+    "title": "Two Draws: Responses",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "two-draws-responses",
+    "line": 1231
+  },
+  {
+    "title": "From Four People to a Population",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "from-four-people-to-a-population",
+    "line": 1251
+  },
+  {
+    "title": "Binary Moments on One Picture",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "binary-moments-on-one-picture",
+    "line": 1263
+  },
+  {
+    "title": "Expectation",
+    "level": "subsubsection",
+    "page": 17,
+    "anchor": "expectation",
+    "line": 1275
+  },
+  {
+    "title": "Second Moment",
+    "level": "subsubsection",
+    "page": 17,
+    "anchor": "second-moment",
+    "line": 1284
+  },
+  {
+    "title": "Variance",
+    "level": "subsubsection",
+    "page": 17,
+    "anchor": "variance",
+    "line": 1295
+  },
+  {
+    "title": "Centered Products",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "centered-products",
+    "line": 1307
+  },
+  {
+    "title": "Independence in a Game",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "independence-in-a-game",
+    "line": 1324
+  },
+  {
+    "title": "Same Margins, Different Game",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "same-margins-different-game",
+    "line": 1337
+  },
+  {
+    "title": "References",
     "level": "section",
     "page": 17,
-    "anchor": "sec-marginalization"
+    "anchor": "references",
+    "line": 1371
   },
   {
-    "title": "Two calls",
+    "title": "Collapsing Calls into Binary Responses",
     "level": "subsection",
     "page": 17,
-    "anchor": "two-calls"
+    "anchor": "collapsing-calls-into-binary-responses",
+    "line": 1373
   },
   {
-    "title": "Changing the population",
+    "title": "Collapsing Calls into Nonbinary Responses",
     "level": "subsection",
     "page": 17,
-    "anchor": "changing-the-population"
+    "anchor": "collapsing-calls-into-nonbinary-responses",
+    "line": 1383
   },
   {
-    "title": "Three calls",
+    "title": "Squaring Sums",
     "level": "subsection",
     "page": 17,
-    "anchor": "three-calls"
+    "anchor": "sec-squaring-sums",
+    "line": 1396
   },
   {
-    "title": "One or two calls out of three",
+    "title": "Cumulative Distribution Functions",
     "level": "subsection",
     "page": 17,
-    "anchor": "one-or-two-calls-out-of-three"
+    "anchor": "cumulative-distribution-functions",
+    "line": 1421
   },
   {
-    "title": "Expectations",
+    "title": "Three Distribution Shapes",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "three-distribution-shapes",
+    "line": 1436
+  },
+  {
+    "title": "Appendix: The Nightmare Way",
     "level": "section",
     "page": 17,
-    "anchor": "sec-expectation"
+    "anchor": "appendix-the-nightmare-way",
+    "line": 1466
   },
   {
-    "title": "Unbiasedness",
-    "level": "section",
-    "page": 17,
-    "anchor": "sec-unbiasedness"
-  },
-  {
-    "title": "From an expectation to a probability bound",
-    "level": "section",
-    "page": 17,
-    "anchor": "from-an-expectation-to-a-probability-bound"
-  },
-  {
-    "title": "Indicators count the observations in an event",
+    "title": "Start from the Fully Marginalized Table",
     "level": "subsection",
     "page": 17,
-    "anchor": "indicators-count-the-observations-in-an-event"
+    "anchor": "start-from-the-fully-marginalized-table",
+    "line": 1470
   },
   {
-    "title": "Markov’s inequality",
+    "title": "Walk Back to the Response Sequences",
     "level": "subsection",
     "page": 17,
-    "anchor": "markovs-inequality"
+    "anchor": "walk-back-to-the-response-sequences",
+    "line": 1497
   },
   {
-    "title": "What Markov misses about a sample mean",
+    "title": "Walk Back to the Calls",
     "level": "subsection",
     "page": 17,
-    "anchor": "what-markov-misses-about-a-sample-mean"
+    "anchor": "walk-back-to-the-calls",
+    "line": 1528
+  },
+  {
+    "title": "What the Shortcut Reused",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "what-the-shortcut-reused",
+    "line": 1564
+  },
+  {
+    "title": "Bias: A Reference Picture",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "bias-a-reference-picture",
+    "line": 1574
+  },
+  {
+    "title": "What Bias Is",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "what-bias-is",
+    "line": 1611
+  },
+  {
+    "title": "Footnotes",
+    "level": "subsection",
+    "page": 17,
+    "anchor": "footnotes"
   },
   {
     "title": "Chebyshev’s Inequality and Variance",

@@ -184,7 +184,7 @@
       "width": 1041,
       "height": 1000,
       "file": "static/book/chapters/chapter-random-variables-and-moments.html",
-      "title": "Means and Markov’s Inequality",
+      "title": "Random Variables and Moments",
       "source": {
         "type": "project-source",
         "format": "qmd",
