@@ -18,6 +18,9 @@ main .reader-stage h2 { margin-top: .8rem; }
 main .reader-stage .katex-display { margin: .4em 0; }
 main .reader-stage .column { overflow-x: auto; }
 main .reader-stage .r-stack { grid-template-columns: minmax(0,1fr); }
+/* Text-only stacks read in order in the chapter; a superseded build-up step is dropped */
+main .r-stack.reader-flow { display: block; }
+main .r-stack.reader-flow > .fragment.reader-hidden { display: none; }
 
 /* Italicized role subheadings & micro-labels so chapter intent is always clear */
 main h3.chapter-role-heading {
@@ -187,7 +190,11 @@ main .reader-cue-prose {
   position: relative;
   padding-top: 1.5rem;
   margin-top: -0.75rem;
-  padding-right: 9.2rem;
+  /* Pen tuning for the step cues (see sequence.js). */
+  --cue-smoothing: 3;
+  --cue-speed-gain: 0.01;
+  --cue-stickiness: 12;
+  --cue-dwell: 60;
 }
 main .reader-cue-prose > *:not(.reader-under-svg):not(.reader-margin-cue) {
   position: relative;
@@ -224,10 +231,10 @@ main .quiet-arrow-head {
   stroke: none;
 }
 
-/* Ultra-quiet right-margin indicators: zero bright flashing in peripheral vision */
+/* Ultra-quiet right-margin indicators, drawn outside the text column so the prose keeps its full width */
 main .reader-margin-cue {
   position: absolute;
-  right: 0;
+  left: calc(100% + 1.2rem);
   width: 8.4rem;
   z-index: 2;
   display: flex;
@@ -267,11 +274,6 @@ main .reader-margin-step {
 main .reader-margin-step.active-step {
   color: rgba(7, 59, 76, 0.52);
   border-bottom-color: rgba(7, 59, 76, 0.38);
-}
-
-@media (max-width: 540px) {
-  main .reader-cue-prose { padding-right: 0; }
-  main .reader-margin-cue { display: none; }
 }
 
 @media print {

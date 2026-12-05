@@ -83,6 +83,9 @@
     return segs;
   }
 
+  // Opt-in (sequence-text: flow in the page metadata): a deck read as a chapter.
+  const TEXT_FLOW = Boolean(document.querySelector('meta[name="sequence-text"][content="flow"]'));
+
   function ownNodes(section, selector) {
     return [...section.querySelectorAll(selector)].filter(el => el.closest('section') === section);
   }
@@ -100,6 +103,35 @@
         : count++;
       return { el, step };
     });
+
+    // On a slide, text replaces text as the picture changes. In the chapter the
+    // reader reads all of it, so text-only fragments always show, in source
+    // order; only pictures (figures, tables, code output) step. A text block
+    // that a later block in the same stack repeats and extends is the slide's
+    // build-up, so only the fullest version shows. Answers stay frosted.
+    const PICTURE = 'img,svg,figure,canvas,iframe,video,table,.cell-output-display,.quarto-figure';
+    const norm = el => el.textContent.replace(/\s+/g, ' ').trim();
+    for (const layer of layers) {
+      const { el } = layer;
+      layer.text = TEXT_FLOW && !el.classList.contains('answer') && !el.matches(PICTURE) && !el.querySelector(PICTURE);
+    }
+    for (const stack of new Set(layers.filter(l => l.text).map(l => l.el.closest('.r-stack')).filter(Boolean))) {
+      const kids = layers.filter(l => l.el.parentElement === stack);
+      if (kids.length && kids.every(l => l.text)) stack.classList.add('reader-flow');
+      kids.forEach((a, i) => {
+        if (a.text && kids.slice(i + 1).some(b => b.text && norm(b.el).startsWith(norm(a.el)))) a.superseded = true;
+      });
+    }
+    for (const layer of layers) {
+      if (!layer.text) continue;
+      const show = !layer.superseded;
+      layer.el.classList.toggle('reader-shown', show);
+      layer.el.classList.toggle('reader-hidden', !show);
+      layer.el.classList.add('visible');
+      layer.el.inert = !show;
+      layer.el.setAttribute('aria-hidden', String(!show));
+    }
+    const steppedLayers = layers.filter(l => !l.text);
 
     const answerLayers = layers.filter(({ el }) => el.classList.contains('answer'));
     const hasAnswer = answerLayers.length > 0;
@@ -142,7 +174,7 @@
 
     function select(value) {
       current = Math.max(-1, Math.min(count - 1, value));
-      for (const { el, step } of layers) {
+      for (const { el, step } of steppedLayers) {
         const show = el.classList.contains('fade-out') ? current < step :
           el.matches('.current-visible,.fade-in-then-out') ? current === step : current >= step;
         el.classList.toggle('reader-shown', show);
@@ -279,14 +311,7 @@
         labelBtn.type = 'button';
         labelBtn.className = 'reader-margin-label';
         labelBtn.textContent = label;
-        labelBtn.addEventListener('pointerenter', () => {
-          pointerInCueIdx = idx;
-          if (activeCueIdx !== idx) setCue(idx, 0);
-          else updateVisuals();
-        });
-        labelBtn.addEventListener('pointerleave', () => {
-          if (pointerInCueIdx === idx) { pointerInCueIdx = -1; updateVisuals(); }
-        });
+        // Right-margin controls act only when hit, never on hover.
         labelBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           pointerInCueIdx = idx;
@@ -306,13 +331,6 @@
             sb.className = 'reader-margin-step';
             sb.textContent = String(s + 1);
             sb.dataset.stepSub = String(s);
-            sb.addEventListener('pointerenter', () => {
-              pointerInCueIdx = idx;
-              setCue(idx, s);
-            });
-            sb.addEventListener('pointerleave', () => {
-              if (pointerInCueIdx === idx) { pointerInCueIdx = -1; updateVisuals(); }
-            });
             sb.addEventListener('click', (e) => {
               e.stopPropagation();
               pointerInCueIdx = idx;
@@ -327,120 +345,145 @@
         return { span, steps, label, idx, marginRow, labelBtn, stepBtns, lines: [], segEls: [] };
       });
 
-      const trackPoint = (clientX, clientY) => {
-        const cRect = cueContainer.getBoundingClientRect();
-        const x = clientX - cRect.left;
-        const y = clientY - cRect.top;
-
+      // Where the pen is, as a cue state: {cue, sub}, or null in the margins,
+      // where nothing changes. Reading order: before a cue's line you are on
+      // the previous cue, along it you scrub its steps, past it you are on
+      // its last step.
+      const stateAt = (x, y) => {
+        if (x < 0 || x > cueContainer.clientWidth) return null;
+        const lastOf = i => (i < 0 ? 0 : cueItems[i].steps.length - 1);
         for (let i = 0; i < cueItems.length; i++) {
-          const item = cueItems[i];
-          const lines = item.lines;
-          if (!lines.length) continue;
-
-          const l = lines[0];
-          const totalW = Math.max(1, l.width);
+          const l = cueItems[i].lines[0];
+          if (!l) continue;
           const inY = y >= l.top - 7 && y <= l.bottom + 9;
-          const inX = x >= l.left - 10 && x <= l.right + 10;
-
-          if (inY && inX) {
-            pointerInCueIdx = i;
-            const k = item.steps.length;
-            const u = Math.max(0, Math.min(1, (x - l.left) / totalW));
-
-            if (k === 1) {
-              const enterFrac = Math.min(0.28, 20 / totalW);
-              if (activeCueIdx < i) {
-                if (u >= enterFrac) setCue(i, 0);
-                else updateVisuals();
-              } else if (activeCueIdx > i) {
-                setCue(i, 0);
-              } else {
-                updateVisuals();
-              }
-              return;
-            } else {
-              const enterFrac = Math.min(0.10, 10 / totalW);
-              const hyst = 0.06;
-              if (activeCueIdx !== i) {
-                if (activeCueIdx < i && u < enterFrac) { updateVisuals(); return; }
-                const s = Math.max(0, Math.min(k - 1, Math.floor(u * k)));
-                setCue(i, s);
-                return;
-              }
-              let nextSub = activeSubIdx;
-              while (nextSub < k - 1 && u > (nextSub + 1) / k + hyst) nextSub++;
-              while (nextSub > 0 && u < nextSub / k - hyst) nextSub--;
-              if (nextSub !== activeSubIdx) setCue(i, nextSub);
-              else updateVisuals();
-              return;
-            }
+          if (!inY) continue;
+          if (x >= l.left - 10 && x <= l.right + 10) {
+            const k = cueItems[i].steps.length;
+            const u = Math.max(0, Math.min(1, (x - l.left) / Math.max(1, l.width)));
+            return { cue: i, sub: Math.max(0, Math.min(k - 1, Math.floor(u * k))) };
           }
-
-          if (inY && x < l.left - 10) {
-            pointerInCueIdx = -1;
-            if (activeCueIdx >= i) {
-              const prevIdx = i - 1;
-              setCue(prevIdx, prevIdx >= 0 ? cueItems[prevIdx].steps.length - 1 : 0);
-            } else {
-              updateVisuals();
-            }
-            return;
-          }
+          if (x < l.left - 10) return { cue: i - 1, sub: lastOf(i - 1) };
         }
-
-        pointerInCueIdx = -1;
         let hit = -1;
         for (let i = 0; i < cueItems.length; i++) {
           const lines = cueItems[i].lines;
           if (!lines.length) continue;
           const lastL = lines[lines.length - 1];
           const onLastLine = y >= lastL.top - 7 && y <= lastL.bottom + 9;
-          if (y > lastL.bottom + 9 || (onLastLine && x > lastL.right + 10)) {
-            hit = i;
-          }
+          if (y > lastL.bottom + 9 || (onLastLine && x > lastL.right + 10)) hit = i;
         }
+        return { cue: hit, sub: lastOf(hit) };
+      };
+      const same = (a, b) => a.cue === b.cue && a.sub === b.sub;
 
-        if (hit < 0) {
-          if (activeCueIdx !== -1) setCue(-1, 0);
-          else updateVisuals();
-        } else if (hit !== activeCueIdx) {
-          const targetSub = hit > activeCueIdx ? 0 : cueItems[hit].steps.length - 1;
-          setCue(hit, targetSub);
-        } else {
-          updateVisuals();
-        }
+      // Tuning, read from CSS custom properties on the prose block so it can
+      // be set per page or per section:
+      //   --cue-smoothing   1€ filter minimum cutoff, Hz (lower = steadier when slow)
+      //   --cue-speed-gain  1€ filter beta, per px/s (higher = less lag when fast)
+      //   --cue-stickiness  px the pen must leave the current state by
+      //   --cue-dwell       ms a new state must hold before the figure changes
+      const tuning = () => {
+        const cs = getComputedStyle(cueContainer);
+        const num = (name, dflt) => {
+          const v = parseFloat(cs.getPropertyValue(name));
+          return Number.isFinite(v) ? v : dflt;
+        };
+        return {
+          minCutoff: num('--cue-smoothing', 3),
+          beta: num('--cue-speed-gain', 0.01),
+          stick: num('--cue-stickiness', 12),
+          dwell: num('--cue-dwell', 60)
+        };
+      };
+      let tune = tuning();
+
+      // 1€ filter (Casiez, Roussel & Vogel, CHI 2012): an adaptive low-pass
+      // whose cutoff rises with speed, so slow tremor is smoothed away while
+      // deliberate fast moves follow closely.
+      const oneEuro = () => {
+        let prev = null, dPrev = 0, tPrev = 0;
+        const alpha = (dt, fc) => 1 / (1 + 1 / (2 * Math.PI * fc * dt));
+        return {
+          reset() { prev = null; dPrev = 0; },
+          step(x, t) {
+            if (prev === null) { prev = x; tPrev = t; return x; }
+            const dt = Math.max(1e-3, t - tPrev);
+            tPrev = t;
+            const d = (x - prev) / dt;
+            dPrev = alpha(dt, 1) * d + (1 - alpha(dt, 1)) * dPrev;
+            prev = alpha(dt, tune.minCutoff + tune.beta * Math.abs(dPrev)) * x
+              + (1 - alpha(dt, tune.minCutoff + tune.beta * Math.abs(dPrev))) * prev;
+            return prev;
+          }
+        };
+      };
+      const fx = oneEuro(), fy = oneEuro();
+      let raw = null, smooth = null, pending = null, pendingSince = 0, frame = 0;
+
+      // Stay in the current state until the pen is `stick` px clear of it.
+      const RING = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]];
+      const stillNearCurrent = (x, y) => {
+        const cur = { cue: activeCueIdx, sub: activeSubIdx };
+        return RING.some(([dx, dy]) => {
+          const s = stateAt(x + dx * tune.stick, y + dy * tune.stick);
+          return s && same(s, cur);
+        });
       };
 
+      const consider = (x, y, now, immediate) => {
+        const cand = stateAt(x, y);
+        pointerInCueIdx = cand && cand.cue >= 0 && cueItems[cand.cue].lines[0] &&
+          y >= cueItems[cand.cue].lines[0].top - 7 && y <= cueItems[cand.cue].lines[0].bottom + 9 ? cand.cue : -1;
+        if (!cand || same(cand, { cue: activeCueIdx, sub: activeSubIdx })) { pending = null; return; }
+        if (!immediate && stillNearCurrent(x, y)) { pending = null; return; }
+        if (immediate || tune.dwell <= 0) { pending = null; setCue(cand.cue, cand.sub); return; }
+        if (!pending || !same(pending, cand)) { pending = cand; pendingSince = now; return; }
+        if (now - pendingSince >= tune.dwell) { pending = null; setCue(cand.cue, cand.sub); }
+      };
+
+      // The filter runs every frame while the pen is over the prose, so a pen
+      // that stops still converges to where it stopped.
+      const tick = () => {
+        frame = 0;
+        if (!raw) return;
+        const now = performance.now();
+        const cRect = cueContainer.getBoundingClientRect();
+        smooth = { x: fx.step(raw.x - cRect.left, now / 1000), y: fy.step(raw.y - cRect.top, now / 1000) };
+        consider(smooth.x, smooth.y, now, false);
+        frame = requestAnimationFrame(tick);
+      };
+
+      cueContainer.addEventListener('pointerenter', () => { tune = tuning(); });
       cueContainer.addEventListener('pointermove', (e) => {
-        if (e.target.closest('.reader-margin-cue')) return;
-        trackPoint(e.clientX, e.clientY);
+        if (e.target.closest('.reader-margin-cue')) { raw = null; return; }
+        raw = { x: e.clientX, y: e.clientY };
+        if (!frame) frame = requestAnimationFrame(tick);
       });
       cueContainer.addEventListener('pointerleave', () => {
-        if (pointerInCueIdx !== -1) {
-          pointerInCueIdx = -1;
-          updateVisuals();
-        }
+        raw = null; pending = null;
+        fx.reset(); fy.reset();
+        if (frame) { cancelAnimationFrame(frame); frame = 0; }
+        if (pointerInCueIdx !== -1) { pointerInCueIdx = -1; updateVisuals(); }
       });
+      // A deliberate touch of the pen or a click acts at once, unfiltered.
       cueContainer.addEventListener('pointerdown', (e) => {
         if (e.target.closest('.reader-margin-cue') || e.target.closest('.step-cue')) return;
-        trackPoint(e.clientX, e.clientY);
+        const cRect = cueContainer.getBoundingClientRect();
+        fx.reset(); fy.reset();
+        consider(e.clientX - cRect.left, e.clientY - cRect.top, performance.now(), true);
       });
       cueContainer.addEventListener('click', (e) => {
         if (e.target.closest('.reader-margin-cue')) return;
         const cueSpan = e.target.closest('.step-cue');
-        if (cueSpan) {
-          const item = cueItems.find(it => it.span === cueSpan);
-          if (item) {
-            pointerInCueIdx = item.idx;
-            if (activeCueIdx === item.idx && item.steps.length > 1) {
-              setCue(item.idx, (activeSubIdx + 1) % item.steps.length);
-            } else {
-              setCue(item.idx, 0);
-            }
-            return;
-          }
+        if (!cueSpan) return;
+        const item = cueItems.find(it => it.span === cueSpan);
+        if (!item) return;
+        pointerInCueIdx = item.idx;
+        if (activeCueIdx === item.idx && item.steps.length > 1) {
+          setCue(item.idx, (activeSubIdx + 1) % item.steps.length);
+        } else {
+          setCue(item.idx, 0);
         }
-        trackPoint(e.clientX, e.clientY);
       });
     } else if (hasAnswer) {
       const gate = answerSteps[0];
