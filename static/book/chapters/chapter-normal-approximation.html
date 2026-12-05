@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><!--tlda-publication-head-->
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><!--tlda-publication-head-->
 <script>
 if (new URLSearchParams(window.location.search).has("_tldaShape")) {
 (function () {
@@ -14,7 +13,21 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     return s.length > MAX_FIELD ? s.slice(0, MAX_FIELD) + '…[+' + (s.length - MAX_FIELD) + ']' : s;
   }
 
-  // sendBeacon survives a dying page; keepalive fetch is the fallback.
+  // A published page framed by its reader reports to the back end the reader
+  // is configured with, never to the page's own host; with no back end
+  // configured the report goes to the console. A served page uses its server.
+  function endpoint() {
+    try {
+      var config = window.parent !== window && window.parent.__TLDA_CONFIG__;
+      if (config && config.pages === 'files') return config.database && config.database.http ? config.database.http + '/api/log' : null;
+    } catch (e) {
+      // A cross-origin parent is not a reader of this page.
+    }
+    return '/api/log';
+  }
+
+  // sendBeacon survives a dying page; keepalive fetch is the fallback. A
+  // cross-origin beacon must carry a CORS-safelisted type, so it goes as text.
   function send(ns, msg, data) {
     var payload = {
       ts: new Date().toISOString(),
@@ -31,11 +44,14 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     };
     try {
       var body = JSON.stringify(payload);
+      var url = endpoint();
+      if (!url) { console.error('[doc-health]', payload); return; }
+      var type = /^https?:/.test(url) ? 'text/plain' : 'application/json';
       if (navigator.sendBeacon &&
-          navigator.sendBeacon('/api/log', new Blob([body], { type: 'application/json' }))) return;
-      fetch('/api/log', {
+          navigator.sendBeacon(url, new Blob([body], { type: type }))) return;
+      fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': type },
         body: body,
         keepalive: true,
       }).catch(function () {
@@ -347,7 +363,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>18&nbsp; Normal Approximation – Prediction, Inference, and Causality</title>
+<title>Normal Approximation and Sample Size Calculation</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -366,59 +382,168 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<link href="../homework/homework-random-variables-and-moments.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-2580600059c70f820f905c63c19e7fd5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6fe1715721786a838a92806728cb6c53.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/image-toggle-1.0.0/image-toggle.js"></script>
-<link href="../site_libs/quarto-contrib/image-toggle-1.0.0/image-toggle.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
-<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
-<script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+<script src="chapter-normal-approximation_files/libs/clipboard/clipboard.min.js"></script>
+<script src="chapter-normal-approximation_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="chapter-normal-approximation_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="chapter-normal-approximation_files/libs/quarto-html/popper.min.js"></script>
+<script src="chapter-normal-approximation_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="chapter-normal-approximation_files/libs/quarto-html/anchor.min.js"></script>
+<link href="chapter-normal-approximation_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="chapter-normal-approximation_files/libs/quarto-html/quarto-syntax-highlighting-2580600059c70f820f905c63c19e7fd5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="chapter-normal-approximation_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="chapter-normal-approximation_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="chapter-normal-approximation_files/libs/bootstrap/bootstrap-ba7ecde52fa615e8fb21d5a85264c57b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="chapter-normal-approximation_files/libs/quarto-contrib/linetype-text-1.0.0/linetype-text.js"></script>
+<link href="chapter-normal-approximation_files/libs/quarto-contrib/linetype-text-1.0.0/linetype-text.css" rel="stylesheet">
+<script src="chapter-normal-approximation_files/libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="chapter-normal-approximation_files/libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script src="chapter-normal-approximation_files/libs/quarto-contrib/nsw-sequence-2.2/sequence.js"></script>
+<link href="chapter-normal-approximation_files/libs/quarto-contrib/nsw-sequence-2.2/sequence.css" rel="stylesheet">
+<script type="module" src="chapter-normal-approximation_files/libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="chapter-normal-approximation_files/libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<link href="chapter-normal-approximation_files/libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="chapter-normal-approximation_files/libs/pagedtable-1.1/js/pagedtable.js"></script>
+<script type="text/x-tex" id="qtm285-macros">
+% The course's TeX macros. This file is the only place they are defined.
+% Every format loads it with include-in-header (Skip, chat#9215600: "macros in
+% a tex file or whatever included in the like, config yaml file as
+% include-in-header"). Edit the definitions here; the script below hands them
+% to KaTeX.
+\providecommand{\invlogit}{\operatorname{logit}^{-1}}
+\providecommand{\E}{\operatorname{E}}
+\providecommand{\V}{\operatorname{V}}
+\providecommand{\Var}{\operatorname{V}}
+\providecommand{\sd}{\operatorname{sd}}
+\providecommand{\hVar}{\widehat{\operatorname{V}}}
+\providecommand{\bias}{\operatorname{bias}}
+\providecommand{\Cov}{\operatorname{Cov}}
+\providecommand{\argmin}{\operatorname*{argmin}}
+\providecommand{\qqtext}[1]{\quad\text{#1}\quad}
+\providecommand{\sb}[1]{[#1]}
+\providecommand{\p}[1]{(#1)}
+\providecommand{\cb}[1]{\{#1\}}
+\newcommand{\se}[1]{\mathrm{se}_{#1}}
+\newcommand{\ind}[1]{1_{\{#1\}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\model}{\mathcal{M}}
+\newcommand{\all}{\text{all}}
+\newcommand{\lcb}[1]{\color{gray}\left\{ \color{black} #1 \color{gray} \right\} \color{black}}
+% KaTeX reads # inside a macro body as an argument marker, so colour hexes spell # as \hashmark.
+\newcommand{\hashmark}{#}
+\newcommand{\pcb}[1]{\color{\hashmark EF476F}\left\{ \color{black} #1 \color{\hashmark EF476F} \right\} \color{black}}
+\newcommand{\tcb}[1]{\color{\hashmark118AB2}\left\{ \color{black} #1 \color{\hashmark118AB2} \right\} \color{black}}
+
+\newcommand{\mapbg}{\color{\hashmark06D6A0}}
+\newcommand{\polla}{\color{\hashmark073B4C}}
+\newcommand{\pollb}{\color{\hashmark EF476F}}
+\newcommand{\pollc}{\color{\hashmark118AB2}}
+\newcommand{\polld}{\color{\hashmark06D6A0}}
+\newcommand{\polle}{\color{\hashmark FFD166}}
+\newcommand{\groupa}{\color{\hashmark F8766D}}
+\newcommand{\groupb}{\color{\hashmark00BFC4}}
+\newcommand{\faded}{\color{\hashmark404040}}
+
+\newcommand{\inmapbg}[1]{\textcolor{\hashmark06D6A0}{#1}}
+\newcommand{\inpolla}[1]{\textcolor{\hashmark073B4C}{#1}}
+\newcommand{\inpollb}[1]{\textcolor{\hashmark EF476F}{#1}}
+\newcommand{\inpollc}[1]{\textcolor{\hashmark118AB2}{#1}}
+\newcommand{\inpolld}[1]{\textcolor{\hashmark06D6A0}{#1}}
+\newcommand{\inpolle}[1]{\textcolor{\hashmark FFD166}{#1}}
+\newcommand{\ingroupa}[1]{\textcolor{\hashmark F8766D}{#1}}
+\newcommand{\ingroupb}[1]{\textcolor{\hashmark00BFC4}{#1}}
+
+\newcommand{\inred}[1]{\ingroupa{#1}}
+\newcommand{\ingreen}[1]{\ingroupb{#1}}
+\newcommand{\inblue}[1]{\textcolor{\hashmark0000FF}{#1}}
+\newcommand{\inmidnight}[1]{\inpolla{#1}}
+\newcommand{\inpink}[1]{\inpollb{#1}}
+\newcommand{\inteal}[1]{\inpollc{#1}}
+\newcommand{\inpurple}[1]{\textcolor{\hashmark A020F0}{#1}}
+\newcommand{\ingray}[1]{\textcolor{\hashmark969696}{#1}}
+
+\newcommand{\alert}[1]{\textcolor{\hashmark808080}{#1}}
+\newcommand{\faint}[1]{\textcolor{\hashmark808080}{#1}}
+\newcommand{\veryfaint}[1]{\textcolor{\hashmark C0C0C0}{#1}}
+
+\newcommand{\with}{\ingroupb{\text{degree}}}
+\newcommand{\without}{\ingroupa{\text{no degree}}}
+
+\newcommand{\explain}[2]{\overset{\texttip{\small{\text{?}}}{#2}}{#1}}
+\newcommand{\mathexplain}[2]{\overset{\mathtip{\small{\text{?}}}{#2}}{#1}}
+\newcommand{\explainwith}[3]{\overset{\texttip{\small{\text{#1}}}{#3}}{#2}}
+\newcommand{\mathexplainwith}[3]{\overset{\mathtip{\small{\text{#1}}}{#3}}{#2}}
+
+\newcommand{\wone}{\overset{\veryfaint{w}}{1}}
+\newcommand{\wzero}{\overset{\veryfaint{w}}{0}}
+\newcommand{\xone}{\overset{\veryfaint{x}}{1}}
+\newcommand{\xzero}{\overset{\veryfaint{x}}{0}}
+
+\newcommand{\Deltaall}{\Delta_{\text{all}}}
+\newcommand{\mua}[1]{\ingroupa{\mu(0, #1)}}
+\newcommand{\mub}[1]{\ingroupb{\mu(1, #1)}}
+\newcommand{\pa}[1]{\ingroupa{p_{#1 \mid 0}}}
+\newcommand{\pb}[1]{\ingroupb{p_{#1 \mid 1}}}
+\newcommand{\pall}[1]{\inpurple{p_{#1}}}
+\newcommand{\hmua}[1]{\ingroupa{\hat\mu(0, #1)}}
+\newcommand{\hmub}[1]{\ingroupb{\hat\mu(1, #1)}}
+\newcommand{\tmua}[1]{\ingroupa{\tilde\mu(0, #1)}}
+\newcommand{\tmub}[1]{\ingroupb{\tilde\mu(1, #1)}}
+\newcommand{\effect}[1]{\mub{x}-\mua{x}}
+\newcommand{\heffect}[1]{\hmub{x}-\hmua{x}}
+</script>
+<script>
+// Hand the definitions above to KaTeX.
+//
+// Pandoc's KaTeX loop and Quarto's typesetMath both call katex.render with an
+// empty macros object of their own, so no configuration reaches them; the seam
+// is katex.render itself. This wraps it once, before those loops run (a window
+// capture listener fires ahead of every document listener), and defines the
+// macros into whatever macros object each call carries. A page that also loads
+// the tlda base set wraps katex.render after this, so its shared object arrives
+// here and gets the course definitions on first use. \providecommand leaves an
+// existing definition alone; \newcommand replaces it.
+(function () {
+  var tex = document.getElementById('qtm285-macros').textContent
+  var defs = []
+  var re = /\\(newcommand|providecommand|renewcommand)\s*\{\s*(\\[A-Za-z]+)\s*\}\s*(?:\[(\d)\])?\s*\{/g
+  var m
+  while ((m = re.exec(tex))) {
+    var depth = 1, i = re.lastIndex
+    while (i < tex.length && depth > 0) {
+      var c = tex[i]
+      if (c === '\\') { i += 2; continue }
+      if (c === '{') depth++
+      else if (c === '}') depth--
+      i++
+    }
+    defs.push({ provide: m[1] === 'providecommand', name: m[2], body: tex.slice(re.lastIndex, i - 1) })
+    re.lastIndex = i
   }
-}</script>
-<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
-<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
-<link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+  var seeded = typeof WeakSet === 'function' ? new WeakSet() : null
+  function seed(macros) {
+    if (seeded && seeded.has(macros)) return
+    for (var k = 0; k < defs.length; k++) {
+      var d = defs[k]
+      if (d.provide && Object.prototype.hasOwnProperty.call(macros, d.name)) continue
+      macros[d.name] = d.body
+    }
+    if (seeded) seeded.add(macros)
+  }
+  function install() {
+    if (!window.katex || !window.katex.render || window.katex.render.__qtm285) return
+    var inner = window.katex.render
+    var wrapped = function (input, el, opts) {
+      opts = opts || {}
+      if (!opts.macros) opts.macros = {}
+      seed(opts.macros)
+      return inner.call(window.katex, input, el, opts)
+    }
+    wrapped.__qtm285 = true
+    window.katex.render = wrapped
+  }
+  window.addEventListener('DOMContentLoaded', install, true)
+})()
+</script>
 <script>
 // GENERATED by bin/generate-katex-macros.mjs from the tlda repo's
 // shared/katex-base-macros.mjs. Do not edit here -- edit the source and
@@ -461,13 +586,32 @@ function pairedDelimiter(open, close) {
 // whitespace (the lexer skips it); the token offsets recover it exactly.
 // Falls back to joined texts if the lexer internals ever move.
 function groupSource(toks) {
-  const first = toks[toks.length - 1];
-  const last = toks[0];
-  const input = first && first.loc && first.loc.lexer && first.loc.lexer.input;
-  if (typeof input === 'string' && first.loc.start != null && last.loc.end != null) {
-    return input.slice(first.loc.start, last.loc.end);
+  // A group consumed inside a macro mixes tokens from two inputs: the macro
+  // body and the arguments substituted into it. \explainwith{🍽}… hands
+  // \texttip the group \small{\text{🍽}}, whose outer tokens come from the
+  // body and whose 🍽 comes from the page; slicing the body from the first
+  // token to the last returns \small{\text{#1}}, and KaTeX reads that #1 as
+  // a parameter of the expansion. So each token is taken from its own input,
+  // and the text between two tokens is kept only when both come from the
+  // same input and only whitespace lies between them.
+  let out = '';
+  let prev = null;
+  for (let i = toks.length - 1; i >= 0; i--) {
+    const t = toks[i];
+    const loc = t.loc;
+    const input = loc && loc.lexer && loc.lexer.input;
+    const own = typeof input === 'string' && loc.start != null && loc.end != null;
+    if (own && prev && prev.lexer === loc.lexer && loc.start >= prev.end) {
+      const gap = input.slice(prev.end, loc.start);
+      if (/^\s*$/.test(gap)) out += gap;
+      else if (/\\[A-Za-z]+$/.test(out) && /^[A-Za-z]/.test(t.text)) out += ' ';
+    } else if (/\\[A-Za-z]+$/.test(out) && /^[A-Za-z]/.test(t.text)) {
+      out += ' ';
+    }
+    out += own ? input.slice(loc.start, loc.end) : t.text;
+    prev = own ? loc : null;
   }
-  return toks.map((t) => t.text).reverse().join('');
+  return out;
 }
 
 // Tip payload encoding for the hover script below. The tip TeX travels
@@ -865,7 +1009,7 @@ window.__tldaKatexMacros = {
 
 </script>
 
-  <script defer="" src="../katex-assets/dist/katex.min.js"></script>
+  <script defer="" src="../_assets/mx9q519m-1/katex-assets/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
@@ -880,7 +1024,7 @@ window.__tldaKatexMacros = {
    });
 }}});
   </script>
-  <link rel="stylesheet" href="../katex-assets/dist/katex.min.css">
+  <link rel="stylesheet" href="../_assets/mx9q519m-1/katex-assets/dist/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -911,59 +1055,15 @@ window.Quarto = {
 
 </head>
 
-<body class="quarto-light">
+<body class="fullcontent quarto-light">
 
-<div id="quarto-search-results"></div>
-  
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
-<!-- sidebar -->
-  
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="-1">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#review" id="toc-review" class="nav-link active" data-scroll-target="#review">Review</a>
-  <ul class="collapse">
-  <li><a href="#the-bootstrap" id="toc-the-bootstrap" class="nav-link" data-scroll-target="#the-bootstrap">The Bootstrap</a></li>
-  <li><a href="#bootstrapping-proportions" id="toc-bootstrapping-proportions" class="nav-link" data-scroll-target="#bootstrapping-proportions">Bootstrapping Proportions</a>
-  <ul class="collapse">
-  <li><a href="#programming-the-two-distributions" id="toc-programming-the-two-distributions" class="nav-link" data-scroll-target="#programming-the-two-distributions">Programming the two distributions</a></li>
-  </ul></li>
-  <li><a href="#an-important-limitation-of-the-bootstrap" id="toc-an-important-limitation-of-the-bootstrap" class="nav-link" data-scroll-target="#an-important-limitation-of-the-bootstrap">An Important Limitation of the Bootstrap</a></li>
-  </ul></li>
-  <li><a href="#sec-normal-approximation" id="toc-sec-normal-approximation" class="nav-link" data-scroll-target="#sec-normal-approximation">Normal Approximation</a>
-  <ul class="collapse">
-  <li><a href="#the-normal-distribution" id="toc-the-normal-distribution" class="nav-link" data-scroll-target="#the-normal-distribution">The Normal Distribution</a></li>
-  <li><a href="#normal-approximation" id="toc-normal-approximation" class="nav-link" data-scroll-target="#normal-approximation">Normal Approximation</a></li>
-  <li><a href="#exact-guaranteed-approximate" id="toc-exact-guaranteed-approximate" class="nav-link" data-scroll-target="#exact-guaranteed-approximate">Exact, Guaranteed, Approximate</a></li>
-  <li><a href="#the-width-of-normal-distributions" id="toc-the-width-of-normal-distributions" class="nav-link" data-scroll-target="#the-width-of-normal-distributions">The Width of Normal Distributions</a></li>
-  <li><a href="#calibration-using-normal-approximation" id="toc-calibration-using-normal-approximation" class="nav-link" data-scroll-target="#calibration-using-normal-approximation">Calibration Using Normal Approximation</a></li>
-  <li><a href="#when-this-works" id="toc-when-this-works" class="nav-link" data-scroll-target="#when-this-works">When This Works</a></li>
-  </ul></li>
-  <li><a href="#normal-approximation-in-context" id="toc-normal-approximation-in-context" class="nav-link" data-scroll-target="#normal-approximation-in-context">Normal Approximation in Context</a>
-  <ul class="collapse">
-  <li><a href="#a-proportion-when-sampling-with-replacement" id="toc-a-proportion-when-sampling-with-replacement" class="nav-link" data-scroll-target="#a-proportion-when-sampling-with-replacement">A Proportion when Sampling with Replacement</a></li>
-  <li><a href="#a-proportion-when-sampling-without-replacement" id="toc-a-proportion-when-sampling-without-replacement" class="nav-link" data-scroll-target="#a-proportion-when-sampling-without-replacement">A Proportion when Sampling without Replacement</a></li>
-  <li><a href="#using-normal-approximation" id="toc-using-normal-approximation" class="nav-link" data-scroll-target="#using-normal-approximation">Using Normal Approximation</a></li>
-  </ul></li>
-  <li><a href="#sample-size-for-the-nsw-treated-mean" id="toc-sample-size-for-the-nsw-treated-mean" class="nav-link" data-scroll-target="#sample-size-for-the-nsw-treated-mean">Sample Size for the NSW Treated Mean</a></li>
-  <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix">Appendix</a>
-  <ul class="collapse">
-  <li><a href="#sec-a-blessing" id="toc-sec-a-blessing" class="nav-link" data-scroll-target="#sec-a-blessing">Why Continuous Distribution is a Blessing</a></li>
-  </ul></li>
-  </ul>
-</nav>
-    </div>
-<!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../part1-moments.html">1.2 Moments and approximate calibration</a></li><li class="breadcrumb-item"><a href="../chapters/chapter-normal-approximation.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Normal Approximation</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Normal Approximation</span></h1>
+<h1 class="title">Normal Approximation and Sample Size Calculation</h1>
 </div>
 
 
@@ -981,38 +1081,52 @@ window.Quarto = {
 
 
 <section id="review" class="level1">
-<h1>Review</h1>
-<div class="hidden">
-<p>$$ \newcommand{X}{} \newcommand{Y}{} % A hex digit after # inside a macro body is eaten by build-time expansion, so digit-leading hexes spell # via . </p>
-<p>$$</p>
-</div>
-<p>In the last chapter, we saw that the sample mean is an unbiased estimator of the population mean—and that this is true whether we’re estimating a proportion or a general mean. Now we need to work out how much our estimates vary from sample to sample. We’ll do this for proportions first, where the formulas are simplest, then use the same ideas for general means later.</p>
+<h1 data-source-line="6" data-source-end-line="6">Review</h1>
 <section id="the-bootstrap" class="level2">
-<h2 class="anchored" data-anchor-id="the-bootstrap">The Bootstrap</h2>
-<div class="columns">
+<h2 class="anchored" data-anchor-id="the-bootstrap" data-source-line="8" data-source-end-line="8">The Bootstrap</h2>
+<div class="hidden">
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+<div class="columns" data-source-line="11" data-source-end-line="18">
 <div class="column">
-<p>The Sample <span class="math display">
+
+<p data-source-line="179" data-source-end-line="185">The Sample <span class="math display">
 \begin{array}{r|rrrr|r}
 i    &amp;   1 &amp; 2 &amp; \dots &amp; 625 &amp; \bar{Y}_{625}  \\
 Y_i  &amp;  1 &amp; 1 &amp; \dots &amp; 1 &amp; 0.68 \\
 \end{array}
 </span></p>
-<p>The Bootstrap Sample</p>
-<p><span class="math display">
+<p data-source-line="187" data-source-end-line="187">The Bootstrap Sample</p>
+
+<p data-source-line="189" data-source-end-line="194"><span class="math display">
 \begin{array}{r|rrrr|r}
 i    &amp;   1 &amp; 2 &amp; \dots &amp; 625 &amp; \bar{Y}_{625}^*  \\
 Y_i^*  &amp;  1 &amp; 0 &amp; \dots &amp; 1 &amp; 0.68 \\
 \end{array}
 </span></p>
 </div><div class="column">
-<p>The Population</p>
-<p><span class="math display">
+<p data-source-line="198" data-source-end-line="198">The Population</p>
+
+<p data-source-line="200" data-source-end-line="205"><span class="math display">
 \begin{array}{r|rrrr|r}
 j &amp; 1 &amp; 2 &amp; \dots &amp;   7.23M &amp; \bar{y}_{7.23M}  \\
 y_{j} &amp; 1 &amp; 1 &amp; \dots &amp; 1   &amp; 0.70  \\
 \end{array}
 </span></p>
-<p>The ‘Bootstrap Population’ — The Sample <span class="math display">
+
+<p data-source-line="207" data-source-end-line="213">The ‘Bootstrap Population’ — The Sample <span class="math display">
 \begin{array}{r|rrrr|r}
 j        &amp;   1 &amp; 2 &amp; \dots &amp; 625 &amp; \bar{y}^*_{625}  \\
 y_j^*  &amp;  1 &amp; 1 &amp; \dots &amp; 1 &amp; 0.68 \\
@@ -1020,177 +1134,211 @@ y_j^*  &amp;  1 &amp; 1 &amp; \dots &amp; 1 &amp; 0.68 \\
 </span></p>
 </div>
 </div>
-<p>Last time, we looked at a general method for estimating sampling distributions: bootstrapping.</p>
+<ul>
+<li data-source-line="218" data-source-end-line="218">Last class, we looked at a general method for estimating sampling distributions: bootstrapping.
 <ol type="1">
-<li>Draw a sample of size <span class="math inline">n</span> from your sample. That’s <em>a bootstrap sample</em>.</li>
-<li>Calculate your estimator using that sample. That’s <em>a bootstrap estimate</em>.</li>
-<li>Repeat to get draws from the distribution of bootstrap estimates. That’s <em>the bootstrap sampling distribution</em>.</li>
-</ol>
-<p>It’s a <em>nonparametric estimate</em>. We’re approximating the sampling distribution without using its parametric form. This is useful because we usually don’t know the parametric form. Estimating the proportion of 1s in a population of binary outcomes is a special case in which we do.</p>
+<li data-source-line="219" data-source-end-line="219">Draw a sample of size <span class="math inline">n</span> from your sample. That’s <em>a bootstrap sample</em>.</li>
+<li data-source-line="220" data-source-end-line="220">Calculate your estimator using that sample. That’s <em>a bootstrap estimate</em>.</li>
+<li data-source-line="221" data-source-end-line="221">Repeat to get draws from the distribution of bootstrap estimates. That’s <em>the bootstrap sampling distribution</em>.</li>
+</ol></li>
+<li data-source-line="222" data-source-end-line="222">It’s a <em>nonparametric estimate</em>. We’re approximating the sampling distribution without using its parametric form.</li>
+<li data-source-line="223" data-source-end-line="223">This is useful because we usually don’t know its parametric form.
+<ul>
+<li data-source-line="224" data-source-end-line="224">Estimating the proportion of 1s in a population of binary outcomes is a special case in which we do.</li>
+<li data-source-line="225" data-source-end-line="225">But complicating things even a little, e.g.&nbsp;estimating a difference in proportions, changes that.</li>
+</ul></li>
+</ul>
 </section>
 <section id="bootstrapping-proportions" class="level2">
-<h2 class="anchored" data-anchor-id="bootstrapping-proportions">Bootstrapping Proportions</h2>
-<section id="programming-the-two-distributions" class="level3">
-<h3 class="anchored" data-anchor-id="programming-the-two-distributions">Programming the two distributions</h3>
-<p>These two pipelines differ in the same place as the sampling and bootstrap distributions in the reference chapter. <code>draw.proportion()</code> draws from the population; <code>bootstrap.proportion()</code> draws from the observed sample. Both return a one-row data frame, so <code>bind_rows()</code> collects the repeated results into the data frame used by the plot.</p>
-<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<h2 class="anchored" data-anchor-id="bootstrapping-proportions" data-source-line="227" data-source-end-line="227">Bootstrapping Proportions</h2>
+
+
+
+<div class="cell quarto-layout-panel" data-layout-ncol="2" data-source-line="229" data-source-end-line="250">
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="chapter-normal-approximation_files/figure-html/plot-binomial-vs-hypergeometric-1.svg" class="img-fluid figure-img" alt="The teal bootstrap distribution of a sample proportion closely overlaps the red exact Binomial sampling distribution when sampling with replacement."></p>
-<figcaption>Sampling with replacement</figcaption>
-</figure>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-3-1.svg" class="img-fluid"></p>
 </div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="chapter-normal-approximation_files/figure-html/plot-binomial-vs-hypergeometric-2.svg" class="img-fluid figure-img" alt="The teal bootstrap distribution is wider than the blue exact Hypergeometric sampling distribution when sampling half of a finite population without replacement."></p>
-<figcaption>Sampling without replacement</figcaption>
-</figure>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-3-2.svg" class="img-fluid"></p>
 </div>
 </div>
 </div>
-</div>
-<p>When we’re estimating a proportion, the <span class="teal">bootstrap sampling distribution</span> is <em>exactly the same</em> as the parametric estimate we get by plugging the sample proportion into the Binomial distribution’s formula. That’s good when we’ve sampled with replacement, so our <span class="red">sampling distribution is actually Binomial</span>. It’s less good when we’ve sampled without replacement, so our <span class="blue">sampling distribution is Hypergeometric</span>.</p>
-</section>
+<ul>
+<li data-source-line="302" data-source-end-line="303">When we’re estimating a proportion, the <span class="teal">bootstrap sampling distribution</span> is <em>exactly the same</em> as<br>
+the parametric estimate we get by plugging the sample proportion into the Binomial distribution’s formula.
+<ul>
+<li data-source-line="304" data-source-end-line="304">That’s good when we’ve sampled with replacement, so our <span class="red">sampling distribution is actually Binomial</span>.</li>
+<li data-source-line="305" data-source-end-line="305">It’s less good when we’ve sampled without replacement, so our <span class="blue">sampling distribution is Hypergeometric</span>.</li>
+</ul></li>
+<li data-source-line="306" data-source-end-line="306">Using this equivalence, we’ve talked a lot about how the bootstrap works in this special case.</li>
+</ul>
 </section>
 <section id="an-important-limitation-of-the-bootstrap" class="level2">
-<h2 class="anchored" data-anchor-id="an-important-limitation-of-the-bootstrap">An Important Limitation of the Bootstrap</h2>
-<p>The bootstrap is a great method for understanding what we <em>have learned</em> after we have data. It’s easy to use and we usually get good calibration.</p>
-<p>But it’s also important to be able to reason about what we <em>can learn</em> before we have data. For this, the bootstrap is not very helpful.</p>
-<p>Today, we’ll talk about that. To do it, we’ll introduce a new tool: <em>normal approximation</em>. And we’ll use it for an important ‘before data reasoning’ task: sample size calculation. This is using what you know—or are willing to assume—to choose the size of your study. In particular, to choose it so your confidence intervals are as narrow as you want them to be.</p>
+<h2 class="anchored" data-anchor-id="an-important-limitation-of-the-bootstrap" data-source-line="309" data-source-end-line="309">An Important Limitation of the Bootstrap</h2>
+
+<div class="cell" data-source-line="312" data-source-end-line="315">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-4-1.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li data-source-line="317" data-source-end-line="317">The bootstrap is a great method for understand what we <em>have learned</em> after we have data.
+<ul>
+<li data-source-line="318" data-source-end-line="318">It’s easy to use and we usually get good calibration.</li>
+</ul></li>
+<li data-source-line="319" data-source-end-line="319">But it’s also important to be able to reason about what we <em>can learn</em> before we have data.
+<ul>
+<li data-source-line="320" data-source-end-line="320">For this, the bootstrap is not very helpful.</li>
+</ul></li>
+<li data-source-line="321" data-source-end-line="321">Today, we’ll talk about that. To do it, we’ll introduce a new tool: <em>normal approximation</em>.</li>
+<li data-source-line="322" data-source-end-line="322">And we’ll use it for an important ‘before data reasoning’ task: sample size calculation.
+<ul>
+<li data-source-line="323" data-source-end-line="323">This is using what you know—or are willing to assume—to choose the size of your study.</li>
+<li data-source-line="324" data-source-end-line="324">In particular, to choose it so your confidence intervals are as narrow as you want them to be.</li>
+</ul></li>
+</ul>
 </section>
 </section>
-<section id="sec-normal-approximation" class="level1">
-<h1>Normal Approximation</h1>
+<section id="normal-approximation" class="level1">
+<h1 data-source-line="326" data-source-end-line="326">Normal Approximation</h1>
 <section id="the-normal-distribution" class="level2">
-<h2 class="anchored" data-anchor-id="the-normal-distribution">The Normal Distribution</h2>
-<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<h2 class="anchored" data-anchor-id="the-normal-distribution" data-source-line="328" data-source-end-line="328">The Normal Distribution</h2>
+<div class="zoom-free">
+
+<div class="cell quarto-layout-panel" data-layout-ncol="2" data-source-line="331" data-source-end-line="344">
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="chapter-normal-approximation_files/figure-html/plot-normal-family-1.svg" class="img-fluid figure-img" alt="Three normal density curves have the same spread and different means at minus two, zero, and two; changing the mean shifts the curve horizontally without changing its shape."></p>
-<figcaption>Different means θ</figcaption>
-</figure>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-5-1.svg" class="img-fluid"></p>
 </div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="chapter-normal-approximation_files/figure-html/plot-normal-family-2.svg" class="img-fluid figure-img" alt="Three normal density curves share mean zero and have standard deviations one-half, one, and two; larger standard deviation produces a wider, lower curve."></p>
-<figcaption>Different standard deviations σ</figcaption>
-</figure>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-5-2.svg" class="img-fluid"></p>
 </div>
 </div>
 </div>
 </div>
-<p>The normal distribution is a parametric family of distributions involving two parameters: its mean <span class="math inline">\theta</span> and its standard deviation <span class="math inline">\sigma</span>. We say a random variable <span class="math inline">X</span> is normally distributed with mean <span class="math inline">\theta</span> and standard deviation <span class="math inline">\sigma</span> if the probability that it’s in an interval <span class="math inline">[a,b]</span> is given by this integral of its <em>probability density</em>.</p>
-<p><span class="math display">
+<ul>
+<li><p data-source-line="347" data-source-end-line="347">The normal distribution is a parametric family of distributions involving two parameters.</p>
+<ol type="1">
+<li data-source-line="348" data-source-end-line="348">Its mean, <span class="math inline">\theta</span>.</li>
+<li data-source-line="349" data-source-end-line="349">Its standard deviation, <span class="math inline">\sigma</span>.</li>
+</ol></li>
+<li><p data-source-line="350" data-source-end-line="350">We say a random variable <span class="math inline">X</span> is normally distributed with mean <span class="math inline">\theta</span> and standard deviation <span class="math inline">\sigma</span> …</p></li>
+<li><p>… if the probability that it’s in an interval <span class="math inline">[a,b]</span> is given by this integral of its <em>probability density</em>. <span class="math display">
 P_{\theta,\sigma}(X \in [a,b]) = \int_a^b  f_{\theta,\sigma}(x)dx \qfor f_{\theta, \sigma}(x) = \frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\theta)^2}{2\sigma^2}}
-</span></p>
-<p>We have to talk about the probability that it’s ‘in an interval’ rather than that it ‘takes a value’ because the probability it actually takes on any particular value is zero—it’s an integral from <span class="math inline">x</span> to <span class="math inline">x</span>. This seems like an annoyance, but given what the normal distribution is actually used for, it’s a blessing.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</span></p></li>
+<li><p data-source-line="357" data-source-end-line="357">We have to talk about the probability that it’s ‘in an interval’ rather than that it ‘takes a value’ because …</p></li>
+<li><p data-source-line="358" data-source-end-line="358">… the probability it actually takes on any particular value is <span class="math inline">x</span> zero: it’s an integral from <span class="math inline">x</span> to <span class="math inline">x</span>.</p></li>
+<li><p>This seems like an annoyance, but given what the normal distribution is actually used for, it’s a blessing.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> </p></li>
+</ul>
 </section>
-<section id="normal-approximation" class="level2">
-<h2 class="anchored" data-anchor-id="normal-approximation">Normal Approximation</h2>
-<div id="fig-normal-approx" class="image-toggle quarto-float quarto-figure quarto-figure-center anchored" data-labels="n = 10,n = 30,n = 90" data-mode="steps" data-layout="sidebar">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-normal-approx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="chapter-normal-approximation_files/figure-html/show-binomial-10-1.svg" class="img-fluid figure-img" alt="For ten fair coin flips, the discrete Binomial distribution of the sample proportion is visibly jagged while its overlaid normal approximation is smooth."></p>
-</figure>
+<section id="normal-approximation-1" class="level2">
+<h2 class="anchored" data-anchor-id="normal-approximation-1" data-source-line="361" data-source-end-line="361">Normal Approximation</h2>
+
+
+<div class="cell quarto-layout-panel" data-layout-ncol="3" data-source-line="362" data-source-end-line="385">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-7-1.svg" class="img-fluid"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-7-2.svg" class="img-fluid"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-7-3.svg" class="img-fluid"></p>
 </div>
 </div>
 </div>
-</div>
-<div>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="chapter-normal-approximation_files/figure-html/show-binomial-30-1.svg" class="img-fluid figure-img" alt="For thirty fair coin flips, the discrete Binomial distribution of the sample proportion lies more closely along its overlaid normal approximation."></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-<div>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="chapter-normal-approximation_files/figure-html/show-binomial-90-1.svg" class="img-fluid figure-img" alt="For ninety fair coin flips, the narrow discrete Binomial distribution of the sample proportion closely follows its overlaid normal approximation."></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-normal-approx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;20.1
-</figcaption>
-</figure>
-</div>
-<p>A distribution’s normal approximation is a normal distribution with the same mean <span class="math inline">\theta</span> and standard deviation <span class="math inline">\sigma</span>. These show up everywhere because they’re easy to work with and the approximation tends to be good. Approximation is good, in particular, for the distribution of a mean of independent random variables. Or independent enough ones.</p>
-<p>Above, we see three Binomial distributions with their normal approximations: the distributions of the mean of <span class="pollb">10</span>, <span class="pollc">30</span>, and <span class="polld">90</span> coin flips. These approximations get increasingly accurate as the number of flips <span class="math inline">n</span> increases. That’s universal. It always happens with means. It’s called the <em>Central Limit Theorem</em>.</p>
+<ul>
+<li data-source-line="410" data-source-end-line="410">A distribution’s normal approximation is a normal distribution with the same mean <span class="math inline">\theta</span> and standard deviation <span class="math inline">\sigma</span>.
+<ul>
+<li data-source-line="411" data-source-end-line="411">These show up everywhere because they’re easy to work with and the approximation tends to be good.</li>
+<li data-source-line="412" data-source-end-line="412">Approximation is good, in particular, for the distribution of a mean of independent random variables.</li>
+<li data-source-line="413" data-source-end-line="413">Or independent enough ones.</li>
+</ul></li>
+<li data-source-line="414" data-source-end-line="414">Above, we see three Binomial distributions with their normal approximations:
+<ul>
+<li data-source-line="415" data-source-end-line="415">the distributions of the mean of <span class="pollb">10</span>, <span class="pollc">30</span>, and <span class="polld">90</span> coin flips.</li>
+<li data-source-line="416" data-source-end-line="416">These approximations get increasingly accurate as the number of flips <span class="math inline">n</span> increases.</li>
+<li data-source-line="417" data-source-end-line="417">That’s universal. It always happens with means. It’s called the <em>Central Limit Theorem</em>.</li>
+</ul></li>
+</ul>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
+<div class="callout-title-container flex-fill" data-source-line="420" data-source-end-line="420">
 <span class="screen-reader-only">Note</span>The Central Limit Theorem
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sampling distribution of a mean of independent random variables, <span class="math inline">\frac{1}{n}\sum_{i=1}^n X_i</span>, gets arbitrarily close to its normal approximation as the number of random variables <span class="math inline">n</span> increases to infinity.</p>
-<p><em>Caveat</em>. This is only true if each random variable contributes infinitesimally to the mean, i.e.&nbsp;<span class="math inline">\max_{i\le n} X_i/n \to 0</span> as <span class="math inline">n \to \infty</span>.</p>
+<p data-source-line="421" data-source-end-line="423">The sampling distribution of a mean of independent random variables, <span class="math inline">\faded \frac{1}{n}\sum\limits_{i=1}^n X_i</span>, gets arbitrarily close to its normal approximation<br>
+as the number of random variables <span class="math inline">\faded n</span> increases to infinity.</p>
+<p data-source-line="425" data-source-end-line="425"><em>Caveat</em>. This is only true if each random variable contributes infinitesimally to the mean, i.e.&nbsp;<span class="math inline">\faded \max_{i\le n} X_i/n \to 0</span> as <span class="math inline">\faded n \to \infty</span>.</p>
 </div>
 </div>
 </section>
 <section id="exact-guaranteed-approximate" class="level2">
-<h2 class="anchored" data-anchor-id="exact-guaranteed-approximate">Exact, Guaranteed, Approximate</h2>
-<p>For a sample proportion, we can now put three answers to the same question on one line.</p>
+<h2 class="anchored" data-anchor-id="exact-guaranteed-approximate" data-source-line="429" data-source-end-line="429">Exact, Guaranteed, Approximate</h2>
+<ul>
+<li data-source-line="431" data-source-end-line="431">For a sample proportion, we can now put three answers to the same question on one line.
 <ol type="1">
-<li><strong>Exact:</strong> use Binomial probabilities for sampling with replacement and Hypergeometric probabilities for sampling without replacement. This needs the whole distribution and the sampling design.</li>
-<li><strong>Guaranteed:</strong> use Chebyshev. This needs only the mean and variance, but the interval is wide.</li>
-<li><strong>Approximate:</strong> use the normal distribution with the same mean and standard deviation. This adds shape information and produces the familiar narrow interval.</li>
-</ol>
-<p>The standard deviation is the common yardstick. What changes is how much we claim to know about the distribution around it.</p>
-</section>
-<section id="the-width-of-normal-distributions" class="level2">
-<h2 class="anchored" data-anchor-id="the-width-of-normal-distributions">The Width of Normal Distributions</h2>
-<div class="cell">
+<li data-source-line="432" data-source-end-line="432"><strong>Exact:</strong> use Binomial probabilities for sampling with replacement and Hypergeometric probabilities for sampling without replacement.
+<ul>
+<li data-source-line="433" data-source-end-line="433">This needs the whole distribution and the sampling design.</li>
+</ul></li>
+<li data-source-line="434" data-source-end-line="434"><strong>Guaranteed:</strong> use Chebyshev. This needs only the mean and variance, but the interval is wide.</li>
+<li data-source-line="435" data-source-end-line="435"><strong>Approximate:</strong> use the normal distribution with the same mean and standard deviation.
+<ul>
+<li data-source-line="436" data-source-end-line="436">This adds shape information and produces the familiar narrow interval.</li>
+</ul></li>
+</ol></li>
+<li data-source-line="437" data-source-end-line="437">The standard deviation is the common yardstick.
+<ul>
+<li data-source-line="439" data-source-end-line="439">What changes is how much we claim to know about the distribution around it. ## The Width of Normal Distributions</li>
+</ul></li>
+</ul>
+
+<div class="cell" data-source-line="441" data-source-end-line="464">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="chapter-normal-approximation_files/figure-html/plot-normal-width-1.svg" class="img-fluid figure-img" alt="Standard normal density with vertical reference lines at the mean, one standard deviation on either side, and two standard deviations on either side. The central intervals contain progressively more of the distribution."></p>
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-8-1.svg" height="300" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>One thing that’s convenient about the normal distribution is that it’s easy to reason about. In particular, it’s easy to reason about the width of its middle <em>x</em>%.</p>
 <ul>
-<li>To include 68.3% of draws, you go out 1 standard deviation from its mean.</li>
-<li>To include 95.4% of draws, you go out 2 standard deviations.</li>
-<li>To include 99.7% of draws, you go out 3 standard deviations.</li>
+<li data-source-line="466" data-source-end-line="466">One thing that’s convenient about the normal distribution is that it’s easy to reason about.</li>
+<li data-source-line="467" data-source-end-line="467">In particular, it’s easy to reason about the width of its middle <em>x</em>%.
+<ul>
+<li data-source-line="468" data-source-end-line="468">To include 68.3% of draws, you go out 1 standard deviation from its mean.</li>
+<li data-source-line="469" data-source-end-line="469">To include 95.4% of draws, you go out 2 standard deviations.</li>
+<li data-source-line="470" data-source-end-line="470">To include 99.7% of draws, you go out 3 standard deviations.</li>
+</ul></li>
+<li data-source-line="471" data-source-end-line="471">To get almost exactly 95% of draws, we go out 1.96 standard deviations: <span class="math inline">\theta \pm 1.96\sigma</span>.</li>
+<li data-source-line="472" data-source-end-line="472">Two is close enough in practice, but we tend to write 1.96 anyway.
+<ul>
+<li data-source-line="473" data-source-end-line="473">It’s a signal about what we’re doing. You can get a 2 anywhere in a calculation.</li>
+<li data-source-line="474" data-source-end-line="474">When you see a 1.96, you know you’re talking about the middle 95% of the normal.</li>
+</ul></li>
 </ul>
-<p>To get almost exactly 95% of draws, we go out 1.96 standard deviations: <span class="math inline">\theta \pm 1.96\sigma</span>. Two is close enough in practice, but we tend to write 1.96 anyway. It’s a signal about what we’re doing. You can get a 2 anywhere in a calculation. When you see a 1.96, you know you’re talking about the middle 95% of the normal.</p>
 </section>
 <section id="calibration-using-normal-approximation" class="level2">
-<h2 class="anchored" data-anchor-id="calibration-using-normal-approximation">Calibration Using Normal Approximation</h2>
-<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<h2 class="anchored" data-anchor-id="calibration-using-normal-approximation" data-source-line="476" data-source-end-line="476">Calibration Using Normal Approximation</h2>
+
+
+<div class="cell quarto-layout-panel" data-layout-ncol="2" data-source-line="478" data-source-end-line="507">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="chapter-normal-approximation_files/figure-html/plot-actual-vs-estimated-sampling-dist-1.svg" class="img-fluid figure-img" alt="The true Binomial sampling distribution and its normal approximation, with a simulated estimate marked and red exact-Binomial and blue normal-approximation intervals nearly overlapping."></p>
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-10-1.svg" class="img-fluid figure-img"></p>
 <figcaption>The (Binomial) sampling distribution and its normal approximation.</figcaption>
 </figure>
 </div>
@@ -1198,99 +1346,200 @@ Figure&nbsp;20.1
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="chapter-normal-approximation_files/figure-html/plot-actual-vs-estimated-sampling-dist-2.svg" class="img-fluid figure-img" alt="Estimated Binomial and normal sampling distributions centered at the observed sample proportion, with their corresponding red and blue intervals nearly overlapping."></p>
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-10-2.svg" class="img-fluid figure-img"></p>
 <figcaption>Binomial and normal estimates of the sampling distribution.</figcaption>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<p>Calibrating interval estimates using normal approximation is easy. You estimate the standard deviation of your point estimator. You go out <span class="math inline">\pm</span> 1.96 (estimated) standard deviations from your point estimate.</p>
-<p><span class="math display">
+<ul>
+<li data-source-line="534" data-source-end-line="534">Calibrating interval estimates using normal approximation is easy.
+<ul>
+<li data-source-line="535" data-source-end-line="535">You estimate the standard deviation of your point estimator.</li>
+<li data-source-line="536" data-source-end-line="536">You go out ± 1.96 (estimated) standard deviations from your point estimate.</li>
+</ul></li>
+</ul>
+
+<p data-source-line="538" data-source-end-line="540"><span class="math display">
 \text{interval estimate} = \hat\theta \pm 1.96 \hat\sigma
 </span></p>
-<p>We’re choosing our interval’s width essentially the same way we always have. We’re still using the middle 95% of an estimate of the sampling distribution. It just looks different because we have a convenient formula for that width.</p>
-<p>Above left, you can see two interval estimates superimposed on the sampling distribution of a sample proportion. The red one is calibrated using the binomial as before. The blue one is calibrated using normal approximation. Above right, you can see the binomial and normal sampling distribution estimates these are based on.</p>
+<ul>
+<li data-source-line="542" data-source-end-line="542">We’re choosing our interval’s width essentially the same way we always have.
+<ul>
+<li data-source-line="543" data-source-end-line="543">We’re still using the middle 95% of an estimate of the sample distribution.</li>
+<li data-source-line="544" data-source-end-line="544">It just looks different because we have a convenient formula for that width.</li>
+</ul></li>
+<li data-source-line="545" data-source-end-line="545">Above left, you can see two interval estimates superimposed on the sampling distribution of a sample proportion.
+<ul>
+<li data-source-line="546" data-source-end-line="546">The red one is calibrated using the binomial as before.</li>
+<li data-source-line="547" data-source-end-line="547">The blue one is calibrated using normal approximation.</li>
+</ul></li>
+<li data-source-line="548" data-source-end-line="548">Above right, you can see the binomial and normal sampling distribution estimates these are based on.</li>
+</ul>
 </section>
 <section id="when-this-works" class="level2">
-<h2 class="anchored" data-anchor-id="when-this-works">When This Works</h2>
-<p>This all works if three things are true.</p>
+<h2 class="anchored" data-anchor-id="when-this-works" data-source-line="550" data-source-end-line="550">When This Works</h2>
+
+<div class="cell quarto-layout-panel" data-layout-ncol="2" data-source-line="552" data-source-end-line="561">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-11-1.svg" class="img-fluid figure-img"></p>
+<figcaption>The (Binomial) sampling distribution and its normal approximation.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-11-2.svg" class="img-fluid figure-img"></p>
+<figcaption>Binomial and normal estimates of the sampling distribution.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li data-source-line="563" data-source-end-line="563">This all works if three things are true.</li>
+</ul>
 <ol type="1">
-<li>The sampling distribution needs to be in the right place, i.e.&nbsp;centered on the estimation target.</li>
-<li>The sampling distribution needs to be approximately normal.</li>
-<li>The estimated sampling distribution has approximately the right width.</li>
+<li data-source-line="564" data-source-end-line="564">The sampling distribution needs to be in the right place, i.e.&nbsp;centered on the estimation target.</li>
+<li data-source-line="565" data-source-end-line="565">The sampling distribution needs to be approximately normal.</li>
+<li data-source-line="566" data-source-end-line="566">The estimated sampling distribution has approximately the right width.</li>
 </ol>
-<p>The first is called <em>unbiasedness</em> of our point estimator. Most of the estimators we’ll talk about in this class are unbiased or almost unbiased. We’ll check this for the sample proportion in a minute.</p>
-<p>The second is something that the CLT tells us tends to happen, especially for large <span class="math inline">n</span>. Talking about the accuracy of normal approximation is interesting, but beyond the scope of this class. I’d need at least a couple weeks to teach you about what’s going on there. But you can take it as a given for most of the estimators we’ll study.</p>
-<p>The third amounts to getting a good estimate of our point estimator’s standard deviation. We’ll work on this, again for the sample proportion, later today. And we’ll talk about this for other estimators throughout the semester. It is, however, a bit of a pain. That’s one reason you might prefer the bootstrap.</p>
+<ul>
+<li data-source-line="568" data-source-end-line="568">The first is called <em>unbiasedness</em> of our point estimator.
+<ul>
+<li data-source-line="569" data-source-end-line="569">Most of the estimators we’ll talk about in this class are unbiased or almost unbiased.</li>
+<li data-source-line="570" data-source-end-line="570">We’ll check this for the sample proportion in a minute.</li>
+</ul></li>
+<li data-source-line="571" data-source-end-line="571">The second is something that the CLT tells us tends to happen, especially for large <span class="math inline">n</span>.
+<ul>
+<li data-source-line="572" data-source-end-line="572">Talking about the accuracy of normal approximation is interesting, but beyond the scope of this class.</li>
+<li data-source-line="573" data-source-end-line="573">I’d need at least a couple weeks to teach you about what’s going on there.</li>
+<li data-source-line="574" data-source-end-line="574">But you can take it as a given for most of the estimators we’ll study.</li>
+</ul></li>
+<li data-source-line="575" data-source-end-line="575">The third amounts to getting a good estimate of our point estimator’s standard deviation.
+<ul>
+<li data-source-line="576" data-source-end-line="576">We’ll work on this, again for the sample proportion, later today.</li>
+<li data-source-line="577" data-source-end-line="577">And we’ll talk about this for other estimators throughout the semester.</li>
+<li data-source-line="578" data-source-end-line="578">It is, however, a bit of a pain. That’s one reason you might prefer the bootstrap.</li>
+</ul></li>
+</ul>
 </section>
 </section>
 <section id="normal-approximation-in-context" class="level1">
-<h1>Normal Approximation in Context</h1>
-<p>Let’s see how this plays out for our main example: estimating a proportion.</p>
+<h1 data-source-line="581" data-source-end-line="581">Normal Approximation in Context</h1>
 <section id="a-proportion-when-sampling-with-replacement" class="level2">
-<h2 class="anchored" data-anchor-id="a-proportion-when-sampling-with-replacement">A Proportion when Sampling with Replacement</h2>
-<div class="cell quarto-layout-panel" data-layout-ncol="3">
+<h2 class="anchored" data-anchor-id="a-proportion-when-sampling-with-replacement" data-source-line="583" data-source-end-line="583">A Proportion when Sampling with Replacement</h2>
+
+<div class="cell quarto-layout-panel" data-layout-ncol="3" data-source-line="585" data-source-end-line="594">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="chapter-normal-approximation_files/figure-html/show-binomial-with-replacement-1.svg" class="img-fluid" alt="Binomial distributions and normal approximations for sample proportions from 10 fair draws with replacement; the discrete bars remain visibly coarse."></p>
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-12-1.svg" class="img-fluid"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="chapter-normal-approximation_files/figure-html/show-binomial-with-replacement-2.svg" class="img-fluid" alt="Binomial distributions and normal approximations for sample proportions from 30 fair draws with replacement; the bars follow the normal curve more closely."></p>
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-12-2.svg" class="img-fluid"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="chapter-normal-approximation_files/figure-html/show-binomial-with-replacement-3.svg" class="img-fluid" alt="Binomial distributions and normal approximations for sample proportions from 90 fair draws with replacement; the narrow bars closely follow the normal curve."></p>
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-12-3.svg" class="img-fluid"></p>
 </div>
 </div>
 </div>
-<p>When we sample from a binary population with replacement, our sample proportion’s distribution is Binomial. And we can estimate that distribution by plugging our sample proportion into the Binomial formula. But its normal approximation tends to be very good, so we can get away with estimating that instead.</p>
-<p><span class="math display">
+<ul>
+<li data-source-line="596" data-source-end-line="596">When we sample from a binary population with replacement, our sample proportion’s distribution is Binomial.
+<ul>
+<li data-source-line="597" data-source-end-line="597">And we can estimate that distribution by plugging our sample proportion into the Binomial formula.</li>
+<li data-source-line="598" data-source-end-line="598">But its normal approximation tends to be very good, so we can get away with estimating that instead.</li>
+</ul></li>
+</ul>
+
+<p data-source-line="600" data-source-end-line="605"><span class="math display">
 \begin{aligned}
 \text{normal approximation}     &amp; \ f_{\theta,\sigma}(x) \qfor  \sigma^2 = \frac{\theta(1-\theta)}{n} \\
-\text{corresponding estimate}   &amp; \ f_{\hat\theta, \hat \sigma}(x) \qfor \hat\sigma^2 = \frac{\hat \theta(1-\hat \theta)}{n}
+\text{corresponding estimate}   &amp; \ f_{\hat\theta, \hat \sigma}(x) \qfor \hat\sigma^2 = \frac{\hat \theta(1-\hat \theta)}{n}.
 \end{aligned}
 </span></p>
-<p>Pictured: three Binomial distributions with their normal approximations. These are the distributions of the sample proportion when we draw samples of size <span class="pollb">10</span>, <span class="pollc">30</span>, and <span class="polld">90</span> with replacement from a binary population in which the proportion of ones is <span class="math inline">\theta=.5</span>.</p>
+<ul>
+<li data-source-line="607" data-source-end-line="607">Pictured: three Binomial distributions with their normal approximations.
+<ul>
+<li data-source-line="608" data-source-end-line="608">These are the distributions of the sample proportion when we draw a samples of size <span class="pollb">10</span>, <span class="pollc">30</span>, and <span class="polld">90</span> …</li>
+<li data-source-line="609" data-source-end-line="609">… with replacement from a binary population in which the proportion of ones is <span class="math inline">\theta=.5</span>.</li>
+</ul></li>
+</ul>
 </section>
 <section id="a-proportion-when-sampling-without-replacement" class="level2">
-<h2 class="anchored" data-anchor-id="a-proportion-when-sampling-without-replacement">A Proportion when Sampling without Replacement</h2>
-<div class="cell quarto-layout-panel" data-layout-ncol="3">
+<h2 class="anchored" data-anchor-id="a-proportion-when-sampling-without-replacement" data-source-line="611" data-source-end-line="611">A Proportion when Sampling without Replacement</h2>
+
+<div class="cell quarto-layout-panel" data-layout-ncol="3" data-source-line="613" data-source-end-line="633">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="chapter-normal-approximation_files/figure-html/plot-hypergeometric-without-replacement-1.svg" class="img-fluid" alt="Hypergeometric distributions and normal approximations for sample proportions from 10 draws without replacement from a balanced population of 20; the discrete bars are coarse."></p>
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-13-1.svg" class="img-fluid"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="chapter-normal-approximation_files/figure-html/plot-hypergeometric-without-replacement-2.svg" class="img-fluid" alt="Hypergeometric distributions and normal approximations for sample proportions from 30 draws without replacement from a balanced population of 60; the bars follow the normal curve more closely."></p>
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-13-2.svg" class="img-fluid"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="chapter-normal-approximation_files/figure-html/plot-hypergeometric-without-replacement-3.svg" class="img-fluid" alt="Hypergeometric distributions and normal approximations for sample proportions from 90 draws without replacement from a balanced population of 180; the narrow bars closely follow the normal curve."></p>
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-13-3.svg" class="img-fluid"></p>
 </div>
 </div>
 </div>
-<p>When we sample from a binary population <em>without</em> replacement, our sample proportion’s distribution is Hypergeometric. And we can estimate that distribution by plugging our sample proportion into the Hypergeometric formula. But again, its normal approximation tends to be very good, so we can get away with estimating that instead.</p>
-<p>When we do this, we can see where we go wrong when we use the Binomial—or equivalently the bootstrap. When our sample size <span class="math inline">n</span> is a meaningful fraction of our population size <span class="math inline">m</span>, the Binomial is too wide. The Hypergeometric’s standard deviation differs from the Binomial’s by a factor of <span class="math inline">\sqrt{\frac{m-n}{m-1}}</span>. When we’re sampling half our population, i.e.&nbsp;<span class="math inline">n=m/2</span>, that’s roughly <span class="math inline">\sqrt{1/2} \approx .7</span>.</p>
-<p><span class="math display">
+<ul>
+<li data-source-line="635" data-source-end-line="635">When we sample from a binary population <em>without</em> replacement, our sample proportion’s distribution is Hypergeometric.
+<ul>
+<li data-source-line="636" data-source-end-line="636">And we can estimate that distribution by plugging our sample proportion into the Hypergeometric formula.</li>
+<li data-source-line="637" data-source-end-line="637">But again, its normal approximation tends to be very good, so we can get away with estimating that instead.</li>
+</ul></li>
+<li data-source-line="638" data-source-end-line="638">When we do this, we can see where we go wrong when use use the Binomial—or equivalently the bootstrap.
+<ul>
+<li data-source-line="639" data-source-end-line="639">When our sample size <span class="math inline">\faded n</span> is a meaningful fraction of our population size <span class="math inline">\faded m</span>, the Binomial is too wide.</li>
+<li data-source-line="640" data-source-end-line="640">The Hypergeometric’s standard deviation differs from the Binomial’s by a factor of <span class="math inline">\faded \sqrt{\frac{m-n}{m-1}}</span>.</li>
+<li data-source-line="641" data-source-end-line="641">When we’re sampling half our population, i.e.&nbsp;<span class="math inline">n=m/2</span>, that’s roughly <span class="math inline">\faded \sqrt{1/2} \approx .7</span>.</li>
+</ul></li>
+</ul>
+
+<p data-source-line="644" data-source-end-line="649"><span class="math display">
 \begin{aligned}
 \text{normal approximation}     &amp; \ f_{\theta,\sigma}(x) \qfor \sigma^2 = \frac{\theta(1-\theta)}{n} \times  \frac{m-n}{m-1} \\
-\text{corresponding estimate}   &amp; \ f_{\hat\theta, \hat \sigma}(x) \qfor \hat\sigma^2 = \frac{\hat \theta(1-\hat \theta)}{n} \times \frac{m-n}{m-1}
+\text{corresponding estimate}   &amp; \ f_{\hat\theta, \hat \sigma}(x) \qfor \hat\sigma^2 = \frac{\hat \theta(1-\hat \theta)}{n} \times \frac{m-n}{m-1}.
 \end{aligned}
 </span></p>
-<p>Pictured: three Hypergeometric distributions with their normal approximations. These are the distribution of the sample proportion when we draw samples of size <span class="pollb">10</span>, <span class="pollc">30</span>, and <span class="polld">90</span> without replacement from a binary population twice the size in which the proportion of ones is <span class="math inline">\theta=.5</span>.</p>
+<ul>
+<li data-source-line="651" data-source-end-line="651">Pictured: three Hypergeometric distributions with their normal approximations.
+<ul>
+<li data-source-line="652" data-source-end-line="652">These are the distribution of the sample proportion when we draw a samples of size <span class="pollb">10</span>, <span class="pollc">30</span>, and <span class="polld">90</span> …</li>
+<li data-source-line="653" data-source-end-line="653">… without replacement from a binary population twice the size in which the proportion of ones is <span class="math inline">\faded \theta=.5</span>.</li>
+</ul></li>
+</ul>
 </section>
 <section id="using-normal-approximation" class="level2">
-<h2 class="anchored" data-anchor-id="using-normal-approximation">Using Normal Approximation</h2>
+<h2 class="anchored" data-anchor-id="using-normal-approximation" data-source-line="655" data-source-end-line="655">Using Normal Approximation</h2>
 <span class="math display">\begin{aligned}
 &amp;f_{\hat\theta, \hat \sigma}(x) \qfor \hat\sigma^2 = \frac{\hat \theta(1-\hat \theta)}{n} &amp;&amp; \text{a proportion when sampling with replacement} \\
-&amp;f_{\hat\theta, \hat \sigma}(x) \qfor \hat\sigma^2 = \frac{\hat \theta(1-\hat \theta)}{n} \times \frac{m-n}{m-1} &amp;&amp; \text{a proportion when sampling without replacement}
+&amp;f_{\hat\theta, \hat \sigma}(x) \qfor \hat\sigma^2 = \frac{\hat \theta(1-\hat \theta)}{n} \times \frac{m-n}{m-1} &amp;&amp; \text{a proportion when sampling without replacement} \\
+&amp;f_{\hat\theta, \hat \sigma}(x) \qfor \hat\sigma^2 = \frac{\hat \mu(1)\{1-\hat \mu(1)\}}{N_1} + \frac{\hat \mu(0)\{1-\hat \mu(0)\}}{N_0} &amp;&amp; \text{a difference in proportions when sampling with replacement}
 \end{aligned}</span>
-<p>What makes all this work is that we’re using good estimates of our estimator’s standard deviation. If we have a formula for the estimator’s standard deviation, this is usually not so hard. We estimate whatever population summaries show up in the formula and plug them in.</p>
-<p>But we do need to do a bit of work to get that formula. The standard deviation of the sample proportion is <span class="math inline">\sqrt{\theta(1-\theta)/n}</span> when we sample with replacement and <span class="math inline">\sqrt{\theta(1-\theta)/n} \times \sqrt{(m-n)/(m-1)}</span> when we sample without replacement. You’ve already seen these formulas—they showed up in the normal approximations we just discussed. We’ll derive them after we’ve built up tools for working with expectations and variances.</p>
+
+<ul>
+<li data-source-line="657" data-source-end-line="661">What makes all this work is that we’re using good estimates of our estimator’s standard deviation.
+<ul>
+<li data-source-line="665" data-source-end-line="665">If we have a formula for the estimator’s standard deviation, this is usuallly not so hard.</li>
+<li data-source-line="666" data-source-end-line="666">We estimate whatever population summaries show up in the formula and plug them in.</li>
+</ul></li>
+<li data-source-line="667" data-source-end-line="667">But we do need to do a bit of work to get that formula. We’ll do that in a few minutes.</li>
+<li data-source-line="668" data-source-end-line="668">This involves calculating expectations, so we’ll start there.</li>
+</ul>
 </section>
 </section>
-<section id="sample-size-for-the-nsw-treated-mean" class="level1">
-<h1>Sample Size for the NSW Treated Mean</h1>
-<p>The NSW data contain 185 treated participants. We want to estimate their population’s mean 1978 income. Use these observations as a pilot: their income SD estimates the population income SD we need for planning another sample.</p>
-<div class="cell">
+<section id="closing-exercise" class="level1">
+<h1 data-source-line="671" data-source-end-line="671">Closing Exercise</h1>
+<section id="sample-size-for-the-nsw-treated-mean" class="level2">
+<h2 class="anchored" data-anchor-id="sample-size-for-the-nsw-treated-mean" data-source-line="673" data-source-end-line="673">Sample Size for the NSW Treated Mean</h2>
+<p data-source-line="675" data-source-end-line="675">The NSW data contain 185 treated participants. We want to estimate their population’s mean 1978 income. Use these observations as a pilot: their income SD estimates the population income SD we need for planning another sample.</p>
+
+<div class="cell" data-source-line="677" data-source-end-line="691">
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -1299,46 +1548,50 @@ Figure&nbsp;20.1
 </div>
 </div>
 </div>
-<p>For independent draws, the SD of the sample mean is the population income SD divided by the square root of the sample size. Using the pilot SD <span class="math inline">s</span>, the planned width of a 95% normal interval is <span class="math display">
+</section>
+<section id="one-draw-and-the-average-of-185" class="level2">
+<h2 class="anchored" data-anchor-id="one-draw-and-the-average-of-185" data-source-line="693" data-source-end-line="693">One Draw, and the Average of 185</h2>
+
+<div class="cell quarto-layout-panel" data-layout-ncol="2" data-source-line="695" data-source-end-line="717">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/nsw-sample-vs-bootstrap-1.svg" class="img-fluid" alt="Left: the 185 treated incomes, piled at zero with a long right tail past sixty thousand dollars; the dotted 95% band reaches below zero. Right: ten thousand bootstrap means, a symmetric mound about six hundred dollars wide."></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/nsw-sample-vs-bootstrap-2.svg" class="img-fluid" alt="Left: the 185 treated incomes, piled at zero with a long right tail past sixty thousand dollars; the dotted 95% band reaches below zero. Right: ten thousand bootstrap means, a symmetric mound about six hundred dollars wide."></p>
+</div>
+</div>
+</div>
+<ul>
+<li data-source-line="719" data-source-end-line="719">On the left, one draw: incomes piled at zero with a long right tail, SD 7867.4 dollars.</li>
+<li data-source-line="720" data-source-end-line="721">On the right, the average of 185 of them, SD 571.11 dollars — narrower by about <span class="math inline">\sqrt{185}</span>, which is the <a href="https://qtm285.github.io/static/book/chapters/chapter-standard-deviation.html"><span class="math inline">\sigma/\sqrt{n}</span> we calculated for a sample mean</a>.</li>
+<li data-source-line="722" data-source-end-line="722">The left is skewed and its dotted 95% band runs below zero, which no income does. The right is a symmetric mound.
+<ul>
+<li data-source-line="723" data-source-end-line="723">That is the thing worth seeing: the average is close to normal even though one draw is nothing like it.</li>
+</ul></li>
+</ul>
+
+<p data-source-line="726" data-source-end-line="729">For independent draws, the <a href="https://qtm285.github.io/static/book/chapters/chapter-standard-deviation.html">SD of the sample mean</a> is the population income SD divided by the square root of the sample size. Using the pilot SD <span class="math inline">s</span>, the planned width of a 95% normal interval is <span class="math display">
 w_n = 2 \times 1.96 \times \frac{s}{\sqrt{n}}.
 </span></p>
-<div class="callout callout-style-simple callout-exercise no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exercise</span>
-</div>
-</div>
-<div class="callout-body-container callout-body">
+</section>
+<section id="plan-the-sample" class="level2">
+<h2 class="anchored" data-anchor-id="plan-the-sample" data-source-line="731" data-source-end-line="731">Plan the Sample</h2>
 <div class="callout-exercise">
-<p>Use the pilot SD to plan the total size of a new sample.</p>
+<p data-source-line="734" data-source-end-line="734">Use the pilot SD to plan the total size of a new sample.</p>
 <ol type="1">
-<li>How many observations do you need for a planned interval width of 2,000 dollars?</li>
-<li>How many do you need for a width of 1,000 dollars?</li>
-<li>Why does halving the width require four times as many observations?</li>
+<li data-source-line="736" data-source-end-line="736">How many observations do you need for a planned interval width of 2,000 dollars?</li>
+<li data-source-line="737" data-source-end-line="737">How many do you need for a width of 1,000 dollars?</li>
+<li data-source-line="738" data-source-end-line="738">Why does halving the width require four times as many observations?</li>
 </ol>
 </div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span>Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
 <div class="callout-solution" data-collapse="true">
-<p>Solving the width inequality and rounding up, the required total sample size is <span class="math display">
+
+<p data-source-line="742" data-source-end-line="746">Solving the width inequality and rounding up, the required total sample size is <span class="math display">
 n \ge \left(\frac{2 \times 1.96 \times s}{w}\right)^2.
 </span> With the pilot SD of 7,867.40 dollars, widths of 2,000 and 1,000 dollars require 238 and 952 observations. Halving <span class="math inline">w</span> doubles the quantity being squared, so it multiplies the sample size by four.</p>
-<div class="cell">
+
+<div class="cell" data-source-line="748" data-source-end-line="774">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1347,22 +1600,69 @@ n \ge \left(\frac{2 \times 1.96 \times s}{w}\right)^2.
 </div>
 </div>
 </div>
-<p>This is a planning calculation using an estimated SD and a normal approximation. It does not guarantee the width or coverage of a future realized interval.</p>
-</div>
-</div>
-</div>
+<p data-source-line="776" data-source-end-line="776">This is a planning calculation using an estimated SD and a normal approximation. It does not guarantee the width or coverage of a future realized interval.</p>
 </div>
 </section>
+</section>
 <section id="appendix" class="level1">
-<h1>Appendix</h1>
-<p>Nothing here will show up on an exam.</p>
+<h1 data-source-line="779" data-source-end-line="779">Appendix</h1>
 <section id="sec-a-blessing" class="level2">
-<h2 class="anchored" data-anchor-id="sec-a-blessing">Why Continuous Distribution is a Blessing</h2>
-<p>Think about what happens when you tried to compare binomial distributions for different sample sizes <span class="math inline">n</span>. If you’re lucky, and your sample sizes are all multiples of each other, then the probability shown in one wide bar gets split up into several narrow bars when sample size increases. E.g., how the probability in the bar <span class="math inline">5/10</span> gets split into <span class="math inline">14/30</span>, <span class="math inline">15/30</span>, and <span class="math inline">16/30</span> and then into <span class="math inline">42/90 \ldots 48/90</span> as sample size goes from <span class="math inline">10</span> to <span class="math inline">30</span> to <span class="math inline">90</span>.</p>
-<p>If your sample sizes aren’t multiples, we don’t just split up one wide bar’s probability into several narrow ones. For the narrow bars we see straddling two wide bars, we have to ‘merge’ probability from two wide bars. It’s a mess. And using bars hides the worst of it. Most of the points that have mass for one <span class="math inline">n</span> will have none for the others. It’s not possible to have a sample mean of <span class="math inline">5/10</span> with a sample size of <span class="math inline">25</span>. It’s the wrong denominator. Probability mass at <span class="math inline">\hat\theta = 1/2</span> can go from maximal for <span class="math inline">n=10</span> to zero for <span class="math inline">n=25</span> even if the population mean is the same: always <span class="math inline">\theta=1/2</span>.</p>
-<p>Using an approximation with zero mass at any particular point, like the normal distribution, lets us avoid all this. We do have to integrate whenever we want to calculate a probability. But we can easily compare the probabilities of the same interval at different sample sizes. In a sense, all the ‘splitting’ and ‘merging’ is built into the approximation.</p>
+<h2 class="anchored" data-anchor-id="sec-a-blessing" data-source-line="781" data-source-end-line="781">Why Continuous Distribution is a Blessing</h2>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="0">
 
+<div class="cell quarto-layout-panel" data-layout-ncol="2" data-source-line="785" data-source-end-line="801">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-14-1.svg" class="img-fluid"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-14-2.svg" class="img-fluid"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment fade-in" data-fragment-index="0">
 
+<div class="cell quarto-layout-panel" data-layout-ncol="2" data-source-line="804" data-source-end-line="819">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-15-1.svg" class="img-fluid"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="chapter-normal-approximation_files/figure-html/unnamed-chunk-15-2.svg" class="img-fluid"></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li data-source-line="823" data-source-end-line="823">Think about what happens when you tried to compare binomial distributions for different sample sizes <span class="math inline">n</span>.</li>
+<li data-source-line="824" data-source-end-line="825">If you’re lucky, and your sample sizess are all multiples of each other, then the probability shown in one wide bar<br>
+gets split up into several narrow bars when sample size increases.
+<ul>
+<li data-source-line="826" data-source-end-line="826">E.g., how the probability in the bar <span class="math inline">\pollb 5/10</span> gets split into <span class="math inline">\pollc 14/30</span>, <span class="math inline">\pollc 15/30</span>, and <span class="math inline">\pollc 16/30</span> …</li>
+<li data-source-line="827" data-source-end-line="827">… and then into <span class="math inline">\polld 42/90 \ldots 48/90</span> as sample size goes from <span class="math inline">\pollb 10</span> to <span class="math inline">\pollc 30</span> to <span class="math inline">\polld 90</span>.</li>
+<li data-source-line="828" data-source-end-line="828">That’s what’s going on in the plot on the left. What we see on the right is worse.</li>
+</ul></li>
+<li data-source-line="829" data-source-end-line="829">If your sample sizes aren’t multiples, we don’t just split up one wide bar’s probability into several narrow ones.
+<ul>
+<li data-source-line="830" data-source-end-line="830">For the narrow bars we see straddling two wide bars, we have to ‘merge’ probability from two wide bars.</li>
+<li data-source-line="831" data-source-end-line="831">It’s a mess. And using bars hides the worst of it.</li>
+<li data-source-line="832" data-source-end-line="832">Most of the points that have mass for one <span class="math inline">n</span> will have none for the others.</li>
+<li data-source-line="833" data-source-end-line="833">It’s not possible to have a sample mean of <span class="math inline">5/10</span> with a sample size of <span class="math inline">25</span>. It’s the wrong denominator.
+<ul>
+<li data-source-line="834" data-source-end-line="834">Probability mass at <span class="math inline">\hat\theta = 1/2</span> can go from maximal for <span class="math inline">n=10</span> to zero for <span class="math inline">n=25</span> …</li>
+<li data-source-line="835" data-source-end-line="835">… even if the population mean is the same: always <span class="math inline">\theta=1/2</span>. That happens in the right plot.</li>
+</ul></li>
+</ul></li>
+<li data-source-line="836" data-source-end-line="836">Using an approximation with zero mass at any particular point, like the <span class="step-cue" data-step="0" data-label="normal curves">normal distribution</span>, lets us avoid all this.
+<ul>
+<li data-source-line="837" data-source-end-line="837">We do have to integrate whenever we want to calculate a probability.</li>
+<li data-source-line="838" data-source-end-line="838">But we can easily compare the probabilities of the same interval at different sample sizes.</li>
+<li data-source-line="839" data-source-end-line="839">In a sense, all the ‘splitting’ and ‘merging’ is built into the approximation.</li>
+</ul></li>
+</ul>
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W119
 </script>
@@ -1379,21 +1679,22 @@ W10=
 </script>
 </section>
 </section>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<hr>
-<ol>
-<li id="fn1"><p>See <a href="#sec-a-blessing" class="quarto-xref"><span>Section 23.1</span></a> if you’re curious about what I mean by that.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section>
 
-</main> <!-- /main -->
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>See <a href="#sec-a-blessing" class="quarto-xref">Section&nbsp;5.1</a> if you’re curious about what I mean by that.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main>
+
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W119
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
-window._ojs.paths.runtimeToDoc = "../../chapters";
-window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.runtimeToDoc = "../../..";
+window._ojs.paths.runtimeToRoot = "../../../..";
 window._ojs.paths.docToRoot = "..";
 window._ojs.selfContained = false;
 window._ojs.runtime.interpretFromScriptTags();
@@ -1837,15 +2138,7 @@ window._ojs.runtime.interpretFromScriptTags();
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="../homework/homework-random-variables-and-moments.html" class="pagination-link" aria-label="Homework — Random Variables, Moments, and the Standard Deviation">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Homework — Random Variables, Moments, and the Standard Deviation</span></span>
-      </a>          
-  </div>
-  
-</nav>
-</div> <!-- /content -->
+</div> 
 
 
 
@@ -1859,6 +2152,24 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
   var shapeId = params.get('_tldaShape') || '';
   var tldaWheelOwner = 'page';
   var tldaWheelViewportId = '';
+
+  // Installed by the Reveal bridge after init. Ordinary document rasters do
+  // not request a fragment snapshot and retain their existing path.
+  var tldaPrepareCaptureSnapshot = null;
+  // Identity survives repeated state measurements in this document. A new DOM
+  // element receives a different key, so layout position never invents a
+  // replacement relationship.
+  var tldaVisualIdentityMap = new WeakMap();
+  var tldaVisualIdentityNext = 1;
+  function tldaVisualIdentity(element) {
+    if (!element) return null;
+    var identity = tldaVisualIdentityMap.get(element);
+    if (!identity) {
+      identity = tldaVisualIdentityNext++;
+      tldaVisualIdentityMap.set(element, identity);
+    }
+    return identity;
+  }
 
   // The text an agent reads for a block, for a widened (chapter view) request only. KaTeX puts
   // every formula in the DOM three times -- MathML text, the TeX source in an annotation, and a
@@ -1907,7 +2218,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     return title.replace(/\s+/g, ' ').trim();
   }
 
-  function tldaMeasureRenderedLines(candidatesSelector, includePictureLayout, includeLineBreaks) {
+  function tldaMeasureRenderedLines(candidatesSelector, includePictureLayout, includeLineBreaks, includeDiagnostics) {
     // In a Reveal deck after a scroll-view goto, section.present stays on the
     // title slide while the address moves; getCurrentSlide() reads the
     // addressed slide. Measure that first (the hidden!==root guard below keeps
@@ -1920,9 +2231,23 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
         if (slide && slide.tagName === 'SECTION') addressed = slide;
       }
     } catch (e) { /* pre-init Reveal: fall through to present */ }
-    var root = addressed ||
-      document.querySelector('.reveal .slides section.present') ||
+    var presentSlide = document.querySelector('.reveal .slides section.present');
+    var revealSlide = addressed || presentSlide;
+    var root = revealSlide ||
       document.querySelector('main') || document.body;
+    var isRevealSlide = root === addressed || (root === presentSlide && root.classList && (
+      root.classList.contains('slide') || root.classList.contains('quarto-title-block') || root.classList.contains('footnotes')
+    ));
+    if (isRevealSlide && root && typeof root.querySelectorAll === 'function') {
+      var lazyMedia = root.querySelectorAll('img[data-src], video[data-src], source[data-src], iframe[data-src]');
+      for (var lmi = 0; lmi < lazyMedia.length; lmi++) {
+        var lm = lazyMedia[lmi];
+        if (!lm.getAttribute('src') && lm.getAttribute('data-src')) lm.setAttribute('src', lm.getAttribute('data-src'));
+      }
+    }
+    // Pictures still settle and activate addressed media through this bridge,
+    // but consume no export diagnostics. Null means unmeasured, not clean.
+    if (includeDiagnostics === false) return null;
     var blocks = [];
     // The default candidate set is the prose skeleton, and it is what every
     // deck walk gets: the walk passes no selector, so deck output is the same
@@ -1934,27 +2259,129 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     var candidates = root.querySelectorAll(candidatesSelector || 'h1, h2, h3, h4, li, p');
     var widenedRequest = typeof candidatesSelector === 'string' && candidatesSelector !== '';
     var pictureLayoutRequest = includePictureLayout === true;
+    var intrinsicGraphicText = 'svg,canvas,.modebar,.plotly-notifier';
+    var intrinsicMathText = 'math,.katex,.MathJax,.MathJax_Display,mjx-container';
+    var renderedMathSelector = '.katex-display, .katex, .math.display, .MathJax, .MathJax_Display, mjx-container, math';
+    var displayMathSelector = '.katex-display, .math.display, .MathJax_Display, mjx-container[display="true"], math[display="block"]';
+    var assistiveMathSelector = 'mjx-assistive-mml, .MJX_Assistive_MathML, .katex-mathml';
+    /**
+     * Whether a BR still breaks the line it sits on. A display of none removes an
+     * element and its break from layout entirely; a hidden visibility and a
+     * zero opacity only stop it being painted, and the break it causes is
+     * still there. So this walks for a removed ancestor and deliberately does
+     * not reuse the visibility test, which would discard real breaks.
+     */
+    function breaksLayoutLine(element) {
+      for (var current = element; current; current = current.parentElement) {
+        var style = getComputedStyle(current);
+        if (!style) break;
+        if (style.display === 'none' || style.contentVisibility === 'hidden') return false;
+        if (current === document.documentElement) break;
+      }
+      return true;
+    }
+
     function isVisibleLayoutElement(element) {
       for (var current = element; current; current = current.parentElement) {
         var currentStyle = getComputedStyle(current);
         var opacity = parseFloat(currentStyle.opacity);
+        // MathJax and KaTeX insert visually clipped MathML for screen readers
+        // beside their visible rendering. It remains in the accessibility
+        // tree, but its text ranges are not visible slide content.
+        if (current.matches && current.matches(assistiveMathSelector)) return false;
         if (currentStyle.display === 'none' || currentStyle.visibility === 'hidden' || currentStyle.visibility === 'collapse' || currentStyle.contentVisibility === 'hidden' || opacity === 0) return false;
         if (current === document.documentElement) break;
       }
       return true;
     }
+    function isIntrinsicGraphicText(owner) {
+      var graphic = owner.closest && owner.closest(intrinsicGraphicText);
+      if (!graphic) return false;
+      var math = owner.closest && owner.closest(intrinsicMathText);
+      if (math && math.contains(graphic)) {
+        // MathJax can render a separate equation as SVG. Its visible glyph
+        // text is still slide text unless the equation is inside another
+        // graphic, where it is an intrinsic label of that graphic.
+        var outerGraphic = math.parentElement && math.parentElement.closest(intrinsicGraphicText);
+        if (!outerGraphic) return false;
+      }
+      return true;
+    }
+    function visibleDomText(element, fragmentBoundary) {
+      var values = [];
+      var mathWithVisibleText = new Set();
+      var walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        var owner = node.parentElement;
+        var value = String(node.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!value || !owner || isIntrinsicGraphicText(owner) || !isVisibleLayoutElement(owner)) continue;
+        if (fragmentBoundary && owner.closest && owner.closest('.fragment.visible') !== fragmentBoundary) continue;
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        if (!Array.from(range.getClientRects()).some(function(rect) { return rect.width > 1 && rect.height > 1; })) continue;
+        values.push(value);
+        for (var current = owner; current; current = current.parentElement) {
+          if (current.matches && current.matches(renderedMathSelector)) mathWithVisibleText.add(current);
+          if (current === element) break;
+        }
+      }
+      var mathNodes = (element.matches && element.matches(renderedMathSelector) ? [element] : [])
+        .concat(Array.from(element.querySelectorAll(renderedMathSelector)));
+      for (var mathIndex = 0; mathIndex < mathNodes.length; mathIndex++) {
+        var math = mathNodes[mathIndex];
+        if (!isVisibleLayoutElement(math) || mathWithVisibleText.has(math)) continue;
+        if (fragmentBoundary && math.closest && math.closest('.fragment.visible') !== fragmentBoundary) continue;
+        var outerMath = math.parentElement && math.parentElement.closest ? math.parentElement.closest(renderedMathSelector) : null;
+        if (outerMath) continue;
+        var outerGraphic = math.parentElement && math.parentElement.closest ? math.parentElement.closest(intrinsicGraphicText) : null;
+        if (outerGraphic) continue;
+        var mathRect = math.getBoundingClientRect ? math.getBoundingClientRect() : null;
+        if (!mathRect || !(mathRect.width > 1 && mathRect.height > 1)
+            || !Number.isFinite(mathRect.top) || !Number.isFinite(mathRect.bottom)) continue;
+        values.push('[visible standalone math; rendered glyph text unavailable]');
+      }
+      return values.join(' ').replace(/\s+/g, ' ').trim();
+    }
     function visibleTextLayoutRects() {
       var rects = [];
-      var mathSelector = '.katex-display, .katex, .math.display, .MathJax, .MathJax_Display, mjx-container, math';
       var mathWithVisibleText = new Set();
+      var slideTitle = null;
+      if (isRevealSlide) {
+        // Quarto marks a slide's heading level on the Reveal section. Only a
+        // direct heading at that level is the slide title; a titleless slide's
+        // first body heading remains part of the picture-order measurement.
+        var titleLevel = root.classList && root.classList.contains('quarto-title-block') ? '1' : null;
+        for (var level = 1; !titleLevel && level <= 6; level++) {
+          if (root.classList && root.classList.contains('level' + level)) titleLevel = String(level);
+        }
+        if (titleLevel) {
+          var titleTag = 'H' + titleLevel;
+          var directChildren = Array.from(root.children || []);
+          for (var childIndex = 0; childIndex < directChildren.length; childIndex++) {
+            if (String(directChildren[childIndex].tagName || '').toUpperCase() === titleTag) {
+              slideTitle = directChildren[childIndex];
+              break;
+            }
+          }
+        }
+      }
+      function isSlideTitleText(owner) {
+        for (var current = owner; current && current !== root; current = current.parentElement) {
+          if (current === slideTitle) return true;
+        }
+        return false;
+      }
       var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       var textNode;
       while ((textNode = walker.nextNode())) {
         var text = textNode.textContent || '';
         var owner = textNode.parentElement;
         // SVG is measured as a picture; its internal labels belong to that
-        // image. Text siblings in an SVG-containing block still count.
-        if (!/\S/.test(text) || !owner || (owner.closest && owner.closest('svg')) || !isVisibleLayoutElement(owner)) continue;
+        // image. Text siblings in an SVG-containing block still count. The
+        // slide title is also excluded; body headings and captions still count.
+        if (!/\S/.test(text) || !owner || isSlideTitleText(owner)
+            || (owner.closest && owner.closest('svg,canvas')) || !isVisibleLayoutElement(owner)) continue;
         var range = document.createRange();
         range.setStart(textNode, 0);
         range.setEnd(textNode, text.length);
@@ -1962,11 +2389,11 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
           return rect.width > 1 && rect.height > 1 && Number.isFinite(rect.top) && Number.isFinite(rect.bottom);
         });
         visibleRects.forEach(function(rect) {
-          rects.push({ top: rect.top, bottom: rect.bottom });
+          rects.push({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom });
         });
         if (visibleRects.length) {
           for (var current = owner; current; current = current.parentElement) {
-            if (current.matches && current.matches(mathSelector)) mathWithVisibleText.add(current);
+            if (current.matches && current.matches(renderedMathSelector)) mathWithVisibleText.add(current);
             if (current === root) break;
           }
         }
@@ -1974,18 +2401,28 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       // MathJax's SVG output can have no text node with a rendered range.
       // Its visible container box is the text bound in that case. Prefer one
       // outer math box and skip math SVGs when pictures are measured below.
-      var mathNodes = root.querySelectorAll(mathSelector);
+      var mathNodes = root.querySelectorAll(renderedMathSelector);
       for (var mathIndex = 0; mathIndex < mathNodes.length; mathIndex++) {
         var math = mathNodes[mathIndex];
-        if (!isVisibleLayoutElement(math) || mathWithVisibleText.has(math)) continue;
-        var outerMath = math.parentElement && math.parentElement.closest ? math.parentElement.closest(mathSelector) : null;
+        if (isSlideTitleText(math) || !isVisibleLayoutElement(math) || mathWithVisibleText.has(math)) continue;
+        var outerMath = math.parentElement && math.parentElement.closest ? math.parentElement.closest(renderedMathSelector) : null;
         if (outerMath && outerMath !== root) continue;
         var mathRect = math.getBoundingClientRect ? math.getBoundingClientRect() : null;
         if (mathRect && mathRect.width > 1 && mathRect.height > 1 && Number.isFinite(mathRect.top) && Number.isFinite(mathRect.bottom)) {
-          rects.push({ top: mathRect.top, bottom: mathRect.bottom });
+          rects.push({ left: mathRect.left, right: mathRect.right, top: mathRect.top, bottom: mathRect.bottom });
         }
       }
       return rects;
+    }
+    function outerInlineMathContainer(element, block) {
+      if (element.closest && element.closest(displayMathSelector)) return null;
+      if (block.matches && block.matches(displayMathSelector)) return null;
+      var container = null;
+      for (var current = element; current && current !== block; current = current.parentElement) {
+        if (current.matches && current.matches(displayMathSelector)) return null;
+        if (current.matches && current.matches(renderedMathSelector)) container = current;
+      }
+      return container;
     }
     for (var blockIndex = 0; blockIndex < candidates.length; blockIndex++) {
       var block = candidates[blockIndex];
@@ -1995,12 +2432,114 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       if (widenedRequest && block.matches && block.matches('.math.display') && block.parentElement && block.parentElement.closest(candidatesSelector)) continue;
       var style = getComputedStyle(block);
       if (style.display === 'none' || style.visibility === 'hidden') continue;
+      var listItemHasOwnParagraph = false;
+      if (pictureLayoutRequest && block.tagName === 'LI' && block.querySelectorAll) {
+        listItemHasOwnParagraph = Array.from(block.querySelectorAll('p')).some(function(paragraph) {
+          return paragraph.closest && paragraph.closest('li') === block;
+        });
+      }
       var words = [];
+      // Inline fractions expose numerator and denominator text on separate baselines.
+      // Use their outer inline box once per fragment, while leaving display math out.
+      var inlineMathContainers = [];
+      var inlineMathContainerSet = new Set();
+      if (pictureLayoutRequest && block.querySelectorAll) {
+        var mathCandidates = block.matches && block.matches(renderedMathSelector) ? [block] : [];
+        mathCandidates = mathCandidates.concat(Array.from(block.querySelectorAll(renderedMathSelector)));
+        for (var mathCandidateIndex = 0; mathCandidateIndex < mathCandidates.length; mathCandidateIndex++) {
+          var mathContainer = outerInlineMathContainer(mathCandidates[mathCandidateIndex], block);
+          if (!mathContainer || inlineMathContainerSet.has(mathContainer) || !isVisibleLayoutElement(mathContainer)) continue;
+          if (block.tagName === 'LI') {
+            var mathListItem = mathContainer.closest ? mathContainer.closest('li') : null;
+            if (mathListItem && mathListItem !== block) continue;
+            if (listItemHasOwnParagraph && mathContainer.closest && mathContainer.closest('p')) continue;
+          }
+          inlineMathContainerSet.add(mathContainer);
+          inlineMathContainers.push(mathContainer);
+        }
+      }
+      var measuredInlineMathContainers = new Set();
+      function appendInlineMathWords(container) {
+        if (!container || measuredInlineMathContainers.has(container)) return;
+        measuredInlineMathContainers.add(container);
+        var rects = Array.from(container.getClientRects ? container.getClientRects() : []).filter(function(rect) {
+          return rect.width > 1 && rect.height > 1 && Number.isFinite(rect.top) && Number.isFinite(rect.bottom);
+        });
+        if (!rects.length && container.getBoundingClientRect) {
+          var box = container.getBoundingClientRect();
+          if (box && box.width > 1 && box.height > 1 && Number.isFinite(box.top) && Number.isFinite(box.bottom)) rects.push(box);
+        }
+        if (!rects.length) return;
+        var mathText = visibleDomText(container) || '[inline math]';
+        var mathSegment = typeof segmentOf === 'function' ? segmentOf(container) : 0;
+        rects.forEach(function(rect) {
+          words.push({ word: mathText, center: rect.top + rect.height / 2, height: rect.height, left: rect.left, segment: mathSegment });
+        });
+      }
+      // Which authored segment each node sits in. A line partition alone cannot
+      // tell an author's own line break from reflow: both put text on a second
+      // baseline, and BR carries no text, so the walk below never sees it.
+      // Number the segments between BR elements here, in document order, and
+      // every word can say which one it came from. Document order is used
+      // rather than a BR's own box, which is zero-width and not reliably
+      // measurable.
+      //
+      // Only the deck measurement asks for this. The chapter view requests its
+      // own candidate set with includeLineBreaks false, takes one range per
+      // text node rather than per word, and has no use for the distinction, so
+      // it pays for no second walk and its block shape is left exactly as it
+      // was.
+      var segmentByNode = new Map();
+      var authoredSegments = 0;
+      if (pictureLayoutRequest) {
+        var segmentWalker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+        var segmentNode;
+        while ((segmentNode = segmentWalker.nextNode())) {
+          // Only elements carry tagName, so this needs no nodeType check.
+          if (String(segmentNode.tagName || '').toUpperCase() === 'BR') {
+            // A BR removed from layout breaks nothing. Counting it would open
+            // a new segment across text that in fact reflowed, and the
+            // boundary comparison would then exempt a real wrap. Paint-only
+            // invisibility is different: a BR that is merely transparent or
+            // visibility:hidden still occupies layout and still breaks the
+            // line, so it counts. The test is participation in layout, not
+            // visibility.
+            if (breaksLayoutLine(segmentNode)) authoredSegments++;
+            continue;
+          }
+          segmentByNode.set(segmentNode, authoredSegments);
+        }
+      }
+      function segmentOf(target) {
+        var found = segmentByNode.get(target);
+        return Number.isInteger(found) ? found : 0;
+      }
       var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
       var node;
       while ((node = walker.nextNode())) {
         var hidden = node.parentElement ? node.parentElement.closest('[aria-hidden="true"]') : null;
         if (hidden && hidden !== root) continue;
+        if (pictureLayoutRequest && node.parentElement) {
+          var owner = node.parentElement;
+          if (!isVisibleLayoutElement(owner)) continue;
+          // Deck wrapping describes prose, not child bullets or the stacked
+          // glyph rows used to typeset a display equation. Paragraphs measure
+          // their own wraps; list items retain their bullet record without
+          // duplicating the paragraph's line count.
+          if (owner.closest && owner.closest(displayMathSelector)) continue;
+          if (block.tagName === 'LI') {
+            var ownerListItem = owner.closest ? owner.closest('li') : null;
+            if (ownerListItem && ownerListItem !== block) continue;
+            if (listItemHasOwnParagraph && owner.closest && owner.closest('p')) continue;
+          }
+          var ownerMath = owner.closest ? owner.closest(renderedMathSelector) : null;
+          if (ownerMath) {
+            var inlineMathContainer = outerInlineMathContainer(ownerMath, block);
+            if (inlineMathContainer && inlineMathContainerSet.has(inlineMathContainer)) appendInlineMathWords(inlineMathContainer);
+            continue;
+          }
+          if (owner.closest && owner.closest(displayMathSelector)) continue;
+        }
         // Chapter views use readable block text, not wrapped word lines. One
         // Range per text node establishes the same visibility without paying
         // one layout query per word. Deck/export callers keep wrapped lines.
@@ -2018,9 +2557,23 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
             word: match[0],
             center: rects[0].top + rects[0].height / 2,
             height: rects[0].height,
+            left: rects[0].left,
+            segment: segmentOf(node),
           });
         }
       }
+      // Inline math reaches the word list out of reading order. KaTeX marks its
+      // visible rendering aria-hidden and keeps its MathML for screen readers,
+      // so every text node inside an equation is skipped by the walk above and
+      // the container is collected by this trailing sweep instead -- after the
+      // prose that surrounds it. Grouping alone would therefore report
+      // "Does treated men give us enough power? n = 185" for a line that reads
+      // "Does n = 185 treated men give us enough power?", and a producer told
+      // to shorten that line could not find it on the slide. Each word carries
+      // its own horizontal position, so ordering a line by that position
+      // restores what the line actually reads, whenever its words were
+      // appended.
+      inlineMathContainers.forEach(appendInlineMathWords);
       var lines = [];
       words.forEach(function(word) {
         var line = lines.find(function(candidate) {
@@ -2030,8 +2583,49 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
           line = { center: word.center, words: [] };
           lines.push(line);
         }
-        line.words.push(word.word);
+        line.words.push(word);
       });
+      lines.forEach(function(line) {
+        line.words.sort(function(a, b) {
+          var left = Number.isFinite(a.left) ? a.left : 0;
+          var right = Number.isFinite(b.left) ? b.left : 0;
+          return left - right;
+        });
+      });
+      // Lines are created in word-arrival order, which is not reading order:
+      // every inline-math container arrives in the trailing sweep after all
+      // prose, so a line made only of an equation is created after the line
+      // below it. Order the lines by their own baseline before anything reads
+      // them, so line 1 is the top line on the slide. Without this, an
+      // equation alone above an authored break is emitted below the prose
+      // that follows it, and the boundary test then calls the author's break
+      // a wrap.
+      //
+      // Deck requests only, like the segment walk and reflowLines above. The
+      // non-deck path keeps the order it has always emitted: its existing key
+      // test fixes the shape of one example, not the ordering of every
+      // request, so leaving the sort ungated would change a contract nothing
+      // here measures.
+      if (pictureLayoutRequest) lines.sort(function(a, b) { return a.center - b.center; });
+      // Which line boundaries are reflow. A boundary is the author's own break
+      // when the next line starts in a later authored segment than the one the
+      // previous line ended in; otherwise the text ran past the edge and came
+      // back on its own. A segment that both breaks and wraps reports the wrap,
+      // because each boundary is judged separately.
+      var reflowBoundaries = [];
+      for (var lineIndex = 1; lineIndex < lines.length; lineIndex++) {
+        var previousEnd = -1;
+        var currentStart = Infinity;
+        lines[lineIndex - 1].words.forEach(function(entry) {
+          var segment = Number.isInteger(entry.segment) ? entry.segment : 0;
+          if (segment > previousEnd) previousEnd = segment;
+        });
+        lines[lineIndex].words.forEach(function(entry) {
+          var segment = Number.isInteger(entry.segment) ? entry.segment : 0;
+          if (segment < currentStart) currentStart = segment;
+        });
+        if (currentStart <= previousEnd) reflowBoundaries.push(lineIndex);
+      }
       // A block inside a closed (collapsed) callout has no layout box, so it has no rendered lines
       // and used to be dropped, though a reader can open the callout. A widened request keeps it,
       // marked with the callout it is closed in.
@@ -2040,7 +2634,23 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
         var closedHost = block.closest('.callout-collapse');
         if (closedHost && getComputedStyle(closedHost).display === 'none') closedCallout = closedHost;
       }
-      if (lines.length || closedCallout) {
+      var visibleListItem = pictureLayoutRequest && block.tagName === 'LI'
+        && !!String(block.textContent || '').trim() && isVisibleLayoutElement(block);
+      var visibleDisplayMath = false;
+      if (pictureLayoutRequest && !lines.length && isVisibleLayoutElement(block)) {
+        var displayMathNodes = (block.matches && block.matches(displayMathSelector) ? [block] : [])
+          .concat(block.querySelectorAll ? Array.from(block.querySelectorAll(displayMathSelector)) : []);
+        visibleDisplayMath = displayMathNodes.some(function(mathNode) {
+          if (!isVisibleLayoutElement(mathNode)) return false;
+          if (block.tagName === 'LI') {
+            var mathListItem = mathNode.closest ? mathNode.closest('li') : null;
+            if (mathListItem && mathListItem !== block) return false;
+            if (listItemHasOwnParagraph && mathNode.closest && mathNode.closest('p')) return false;
+          }
+          return !!visibleDomText(mathNode);
+        });
+      }
+      if (lines.length || closedCallout || visibleListItem || visibleDisplayMath) {
         // A widened request (the chapter view passes a candidate selector;
         // the deck walk never does) gets two additions on the block shape:
         //   - tables join cells with " | " and rows with " / ", because a
@@ -2055,7 +2665,9 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
         // keys, so deck measurement output is byte-identical field for
         // field, not merely compatible.
         var viewRequest = typeof candidatesSelector === 'string' && candidatesSelector !== '';
-        var blockText = (viewRequest ? tldaReadableBlockText(block) : (block.textContent || '')).replace(/\s+/g, ' ').trim();
+        var blockText = (pictureLayoutRequest
+          ? visibleDomText(block)
+          : (viewRequest ? tldaReadableBlockText(block) : (block.textContent || ''))).replace(/\s+/g, ' ').trim();
         if (viewRequest && block.tagName === 'TABLE' && typeof block.querySelectorAll === 'function') {
           var rows = [];
           var trs = block.querySelectorAll('tr');
@@ -2073,8 +2685,16 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
           tag: block.tagName.toLowerCase(),
           id: block.id || null,
           text: blockText,
-          lines: lines.map(function(line) { return line.words.join(' '); }),
+          lines: lines.map(function(line) {
+            return line.words.map(function(entry) { return entry.word; }).join(' ');
+          }),
+
         };
+        // The index of each line that continues the previous one by reflow
+        // rather than by an authored break. An empty array on a multi-line
+        // block means every break was the author's. Deck requests only: the
+        // chapter view's object keeps the keys it always had.
+        if (pictureLayoutRequest) entry.reflowLines = reflowBoundaries;
         if (viewRequest) {
           var blockRect = block.getBoundingClientRect ? block.getBoundingClientRect() : null;
           var sourceLineAttr = block.getAttribute ? block.getAttribute('data-source-line') : null;
@@ -2095,8 +2715,53 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     var measurement = { url: window.location.href, title: document.title, blocks: blocks };
     if (pictureLayoutRequest) {
       measurement.visibleTextRects = visibleTextLayoutRects();
+      // Delivery checks use rendered evidence only: source strings can sit in
+      // comments, hidden chunks, or an unused helper. These are the actual
+      // text fragments visible in this addressed state, after Reveal settled.
+      var visibleTextFragments = [];
+      var fragmentNodes = root.querySelectorAll('.fragment.visible');
+      var slideRect = root.getBoundingClientRect();
+      for (var fragmentIndex = 0; fragmentIndex < fragmentNodes.length; fragmentIndex++) {
+        var fragment = fragmentNodes[fragmentIndex];
+        // Measure each fragment's own text separately from visible nested
+        // fragments, while keeping grouped Reveal steps together by index.
+        if (!isVisibleLayoutElement(fragment)) continue;
+        var fragmentText = visibleDomText(fragment, fragment);
+        if (!fragmentText) continue;
+        var fragmentAttr = fragment.getAttribute('data-fragment-index');
+        visibleTextFragments.push({
+          index: fragmentAttr == null ? 'auto:' + fragmentIndex : 'index:' + fragmentAttr,
+          tag: (fragment.tagName || '').toLowerCase(),
+          text: fragmentText,
+        });
+      }
+      measurement.visibleTextFragments = visibleTextFragments;
+
+      // Native heading weight is layout, not inline emphasis. Capture other
+      // rendered bold text, including strong/b tags and explicit CSS weight.
+      var boldText = [];
+      var boldWalker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      var boldNode;
+      while ((boldNode = boldWalker.nextNode())) {
+        var boldOwner = boldNode.parentElement;
+        var boldValue = String(boldNode.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!boldValue || !boldOwner || (boldOwner.closest && boldOwner.closest('h1,h2,h3,h4,h5,h6,svg,.katex,.MathJax,mjx-container'))) continue;
+        if (!isVisibleLayoutElement(boldOwner)) continue;
+        var boldWeight = parseFloat(getComputedStyle(boldOwner).fontWeight);
+        if (!Number.isFinite(boldWeight) || boldWeight < 600) continue;
+        var boldRange = document.createRange();
+        boldRange.selectNodeContents(boldNode);
+        if (!Array.from(boldRange.getClientRects()).some(function(rect) { return rect.width > 1 && rect.height > 1; })) continue;
+        boldText.push({ tag: (boldOwner.tagName || '').toLowerCase(), text: boldValue, weight: boldWeight });
+      }
+      measurement.boldText = boldText;
+
       var pictures = [];
       var pictureNodes = root.querySelectorAll('img, svg, canvas');
+      var figureSelector = 'figure, .quarto-figure, .cell-output-display';
+      var figureBoxes = (root.matches && root.matches(figureSelector) ? [root] : [])
+        .concat(Array.from(root.querySelectorAll(figureSelector)));
+      var figureBoxIndices = new Map(figureBoxes.map(function(box, index) { return [box, index + 1]; }));
       for (var pictureIndex = 0; pictureIndex < pictureNodes.length; pictureIndex++) {
         var picture = pictureNodes[pictureIndex];
         var tag = (picture.tagName || '').toLowerCase();
@@ -2105,16 +2770,79 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
         if (picture.parentElement && picture.parentElement.closest && picture.parentElement.closest('svg')) continue;
         if (tag === 'svg' && picture.closest && picture.closest('.katex, .math, .MathJax, .MathJax_Display, mjx-container')) continue;
         if (!isVisibleLayoutElement(picture)) continue;
+        var figureBox = picture.closest && picture.closest('figure, .quarto-figure, .cell-output-display');
         var pictureRect = picture.getBoundingClientRect ? picture.getBoundingClientRect() : null;
         if (!pictureRect || pictureRect.width < 2 || pictureRect.height < 2) continue;
         pictures.push({
           tag: tag,
           id: picture.id || null,
           alt: tag === 'img' && picture.getAttribute ? picture.getAttribute('alt') : null,
-          layoutRect: { top: pictureRect.top, bottom: pictureRect.bottom },
+          kind: figureBox ? 'figure' : 'picture',
+          figureIndex: figureBox ? figureBoxIndices.get(figureBox) : null,
+          pictureIndex: pictureIndex + 1,
+          elementIdentity: tldaVisualIdentity(figureBox || picture),
+          layoutRect: {
+            x: pictureRect.left - slideRect.left,
+            y: pictureRect.top - slideRect.top,
+            left: pictureRect.left,
+            right: pictureRect.right,
+            top: pictureRect.top,
+            bottom: pictureRect.bottom,
+            width: pictureRect.width,
+            height: pictureRect.height,
+          },
         });
       }
       measurement.pictures = pictures;
+
+      // Scroll extents include hidden Reveal fragments. Measure the visible
+      // text ranges and graphics in this settled state against the slide box.
+      var visibleContentRects = measurement.visibleTextRects.concat(pictures.map(function(picture) {
+        var rect = picture.layoutRect;
+        return {
+          left: slideRect.left + rect.x,
+          right: slideRect.left + rect.x + rect.width,
+          top: slideRect.top + rect.y,
+          bottom: slideRect.top + rect.y + rect.height,
+        };
+      }));
+      if (slideRect.width > 0 && slideRect.height > 0
+          && [slideRect.left, slideRect.right, slideRect.top, slideRect.bottom].every(Number.isFinite)) {
+        var overflowX = 0;
+        visibleContentRects.forEach(function(rect) {
+          overflowX = Math.max(overflowX, slideRect.left - rect.left, rect.right - slideRect.right);
+        });
+        measurement.overflowXPx = Math.max(0, overflowX);
+      } else {
+        measurement.overflowXPx = null;
+      }
+
+      // A plot's Reveal fragment may contain graphics only. Prose synchronized
+      // with it belongs in a separate parallel fragment sequence. SVG/canvas
+      // labels are intrinsic to the graphic and deliberately excluded here.
+      var figureFragmentText = [];
+      var visibleFragments = root.querySelectorAll('.fragment.visible');
+      for (var figureFragmentIndex = 0; figureFragmentIndex < visibleFragments.length; figureFragmentIndex++) {
+        var figureFragment = visibleFragments[figureFragmentIndex];
+        var graphicSelector = 'img, svg, canvas';
+        var graphics = (figureFragment.matches && figureFragment.matches(graphicSelector) ? [figureFragment] : [])
+          .concat(Array.from(figureFragment.querySelectorAll(graphicSelector)));
+        var hasVisibleGraphic = graphics.some(function(graphic) {
+          if ((graphic.tagName || '').toLowerCase() === 'svg' && graphic.closest && graphic.closest('.katex, .math, .MathJax, .MathJax_Display, mjx-container')) return false;
+          if (!isVisibleLayoutElement(graphic)) return false;
+          var rect = graphic.getBoundingClientRect ? graphic.getBoundingClientRect() : null;
+          return rect && rect.width > 1 && rect.height > 1;
+        });
+        if (!hasVisibleGraphic) continue;
+        var fragmentText = visibleDomText(figureFragment);
+        if (!fragmentText) continue;
+        var figureFragmentAttr = figureFragment.getAttribute('data-fragment-index');
+        figureFragmentText.push({
+          index: figureFragmentAttr == null ? 'auto:' + figureFragmentIndex : 'index:' + figureFragmentAttr,
+          text: fragmentText,
+        });
+      }
+      measurement.figureFragmentText = figureFragmentText;
     }
     return measurement;
   }
@@ -2136,6 +2864,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
                 : null,
               event.data.includePictureLayout === true,
               event.data.includeLineBreaks !== false,
+              event.data.includeDiagnostics !== false,
             ),
           }, '*');
         });
@@ -2192,14 +2921,28 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     var slide = addressed
       || doc.querySelector('.reveal .slides section.present')
       || doc.querySelector('.reveal .slides section');
-    var found = slide ? slide.querySelectorAll('svg, canvas') : [];
+    var renderedMathSelector = '.katex-display, .katex, .math.display, .MathJax, .MathJax_Display, mjx-container, math';
+    function isVisibleFigureElement(element) {
+      for (var current = element; current; current = current.parentElement) {
+        var currentStyle = typeof getComputedStyle === 'function' ? getComputedStyle(current) : null;
+        if (!currentStyle) break;
+        var opacity = parseFloat(currentStyle.opacity);
+        if (currentStyle.display === 'none' || currentStyle.visibility === 'hidden' || currentStyle.visibility === 'collapse' || currentStyle.contentVisibility === 'hidden' || opacity === 0) return false;
+        if (current === doc.documentElement) break;
+      }
+      return true;
+    }
+    var found = slide ? slide.querySelectorAll('img, svg, canvas') : [];
     var nodes = Array.prototype.slice.call(found);
     var figures = [];
     var chain = Promise.resolve();
     nodes.forEach(function(node) {
       chain = chain.then(function() {
+        if (!isVisibleFigureElement(node)) return null;
         var tag = (node.tagName || '').toLowerCase();
         if (tag === 'svg') {
+          if (node.parentElement && node.parentElement.closest && node.parentElement.closest('svg')) return null;
+          if (node.closest && node.closest(renderedMathSelector)) return null;
           var rect = node.getBoundingClientRect();
           var width = Math.max(1, Math.round(rect.width));
           var height = Math.max(1, Math.round(rect.height));
@@ -2210,6 +2953,26 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
             figures.push({ kind: 'svg', png: null, width: width, height: height,
               note: 'SVG did not raster: ' + (e && e.message ? e.message : String(e)) });
           });
+        }
+        if (tag === 'img') {
+          var imgRect = node.getBoundingClientRect();
+          var imgW = Math.max(1, Math.round(imgRect.width));
+          var imgH = Math.max(1, Math.round(imgRect.height));
+          if (imgRect.width < 2 || imgRect.height < 2) return null;
+          try {
+            var imgCanvas = doc.createElement('canvas');
+            imgCanvas.width = imgW;
+            imgCanvas.height = imgH;
+            var imgCtx = imgCanvas.getContext('2d');
+            if (!imgCtx) throw new Error('no 2d context');
+            imgCtx.drawImage(node, 0, 0, imgW, imgH);
+            figures.push({ kind: 'img', png: imgCanvas.toDataURL('image/png'), width: imgW, height: imgH, note: null });
+          } catch (e) {
+            var imgSrc = node.currentSrc || (node.getAttribute && (node.getAttribute('src') || node.getAttribute('data-src'))) || null;
+            figures.push({ kind: 'img', png: imgSrc, width: imgW, height: imgH,
+              note: imgSrc ? null : 'image unreadable: ' + (e && e.message ? e.message : String(e)) });
+          }
+          return null;
         }
         if (tag === 'canvas') {
           if (node.width < 2 || node.height < 2) return null;
@@ -2249,6 +3012,567 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       }, '*');
     });
   });
+
+  // ---- in-viewer slide rasterizer -------------------------------------------
+  //
+  // A capture in a viewer's window cannot take a native screenshot, so the
+  // slide is drawn into an SVG image and from there onto a canvas. An SVG
+  // image loads nothing from outside itself, so it carries everything the
+  // slide's look depends on: the deck's own style sheets (so pseudo-element
+  // bullets, list markers and fragment states render as in the deck), their
+  // fonts and url() images inlined as data, and the slide inside a copy of
+  // its ancestors' classes so descendant selectors still match. The first
+  // version copied each element's computed style instead; it lost the fonts,
+  // the pseudo-elements and the ground, and drew white slides with
+  // overlapping lines (nsw-identification-nov03 slide 17, 2026-11-10).
+  var tldaRasterAssets = null;
+
+  function tldaFetchDataUrl(url, cache) {
+    if (cache[url]) return cache[url];
+    cache[url] = fetch(url, { credentials: 'same-origin' }).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.blob();
+    }).then(function(blob) {
+      return new Promise(function(resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function() { resolve(reader.result); };
+        reader.onerror = function() { reject(reader.error); };
+        reader.readAsDataURL(blob);
+      });
+    }).catch(function() { return null; });
+    return cache[url];
+  }
+
+  // Every url(...) in a CSS text, resolved against base and replaced by data.
+  function tldaInlineCssUrls(css, base, cache) {
+    var parts = [];
+    var urls = [];
+    var at = 0;
+    for (;;) {
+      var i = css.indexOf('url(', at);
+      if (i < 0) break;
+      var j = css.indexOf(')', i);
+      if (j < 0) break;
+      var raw = css.slice(i + 4, j).trim();
+      var q = raw.charAt(0);
+      if (q === '"' || q === "'") raw = raw.slice(1, -1);
+      parts.push(css.slice(at, i));
+      if (!raw || raw.indexOf('data:') === 0 || raw.charAt(0) === '#') {
+        parts.push(css.slice(i, j + 1));
+      } else {
+        var abs;
+        try { abs = new URL(raw, base).href; } catch (e) { abs = null; }
+        parts.push(abs ? { url: abs } : css.slice(i, j + 1));
+        if (abs) urls.push(abs);
+      }
+      at = j + 1;
+    }
+    parts.push(css.slice(at));
+    return Promise.all(urls.map(function(u) { return tldaFetchDataUrl(u, cache); })).then(function() {
+      return Promise.all(parts.map(function(p) {
+        if (typeof p === 'string') return p;
+        return tldaFetchDataUrl(p.url, cache).then(function(data) { return data ? 'url("' + data + '")' : 'url("' + p.url + '")'; });
+      }));
+    }).then(function(done) { return done.join(''); });
+  }
+
+  // The deck's style sheets as one CSS text with every url() inlined.
+  // Computed once per document: the sheets and fonts do not change per slide.
+  function tldaRasterCss() {
+    if (tldaRasterAssets) return tldaRasterAssets;
+    var cache = {};
+    // A sheet's text with its @import rules expanded in place: an SVG image
+    // loads no imports, and the deck's Roboto arrives through one (the
+    // Quarto theme imports Google Fonts). A cross-origin sheet hides its
+    // rules, so its text is fetched instead.
+    function sheetText(sheet, href) {
+      var base = href || sheet && sheet.href || document.baseURI;
+      var rules = null;
+      try { rules = sheet ? sheet.cssRules : null; } catch (e) { rules = null; }
+      if (!rules) {
+        if (!href && !(sheet && sheet.href)) return Promise.resolve('');
+        return fetch(href || sheet.href).then(function(r) { return r.ok ? r.text() : ''; }).catch(function() { return ''; })
+          .then(function(css) { return tldaInlineCssUrls(css, base, cache); });
+      }
+      return Promise.all(Array.prototype.map.call(rules, function(rule) {
+        if (rule.type === 3) {
+          var target = null;
+          try { target = new URL(rule.href, base).href; } catch (e) { target = null; }
+          var inner = null;
+          var readable = false;
+          try { inner = rule.styleSheet; readable = !!(inner && inner.cssRules); } catch (e) { readable = false; }
+          return readable ? sheetText(inner, null) : sheetText(null, target);
+        }
+        return tldaInlineCssUrls(rule.cssText, base, cache);
+      })).then(function(parts) { return parts.join('\n'); });
+    }
+    tldaRasterAssets = Promise.all(Array.prototype.map.call(document.styleSheets, function(sheet) { return sheetText(sheet, null); }))
+      .then(function(texts) { return texts.join('\n'); });
+    return tldaRasterAssets;
+  }
+
+  function tldaImageDataUrl(img) {
+    try {
+      var c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c.toDataURL('image/png');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Source stamps travel with the raster, in its coordinate system. This
+  // keeps Library copy targets paired with the pixels they describe even
+  // after the short-lived capture frame has been removed.
+  function tldaRasterSourceBoxes(slide, w, h) {
+    var base = slide.getBoundingClientRect();
+    if (!(base.width > 0 && base.height > 0)) return [];
+    var sx = slide.offsetWidth / base.width;
+    var sy = slide.offsetHeight / base.height;
+    return Array.from(slide.querySelectorAll('[data-source-line]')).flatMap(function(el) {
+      var line = Number(el.getAttribute('data-source-line'));
+      if (!(line > 0) || el.closest('.fragment:not(.visible), .notes, .discussion')) return [];
+      var source = el.closest('[data-source-file]');
+      var target = el.closest('figure, .quarto-figure, table') || el;
+      var r = target.getBoundingClientRect();
+      if (!(r.width > 0 && r.height > 0)) return [];
+      var left = Math.max(0, (r.left - base.left) * sx / w);
+      var top = Math.max(0, (r.top - base.top) * sy / h);
+      var right = Math.min(1, (r.right - base.left) * sx / w);
+      var bottom = Math.min(1, (r.bottom - base.top) * sy / h);
+      if (!(right > left && bottom > top)) return [];
+      return [{ file: source ? source.getAttribute('data-source-file') : null,
+        line: line, endLine: Number(el.getAttribute('data-source-end-line')) || line,
+        kind: target.tagName.toLowerCase(), left: left, top: top, width: right - left, height: bottom - top }];
+    });
+  }
+
+  function tldaRasterizeCurrentSlide(opts) {
+    var snapshot = null;
+    if (opts && opts.expectedState !== undefined) {
+      if (!tldaPrepareCaptureSnapshot) return Promise.reject(new Error('Requested PNG state is unsupported by this document'));
+      try { snapshot = tldaPrepareCaptureSnapshot(opts.expectedState); }
+      catch (err) { return Promise.reject(err); }
+    }
+    var slide = (window.Reveal && typeof window.Reveal.getCurrentSlide === 'function' && window.Reveal.getCurrentSlide())
+      || document.querySelector('.reveal .slides section.present')
+      || document.querySelector('.reveal .slides section');
+    if (!slide) return Promise.reject(new Error('No active slide section to rasterize'));
+    if (typeof slide.querySelectorAll === 'function') {
+      var lazyEls = slide.querySelectorAll('img[data-src], video[data-src], source[data-src], iframe[data-src]');
+      for (var li = 0; li < lazyEls.length; li++) {
+        var le = lazyEls[li];
+        if (!le.getAttribute('src') && le.getAttribute('data-src')) le.setAttribute('src', le.getAttribute('data-src'));
+      }
+    }
+    return Promise.all([tldaRasterCss(), snapshot ? snapshot.ready : null]).then(function(prepared) {
+      var css = prepared[0];
+      // No asynchronous work between establishing the requested state and
+      // freezing its geometry, source regions, marks and DOM below.
+      var copiedState = snapshot ? snapshot.freeze() : null;
+      if (snapshot) slide = snapshot.slide;
+      var authoredW = Math.max(1, Math.ceil(slide.offsetWidth || 1290));
+      var w = Math.max(authoredW, Math.ceil(slide.scrollWidth || 0));
+      var h = Math.max(1, Math.ceil(Math.max(slide.offsetHeight, slide.scrollHeight) || 1000));
+      var sRect = typeof slide.getBoundingClientRect === 'function' ? slide.getBoundingClientRect() : null;
+      if (sRect && sRect.width > 0 && sRect.height > 0 && typeof slide.querySelectorAll === 'function') {
+        var scaleX = authoredW / sRect.width;
+        var scaleY = (slide.offsetHeight || sRect.height) / sRect.height;
+        var contentNodes = slide.querySelectorAll('p, li, dd, dt, blockquote, figcaption, caption, h1, h2, h3, h4, h5, h6, pre, table, .math.display, mjx-container[display="true"], .katex-display, .callout, img, svg, canvas, video, figure, .cell-output-display');
+        for (var ci = 0; ci < contentNodes.length; ci++) {
+          var cn = contentNodes[ci];
+          if (!cn || typeof cn.getBoundingClientRect !== 'function') continue;
+          if (cn.closest && cn.closest('mjx-assistive-mml, .MJX_Assistive_MathML, .katex-mathml, .fragment:not(.visible)')) continue;
+          var cnVisible = true;
+          if (typeof getComputedStyle === 'function') {
+            for (var cur = cn; cur && cur !== slide; cur = cur.parentElement) {
+              var cs = getComputedStyle(cur);
+              if (cs && (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse' || cs.contentVisibility === 'hidden' || parseFloat(cs.opacity) === 0)) {
+                cnVisible = false;
+                break;
+              }
+            }
+          }
+          if (!cnVisible) continue;
+          var cr = cn.getBoundingClientRect();
+          if (cr && cr.width > 0 && cr.height > 0) {
+            w = Math.max(w, Math.ceil((cr.right - sRect.left) * scaleX));
+            h = Math.max(h, Math.ceil((cr.bottom - sRect.top) * scaleY));
+          }
+        }
+      }
+      // The ground: the viewer canvas's own colour when the walk found an
+      // opaque one, else the deck theme's background (--r-background-color),
+      // which is what the canvas takes on from the deck. The deck document
+      // itself is transparent in deck mode, so neither comes from its boxes.
+      var themeGround = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+      var ground = (opts && typeof opts.ground === 'string' && opts.ground) || themeGround || '#ffffff';
+      var sourceBoxes = opts && opts.sourceBoxes ? tldaRasterSourceBoxes(slide, w, h) : [];
+      var frozenMarks = snapshot ? readRasterMarks() : null;
+      function readRasterMarks() {
+        try { return tldaReadSlideMarks(slide); }
+        catch (markErr) { return [{ kind: 'marks', color: 'all', gesture: 'could not be read (' + (markErr && markErr.message ? markErr.message : String(markErr)) + ')', words: '', written: '' }]; }
+      }
+      var clone = slide.cloneNode(true);
+      var origEls = [slide].concat(Array.prototype.slice.call(slide.querySelectorAll('*')));
+      var cloneEls = [clone].concat(Array.prototype.slice.call(clone.querySelectorAll('*')));
+      var imageJobs = [];
+      for (var i = 0; i < origEls.length && i < cloneEls.length; i++) {
+        var orig = origEls[i];
+        var copy = cloneEls[i];
+        var tag = orig.tagName;
+        if (tag === 'CANVAS') {
+          try {
+            var ci = document.createElement('img');
+            ci.setAttribute('src', orig.toDataURL('image/png'));
+            ci.setAttribute('style', 'width:' + orig.offsetWidth + 'px;height:' + orig.offsetHeight + 'px;' + (copy.getAttribute('style') || ''));
+            ci.className = copy.className;
+            if (copy.parentNode) copy.parentNode.replaceChild(ci, copy);
+          } catch (e) { /* a tainted canvas stays as drawn: blank */ }
+        } else if (tag === 'IMG') {
+          var data = orig.complete && orig.naturalWidth > 0 ? tldaImageDataUrl(orig) : null;
+          var imgUrl = orig.currentSrc || orig.src || (orig.getAttribute && (orig.getAttribute('src') || orig.getAttribute('data-src'))) || '';
+          if (data) {
+            copy.setAttribute('src', data);
+            copy.removeAttribute('srcset');
+          } else if (imgUrl) {
+            (function(c, u) {
+              imageJobs.push(fetch(u).then(function(r) { return r.ok ? r.blob() : null; }).then(function(b) {
+                if (!b) return;
+                return new Promise(function(res) { var fr = new FileReader(); fr.onload = function() { c.setAttribute('src', fr.result); c.removeAttribute('srcset'); res(); }; fr.readAsDataURL(b); });
+              }).catch(function(err) {
+                // An image the viewer cannot fetch would draw as nothing;
+                // mark its place instead so the capture does not pass a gap
+                // off as content.
+                c.setAttribute('alt', 'image not loaded: ' + (err && err.message ? err.message : 'fetch failed'));
+                c.setAttribute('style', (c.getAttribute('style') || '') + ';outline:2px dashed #888;');
+              }));
+            })(copy, imgUrl);
+          }
+        } else if (tag === 'IFRAME' || tag === 'VIDEO' || tag === 'OBJECT' || tag === 'EMBED') {
+          // An embedded document cannot be drawn into an image. Say so in
+          // its place rather than leave a blank that reads as content.
+          var note = document.createElement('div');
+          note.setAttribute('style', 'box-sizing:border-box;width:' + orig.offsetWidth + 'px;height:' + orig.offsetHeight + 'px;border:2px dashed #888;color:#666;font:16px sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;');
+          note.textContent = 'embedded ' + tag.toLowerCase() + ' (not drawn in a viewer capture)';
+          if (copy.parentNode) copy.parentNode.replaceChild(note, copy);
+        }
+      }
+      return Promise.all(imageJobs).then(function() {
+        // Place the slide at the origin, at its authored layout width so prose
+        // never reflows, while the outer root/SVG expands to w x h so wide
+        // display math or tall content is never clipped.
+        ['position', 'left', 'top', 'right', 'bottom', 'inset', 'margin', 'transform', 'width', 'height', 'display', 'opacity', 'visibility'].forEach(function(p) { clone.style.removeProperty(p); });
+        clone.style.setProperty('position', 'relative', 'important');
+        clone.style.setProperty('inset', 'auto', 'important');
+        clone.style.setProperty('left', '0', 'important');
+        clone.style.setProperty('top', '0', 'important');
+        clone.style.setProperty('margin', '0', 'important');
+        clone.style.setProperty('transform', 'none', 'important');
+        clone.style.setProperty('width', authoredW + 'px', 'important');
+        clone.style.setProperty('min-height', h + 'px', 'important');
+        clone.style.setProperty('overflow', 'visible', 'important');
+        clone.style.setProperty('display', 'block', 'important');
+        clone.style.setProperty('opacity', '1', 'important');
+        clone.style.setProperty('visibility', 'visible', 'important');
+        // The slide's ancestors as plain boxes with the same classes, so the
+        // deck's descendant selectors (.reveal .slides section ...) match.
+        var node = clone;
+        for (var el = slide.parentElement; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+          var box = document.createElement('div');
+          if (el.className && typeof el.className === 'string') box.className = el.className;
+          if (el.id) box.id = el.id;
+          box.setAttribute('style', 'position:relative !important;inset:auto !important;left:0 !important;top:0 !important;margin:0 !important;padding:0 !important;transform:none !important;width:' + authoredW + 'px !important;height:auto !important;min-height:0 !important;overflow:visible !important;display:block !important;background:transparent !important;zoom:1 !important;');
+          box.appendChild(node);
+          node = box;
+        }
+        // Body-level inheritance (font, colour) that selectors on body supply.
+        var bs = getComputedStyle(document.body);
+        var root = document.createElement('div');
+        root.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+        root.className = (document.documentElement.className || '') + ' ' + (document.body.className || '');
+        root.setAttribute('style', 'width:' + w + 'px;height:' + h + 'px;overflow:hidden;background:transparent;font-family:' + bs.fontFamily.split('"').join("'") + ';font-size:' + bs.fontSize + ';color:' + bs.color + ';line-height:' + bs.lineHeight + ';');
+        var style = document.createElement('style');
+        style.textContent = css;
+        root.appendChild(style);
+        root.appendChild(node);
+        var serialized = new XMLSerializer().serializeToString(root);
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">'
+          + '<rect width="100%" height="100%" fill="' + String(ground).split('"').join('&quot;') + '"/>'
+          + '<foreignObject x="0" y="0" width="' + w + '" height="' + h + '">' + serialized + '</foreignObject></svg>';
+        var viewportW = Number(opts && opts.viewportW) || 1400;
+        var dsf = Number(opts && opts.dsf) || 1;
+        var pixelWidth = Number(opts && opts.pixelWidth);
+        var scale = Number.isFinite(pixelWidth) && pixelWidth > 0
+          ? pixelWidth / w : Math.min(1, viewportW / 1400) * dsf;
+        var outW = Math.max(1, Math.ceil(w * scale));
+        var outH = Math.max(1, Math.ceil(h * scale));
+        // A data: URL, not a blob: URL: Chrome taints a canvas that draws a
+        // foreignObject SVG from a blob, and a tainted canvas cannot export.
+        var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        return new Promise(function(resolve, reject) {
+          var img = new Image();
+          img.onload = function() {
+            try {
+              if (snapshot) snapshot.assertOwned();
+              var outCanvas = document.createElement('canvas');
+              outCanvas.width = outW;
+              outCanvas.height = outH;
+              var ctx = outCanvas.getContext('2d');
+              ctx.fillStyle = ground;
+              ctx.fillRect(0, 0, outW, outH);
+              ctx.drawImage(img, 0, 0, outW, outH);
+              var dataUrl = outCanvas.toDataURL('image/png');
+              var comma = dataUrl.indexOf(',');
+              resolve({
+                pngBase64: comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl,
+                box: { x: 0, y: 0, w: w, h: h },
+                clip: { x: 0, y: 0, width: outW, height: outH },
+                ground: ground,
+                marks: frozenMarks || readRasterMarks(),
+                sourceBoxes: sourceBoxes,
+                copiedState: copiedState,
+              });
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = function() {
+            reject(new Error('Failed to load serialized slide SVG into Image'));
+          };
+          img.src = url;
+        });
+      });
+    });
+  }
+
+  // ---- canvas marks over the slides (view's annotations) --------------------
+  //
+  // The walk sends the marks drawn on the deck's canvas as SVG per slide, in
+  // the slide's authored px; each is laid into its slide's section so it is
+  // drawn with the slide. At raster time the marks on the drawn slide are read
+  // back: the words each one touches (a horizontal line underlines or strikes
+  // through them), the figures it lies on, and its box. The headless runner
+  // does the same from outside (cli/lib/deck-capture.mjs); here it runs in
+  // the deck, since a viewer's window cannot reach into the clone.
+  var TLDA_OVERLAY_ELEMENTS = ["defs","marker","g","path","rect","ellipse","text","tspan"];
+  var TLDA_OVERLAY_ATTRIBUTES = ["id","class","transform","fill","stroke","stroke-width","stroke-linecap","stroke-linejoin","opacity","d","marker-end","x","y","dy","width","height","rx","ry","cx","cy","viewBox","refX","refY","markerWidth","markerHeight","orient","font-family","font-size","data-mark","data-kind","data-gesture","data-color","data-written"];
+  function tldaOverlayValueUnsafe(value) {
+    var v = String(value).toLowerCase();
+    if (v.indexOf('javascript:') >= 0 || v.indexOf('data:') >= 0) return true;
+    return v.split('url(#tlda-overlay-arrow)').join('').indexOf('url(') >= 0;
+  }
+  function tldaCleanOverlay(root) {
+    var all = Array.prototype.slice.call(root.getElementsByTagName('*'));
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (!el.parentNode) continue;
+      if (TLDA_OVERLAY_ELEMENTS.indexOf(el.localName) < 0) { el.parentNode.removeChild(el); continue; }
+      var attrs = Array.prototype.slice.call(el.attributes);
+      for (var j = 0; j < attrs.length; j++) {
+        if (TLDA_OVERLAY_ATTRIBUTES.indexOf(attrs[j].name) < 0 || tldaOverlayValueUnsafe(attrs[j].value)) el.removeAttribute(attrs[j].name);
+      }
+    }
+  }
+
+  function tldaLayOverlay(overlay) {
+    var laid = 0;
+    var slides = overlay && overlay.slides ? overlay.slides : [];
+    for (var i = 0; i < slides.length; i++) {
+      var o = slides[i];
+      var section = o.id ? document.getElementById(o.id) : null;
+      if (!section && window.Reveal && window.Reveal.getSlide) section = window.Reveal.getSlide(o.h, o.v);
+      if (!section || section.querySelector(':scope > svg.tlda-annotation-overlay')) continue;
+      // Parsed as XML and rebuilt from the allowlist the server also checks
+      // (shared/overlay-svg.mjs), never assigned as markup: an overlay is
+      // data from an agent's request, and markup could carry script.
+      var parsed = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">' + String(overlay.defs || '') + String(o.svg || '') + '</svg>', 'image/svg+xml');
+      if (parsed.getElementsByTagName('parsererror').length) continue;
+      tldaCleanOverlay(parsed.documentElement);
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'tlda-annotation-overlay');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('style', 'position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2147483647');
+      Array.prototype.slice.call(parsed.documentElement.childNodes).forEach(function(child) {
+        svg.appendChild(document.importNode(child, true));
+      });
+      section.appendChild(svg);
+      laid++;
+    }
+    return laid;
+  }
+
+  var tldaReadSlideMarks = function readSlideMarks(section) {
+  var marks = Array.prototype.slice.call(section.querySelectorAll(':scope > svg.tlda-annotation-overlay g.tlda-mark'));
+  if (!marks.length) return [];
+  var words = [];
+  var walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n) {
+      return (!n.nodeValue.trim() || (n.parentElement && n.parentElement.closest('svg.tlda-annotation-overlay, script, style, .katex-mathml, mjx-assistive-mml, .MJX_Assistive_MathML')))
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  var range = document.createRange();
+  for (var n = walker.nextNode(); n; n = walker.nextNode()) {
+    var re = /\S+/g;
+    var m;
+    while ((m = re.exec(n.nodeValue))) {
+      range.setStart(n, m.index);
+      range.setEnd(n, m.index + m[0].length);
+      var r = range.getBoundingClientRect();
+      if (r.width && r.height) words.push({ text: m[0], left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+    }
+  }
+  var sr = section.getBoundingClientRect();
+  var scale = section.offsetWidth ? sr.width / section.offsetWidth : 1;
+  var figures = Array.prototype.slice.call(section.querySelectorAll('img, svg, canvas, video, iframe')).filter(function(el) {
+    return !el.closest('svg.tlda-annotation-overlay') && !(el.tagName.toLowerCase() === 'svg' && el.parentElement && el.parentElement.closest('svg'));
+  }).map(function(el) { return { el: el, r: el.getBoundingClientRect() }; }).filter(function(f) {
+    return f.r.width > 40 * scale && f.r.height > 40 * scale;
+  });
+  return marks.map(function(g) {
+    var box = g.getBoundingClientRect();
+    var base = { id: g.dataset.mark, kind: g.dataset.kind, color: g.dataset.color };
+    if (g.dataset.written) base.written = g.dataset.written;
+    if (!box.width && !box.height) { base.gesture = g.dataset.gesture; base.empty = true; base.words = ''; return base; }
+    var gesture = g.dataset.gesture;
+    var hit;
+    if (gesture === 'horizontal line') {
+      var y = (box.top + box.bottom) / 2;
+      var over = words.filter(function(w) { return w.right > box.left && w.left < box.right; });
+      var through = over.filter(function(w) { return y > w.top + (w.bottom - w.top) * 0.3 && y < w.bottom - (w.bottom - w.top) * 0.2; });
+      var under = over.filter(function(w) { return y >= w.bottom - (w.bottom - w.top) * 0.2 && y < w.bottom + 30 * scale; });
+      if (through.length && through.length >= under.length) { hit = through; gesture = 'strikes through'; }
+      else if (under.length) { hit = under; gesture = 'underlines'; }
+      else hit = [];
+    } else {
+      var pad = 6 * scale;
+      hit = words.filter(function(w) { return w.right > box.left - pad && w.left < box.right + pad && w.bottom > box.top - pad && w.top < box.bottom + pad; });
+    }
+    var onFigures = [];
+    figures.forEach(function(f, i) {
+      if (f.r.right > box.left && f.r.left < box.right && f.r.bottom > box.top && f.r.top < box.bottom) {
+        var alt = f.el.getAttribute('alt');
+        onFigures.push('figure ' + (i + 1) + ' of ' + figures.length + (alt ? ' (' + alt.slice(0, 60) + ')' : ''));
+      }
+    });
+    base.gesture = gesture;
+    base.words = hit.map(function(w) { return w.text; }).join(' ').slice(0, 160);
+    if (onFigures.length) base.figures = onFigures;
+    base.box = { x: Math.round((box.left - sr.left) / scale), y: Math.round((box.top - sr.top) / scale), w: Math.round(box.width / scale), h: Math.round(box.height / scale) };
+    return base;
+  });
+};
+
+  window.addEventListener('message', function(event) {
+    if (!event.data || event.data.type !== 'tlda-lay-overlay') return;
+    // Only the capture walk that owns this clone may lay marks into it: the
+    // parent window, in a capture clone. Any other sender is ignored.
+    if (event.source !== window.parent || window.parent === window) return;
+    if (typeof captureHold === 'undefined' || !captureHold) return;
+    var target = window.parent;
+    var laid = 0;
+    var error = null;
+    try { laid = tldaLayOverlay(event.data.overlay); } catch (e) { error = e && e.message ? e.message : String(e); }
+    target.postMessage({ type: 'tlda-overlay-laid', requestId: event.data.requestId || null, laid: laid, error: error }, '*');
+  });
+
+  window.addEventListener('message', function(event) {
+    if (event.data?.type !== 'tlda-raster-slide') return;
+    if (event.data.expectedState !== undefined && event.source !== window.parent) return;
+    var requestId = event.data.requestId || null;
+    var target = event.source || window.parent;
+    tldaRasterizeCurrentSlide(event.data).then(function(res) {
+      target.postMessage({
+        type: 'tlda-slide-png',
+        shapeId: shapeId,
+        requestId: requestId,
+        ok: true,
+        pngBase64: res.pngBase64,
+        box: res.box,
+        clip: res.clip,
+        ground: res.ground,
+        marks: res.marks || [],
+        sourceBoxes: res.sourceBoxes || [],
+        copiedState: res.copiedState,
+      }, '*');
+    }, function(e) {
+      target.postMessage({
+        type: 'tlda-slide-png',
+        shapeId: shapeId,
+        requestId: requestId,
+        ok: false,
+        error: e && e.message ? e.message : String(e),
+      }, '*');
+    });
+  });
+
+
+  function tldaPreviewEyes(selector, accept, open, close) {
+    var eyeClass = 'tlda-preview-eye';
+    function insert(root) {
+      if (!root || !root.querySelectorAll) return;
+      var links = Array.prototype.slice.call(root.querySelectorAll(selector));
+      if (root.matches && root.matches(selector)) links.unshift(root);
+      for (var i = 0; i < links.length; i++) {
+        var link = links[i];
+        if (link.parentElement && link.parentElement.closest(selector)) continue;
+        if (!accept(link)) continue;
+        var prev = link.previousElementSibling;
+        if (prev && prev.classList.contains(eyeClass)) continue;
+        var eye = document.createElement('span');
+        eye.className = eyeClass;
+        eye.setAttribute('role', 'button');
+        eye.setAttribute('aria-label', 'Preview');
+        eye.setAttribute('title', 'Preview');
+        link.parentNode.insertBefore(eye, link);
+      }
+    }
+    function hit(target) {
+      var eye = target && target.closest ? target.closest('.' + eyeClass) : null;
+      var link = eye && eye.nextElementSibling;
+      return link && link.matches(selector) ? { eye: eye, link: link } : null;
+    }
+    function start() {
+      var style = document.createElement('style');
+      style.textContent = ".tlda-preview-eye{appearance:none;border:0;background:transparent;padding:0 2px;font-size:10px;line-height:1;cursor:pointer;opacity:0;transition:opacity 120ms ease;user-select:none;}\n.tlda-preview-eye::before{content:'\\1F441';}\n:hover>.tlda-preview-eye{opacity:0.55;}\n.tlda-preview-eye:hover{opacity:1;}\n@media (hover:none){.tlda-preview-eye{opacity:0.55;}}";
+      (document.head || document.documentElement).appendChild(style);
+      insert(document.body);
+      new MutationObserver(function(records) {
+        for (var r = 0; r < records.length; r++) {
+          var added = records[r].addedNodes;
+          for (var n = 0; n < added.length; n++) {
+            if (added[n].nodeType === 1 && !added[n].classList.contains(eyeClass)) insert(added[n]);
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    if (document.body) start();
+    else document.addEventListener('DOMContentLoaded', start);
+    document.addEventListener('mouseover', function(e) {
+      var h = hit(e.target);
+      if (!h || (e.relatedTarget && h.eye.contains(e.relatedTarget))) return;
+      open(h.link, 'hover');
+    }, true);
+    document.addEventListener('mouseout', function(e) {
+      var h = hit(e.target);
+      if (!h || (e.relatedTarget && h.eye.contains(e.relatedTarget))) return;
+      close(h.link, e);
+    }, true);
+    // No text selection or drag from the eye; the page's own pointerdown
+    // report to the parent still runs.
+    document.addEventListener('pointerdown', function(e) {
+      if (hit(e.target)) e.preventDefault();
+    }, true);
+    document.addEventListener('click', function(e) {
+      var h = hit(e.target);
+      if (!h) return;
+      e.preventDefault();
+      open(h.link, 'click');
+    }, true);
+  }
 
 
   // Keep the static content layout, including its named grid tracks. The app
@@ -2308,15 +3632,64 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     function tldaAllowsInternalScroll(target) {
       return !!(target && target.closest && target.closest('.tlda-scroll'));
     }
+    function markdownFenceWheelX(event) {
+  if (event.ctrlKey || event.metaKey || event.altKey) return 0
+  if (event.shiftKey) return event.deltaX || event.deltaY
+  return Math.abs(event.deltaX) >= Math.abs(event.deltaY) ? event.deltaX : 0
+}
+    function overflowingCodeFence(target) {
+  const fence = target?.closest?.('pre')
+  return fence?.firstElementChild?.tagName === 'CODE' && fence.scrollWidth > fence.clientWidth ? fence : null
+}
+    function fitMarkdownFenceScrollRange(fence) {
+  const frame = fence.ownerDocument.defaultView.frameElement
+  if (!frame?.clientWidth) return
+  const frameBox = frame.getBoundingClientRect()
+  const scale = frameBox.width / frame.clientWidth
+  if (!scale) return
+  const box = fence.getBoundingClientRect()
+  const viewport = frame.ownerDocument.documentElement.clientWidth
+  const overwide = box.width * scale > viewport
+  const left = overwide ? Math.max(0, -(frameBox.left / scale + box.left)) : 0
+  const right = overwide ? Math.max(0, frameBox.left / scale + box.right - viewport / scale) : 0
+  const priorLeft = parseFloat(fence.style.getPropertyValue('--tlda-fence-hidden-left')) || 0
+  const priorRight = parseFloat(fence.style.getPropertyValue('--tlda-fence-hidden-right')) || 0
+  if (left === priorLeft && right === priorRight) return
+  const position = fence.scrollLeft
+  fence.style.setProperty('--tlda-fence-hidden-left', left + 'px')
+  fence.style.setProperty('--tlda-fence-hidden-right', right + 'px')
+  // Adding leading space must not move the text currently on screen.
+  fence.scrollLeft = position + left - priorLeft
+}
+    function scrollMarkdownFence(fence, deltaX, deltaMode) {
+  let unit = 1
+  if (deltaMode === 1) unit = parseFloat(fence.ownerDocument.defaultView.getComputedStyle(fence).lineHeight) || 16
+  if (deltaMode === 2) unit = fence.clientWidth
+  fence.scrollLeft += deltaX * unit
+  // Wheel momentum at either end still belongs to the code being read.
+  return true
+}
+    function documentCodeFence(target) {
+      return document.body.hasAttribute('data-tlda-markdown') && overflowingCodeFence(target);
+    }
     document.addEventListener('wheel', function(e) {
       if (tldaAllowsInternalScroll(e.target)) return;
       e.preventDefault();
       if (window.parent !== window) {
+        var dx = e.deltaX;
+        var sideways = markdownFenceWheelX(e);
+        var fence = sideways && documentCodeFence(e.target);
+        if (fence) {
+          if (tldaWheelOwner !== 'clip') fitMarkdownFenceScrollRange(fence);
+          scrollMarkdownFence(fence, sideways, e.deltaMode);
+          if (e.shiftKey || !e.deltaY) return;
+          dx = 0;
+        }
         window.parent.postMessage({
           type: tldaWheelOwner === 'clip' ? 'tlda-clip-wheel' : 'tlda-wheel',
           shapeId: shapeId,
           viewportId: tldaWheelViewportId,
-          deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode,
+          deltaX: dx, deltaY: e.deltaY, deltaMode: e.deltaMode,
           clientX: e.clientX, clientY: e.clientY,
           ctrlKey: e.ctrlKey, metaKey: e.metaKey,
         }, '*');
@@ -2360,6 +3733,10 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       if (tldaAllowsInternalScroll(e.target)) {
         tldaLastTouch = null;
         return;
+      }
+      if (e.touches?.length === 1 && tldaWheelOwner !== 'clip') {
+        var fence = documentCodeFence(e.target);
+        if (fence) fitMarkdownFenceScrollRange(fence);
       }
       if (!e.touches || e.touches.length < 2) {
         tldaLastTouch = null;
@@ -2490,23 +3867,104 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       };
     }
 
-    document.addEventListener('mouseover', function(e) {
-      var link = e.target.closest && e.target.closest('.doc-link');
-      if (!link || link.classList.contains('doc-link-unresolved')) return;
-      var payload = docLinkPayload(link);
-      payload.type = 'tlda-doc-link-hover';
-      if (window.parent !== window) window.parent.postMessage(payload, '*');
-    }, true);
-
-    document.addEventListener('mouseout', function(e) {
-      var link = e.target.closest && e.target.closest('.doc-link');
-      if (!link) return;
-      var related = e.relatedTarget;
-      if (related && related.closest && related.closest('.doc-link') === link) return;
-      if (window.parent !== window) {
-        window.parent.postMessage({ type: 'tlda-doc-link-out', shapeId: shapeId }, '*');
+    function parsePageLinkAnchor(a) {
+      if (!a || !a.getAttribute) return null;
+      if (a.classList && a.classList.contains('doc-link')) return null;
+      if (a.hasAttribute('data-tlda-app-shell')) return null;
+      if (a.hasAttribute('download')) return null;
+      if (a.getAttribute('role') === 'tab' || a.getAttribute('data-bs-toggle') === 'tab') return null;
+      if (a.classList && a.classList.contains('anchorjs-link')) return null;
+      if (a.getAttribute('role') === 'doc-noteref') return null;
+      if (a.closest && a.closest('.reveal .controls, .reveal .progress')) return null;
+      var href = a.getAttribute('href');
+      if (!href || href.startsWith('javascript:') || href.startsWith('mailto:')) return null;
+      if (/^https?:\/\//.test(href) && !href.includes(window.location.host)) return null;
+      var parsed = href;
+      if (/^https?:\/\//.test(href) && href.includes(window.location.host)) {
+        var hashIdx = href.indexOf('#');
+        try {
+          var linkUrl = new URL(href, window.location.href);
+          var selfUrl = new URL(window.location.href);
+          if (linkUrl.pathname === selfUrl.pathname && linkUrl.search === selfUrl.search) {
+            parsed = hashIdx >= 0 ? href.slice(hashIdx) : '';
+          } else {
+            parsed = linkUrl.pathname + linkUrl.search + (hashIdx >= 0 ? href.slice(hashIdx) : '');
+          }
+        } catch (parseErr) {
+          parsed = hashIdx >= 0 ? href.slice(hashIdx) : '';
+        }
       }
-    }, true);
+      var parts = parsed.split('#');
+      var targetFile = (parts[0] || '').replace(/^\.\//,'').replace(/^.*\//,'') || null;
+      if (targetFile) targetFile = targetFile.split('?')[0] || null;
+      var anchor = (parts[1] || '').replace(/^\/+/, '') || null;
+      // Quarto relativizes authored /docs/<project>/ routes against its output root.
+      var targetPath = (parts[0] || '').replace(/^(?:\.\.?\/)+(?=docs\/[^/]+\/)/, '/') || null;
+      var targetTitle = ((a.textContent || '').trim()) || null;
+      return {
+        targetFile: targetFile,
+        targetPath: targetPath,
+        targetTitle: targetTitle,
+        anchor: anchor,
+      };
+    }
+
+    function isPreviewablePageLink(info, a) {
+      if (!info) return false;
+      if (info.anchor) {
+        if (!info.targetFile && a && a.classList && a.classList.contains('quarto-xref')) return false;
+        return true;
+      }
+      return /^\/docs\/[^/]+\/.+\.html(?:\?|$)/i.test(info.targetPath || '');
+    }
+
+    // Previews open from the eye before a link (src/previewEye.ts), never
+    // from its words. The payload is still built from the link.
+    if (window.parent !== window) {
+      tldaPreviewEyes('.doc-link, a[href]', function(link) {
+        if (link.classList.contains('doc-link')) return !link.classList.contains('doc-link-unresolved');
+        if (window.location.search.indexOf('_tldaH=') !== -1) return false;
+        return isPreviewablePageLink(parsePageLinkAnchor(link), link);
+      }, function(link, trigger) {
+        if (link.classList.contains('doc-link')) {
+          var payload = docLinkPayload(link);
+          payload.type = 'tlda-doc-link-hover';
+          payload.eyeTrigger = trigger;
+          window.parent.postMessage(payload, '*');
+          return;
+        }
+        var info = parsePageLinkAnchor(link);
+        var rect = link.getBoundingClientRect();
+        window.parent.postMessage({
+          type: 'tlda-page-link-hover',
+          shapeId: shapeId,
+          targetFile: info.targetFile,
+          targetPath: info.targetPath,
+          anchor: info.anchor,
+          text: info.targetTitle || '',
+          rect: {
+            left: rect.left,
+            top: rect.top,
+            right: rect.right,
+            bottom: rect.bottom,
+            width: rect.width,
+            height: rect.height,
+          },
+          eyeTrigger: trigger,
+        }, '*');
+      }, function(link, e) {
+        if (link.classList.contains('doc-link')) {
+          window.parent.postMessage({ type: 'tlda-doc-link-out', shapeId: shapeId }, '*');
+          return;
+        }
+        window.parent.postMessage({
+          type: 'tlda-page-link-out',
+          shapeId: shapeId,
+          clientX: e.clientX,
+          clientY: e.clientY,
+        }, '*');
+      });
+    }
 
     function postDocLinkClick(e, docLink) {
       if (!docLink || docLink.classList.contains('doc-link-unresolved')) return false;
@@ -2791,10 +4249,10 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
         try {
           var linkUrl = new URL(href, window.location.href);
           var selfUrl = new URL(window.location.href);
-          if (linkUrl.pathname === selfUrl.pathname) {
+          if (linkUrl.pathname === selfUrl.pathname && linkUrl.search === selfUrl.search) {
             parsed = hashIdx >= 0 ? href.slice(hashIdx) : '';
           } else {
-            parsed = linkUrl.pathname + (hashIdx >= 0 ? href.slice(hashIdx) : '');
+            parsed = linkUrl.pathname + linkUrl.search + (hashIdx >= 0 ? href.slice(hashIdx) : '');
           }
         } catch (parseErr) {
           parsed = hashIdx >= 0 ? href.slice(hashIdx) : '';
@@ -2809,7 +4267,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       // on it. targetPath keeps the whole path, which is what you need to OPEN a
       // document of this project that has no shape on the canvas yet, and
       // targetTitle is what the link called it.
-      var targetPath = parts[0] || null;
+      var targetPath = (parts[0] || '').replace(/^(?:\.\.?\/)+(?=docs\/[^/]+\/)/, '/') || null;
       var targetTitle = ((a.textContent || '').trim()) || null;
       // Same-document anchors only: a cross-chapter anchor lives in an iframe
       // this document cannot reach. Re-measure after opening so the parent
@@ -2830,6 +4288,8 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
         }, '*');
       }
     }, true);
+    // Scroll non-deck HTML preview iframes to [data-source-line] when explicitly addressed via ?_tldaLine=<n>.
+    scrollPreviewToSourceLine();
     // Keep authored content styling. Duplicate embedded TOCs are hidden
     // separately above; these rules are dark-mode states the parent toggles.
     var style = document.createElement('style');
@@ -2957,6 +4417,25 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
   function reportHeadings() {
     var elements = document.querySelectorAll('[id]');
     var positions = {};
+    // Geometry already reported to the reader also carries the callout edge
+    // needed by saved sticky anchors across the static/backend origin split.
+    // This observes the page; it never opens, resizes or styles a solution.
+    var markingPositions = {};
+    var exercises = Array.prototype.slice.call(document.querySelectorAll('.callout-exercise,[id^="exr-"]'))
+      .filter(function(el) { return !el.parentElement.closest('.callout-exercise'); });
+    function markingRect(el) {
+      var rect = el.getBoundingClientRect();
+      return { x: rect.left + window.scrollX, y: rect.top + window.scrollY, w: rect.width, h: rect.height };
+    }
+    document.querySelectorAll('.callout-solution').forEach(function(solution) {
+      var preceding = null;
+      exercises.forEach(function(exercise) { if (exercise.compareDocumentPosition(solution) & Node.DOCUMENT_POSITION_FOLLOWING) preceding = exercise; });
+      if (preceding && preceding.id && solution.getBoundingClientRect().height > 0) markingPositions[preceding.id] = markingRect(solution);
+    });
+    document.querySelectorAll('[id^="ans-"]').forEach(function(answer) {
+      var callout = answer.closest('.callout') || answer;
+      if (callout.getBoundingClientRect().height > 0) markingPositions[answer.id] = markingRect(callout);
+    });
     elements.forEach(function(el) {
       var id = el.id;
       if (!id) return;
@@ -2989,8 +4468,46 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
         type: 'tlda-headings',
         shapeId: shapeId,
         positions: positions,
+        markingPositions: markingPositions,
         outline: outline,
       }, '*');
+    }
+    scrollPreviewToSourceLine();
+  }
+
+  function scrollPreviewToSourceLine() {
+    var line = Number(params.get('_tldaLine'));
+    if (!Number.isInteger(line) || line < 1) return;
+    var file = (params.get('_tldaLineFile') || '').replace(/^\.\//, '');
+    function findMatch(strictFile) {
+      var best = null;
+      var bestScore = Infinity;
+      document.querySelectorAll('[data-source-line], [id^="line-"]').forEach(function(el) {
+        var sf = (el.getAttribute('data-source-file') || '').replace(/^\.\//, '');
+        if (strictFile) {
+          if (file ? (sf !== file && !(sf && sf.slice(-file.length) === file)) : !!sf) return;
+        }
+        var match = el.id ? el.id.match(/^line-(\d+)$/) : null;
+        var start = Number(match ? match[1] : el.getAttribute('data-source-line'));
+        var end = Number(el.getAttribute('data-source-end-line')) || start;
+        if (!(start > 0)) return;
+        var score;
+        if (start <= line && line <= end) score = 0;
+        else if (start > line && start - line <= 20) score = start - line;
+        else if (start < line) score = 20 + (line - start);
+        else score = 10000 + (start - line);
+        if (score < bestScore) {
+          best = el;
+          bestScore = score;
+        }
+      });
+      return best;
+    }
+    var best = findMatch(true) || (!file ? findMatch(false) : null);
+    if (best) {
+      var pane = best.closest && best.closest('.tab-pane');
+      if (pane && pane.id) openTabPaneById(pane.id, false);
+      if (best.scrollIntoView) best.scrollIntoView({ block: 'start' });
     }
   }
 

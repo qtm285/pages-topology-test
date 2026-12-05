@@ -176,7 +176,7 @@
     },
     {
       "file": "chapters/chapter-normal-approximation.html",
-      "title": "Normal Approximation",
+      "title": "Normal Approximation and Sample Size Calculation",
       "source": {
         "type": "project-source",
         "format": "qmd",

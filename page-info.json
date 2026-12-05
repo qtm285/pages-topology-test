@@ -219,7 +219,7 @@
     "width": 1041,
     "height": 1000,
     "file": "static/book/chapters/chapter-normal-approximation.html",
-    "title": "Normal Approximation",
+    "title": "Normal Approximation and Sample Size Calculation",
     "source": {
       "type": "project-source",
       "format": "qmd",

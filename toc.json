@@ -1964,123 +1964,155 @@
     "anchor": "extra-credit-bias-and-coverage"
   },
   {
-    "title": "Normal Approximation",
+    "title": "Normal Approximation and Sample Size Calculation",
     "level": "chapter",
     "page": 21
-  },
-  {
-    "title": "Table of contents",
-    "level": "subsection",
-    "page": 21,
-    "anchor": "toc-title"
   },
   {
     "title": "Review",
     "level": "section",
     "page": 21,
-    "anchor": "review"
+    "anchor": "review",
+    "line": 6
   },
   {
     "title": "The Bootstrap",
     "level": "subsection",
     "page": 21,
-    "anchor": "the-bootstrap"
+    "anchor": "the-bootstrap",
+    "line": 8
   },
   {
     "title": "Bootstrapping Proportions",
     "level": "subsection",
     "page": 21,
-    "anchor": "bootstrapping-proportions"
-  },
-  {
-    "title": "Programming the two distributions",
-    "level": "subsubsection",
-    "page": 21,
-    "anchor": "programming-the-two-distributions"
+    "anchor": "bootstrapping-proportions",
+    "line": 227
   },
   {
     "title": "An Important Limitation of the Bootstrap",
     "level": "subsection",
     "page": 21,
-    "anchor": "an-important-limitation-of-the-bootstrap"
+    "anchor": "an-important-limitation-of-the-bootstrap",
+    "line": 309
+  },
+  {
+    "title": "Normal Approximation",
+    "level": "section",
+    "page": 21,
+    "anchor": "normal-approximation",
+    "line": 326
   },
   {
     "title": "The Normal Distribution",
     "level": "subsection",
     "page": 21,
-    "anchor": "the-normal-distribution"
+    "anchor": "the-normal-distribution",
+    "line": 328
   },
   {
     "title": "Normal Approximation",
     "level": "subsection",
     "page": 21,
-    "anchor": "normal-approximation"
+    "anchor": "normal-approximation-1",
+    "line": 361
   },
   {
     "title": "Exact, Guaranteed, Approximate",
     "level": "subsection",
     "page": 21,
-    "anchor": "exact-guaranteed-approximate"
-  },
-  {
-    "title": "The Width of Normal Distributions",
-    "level": "subsection",
-    "page": 21,
-    "anchor": "the-width-of-normal-distributions"
+    "anchor": "exact-guaranteed-approximate",
+    "line": 429
   },
   {
     "title": "Calibration Using Normal Approximation",
     "level": "subsection",
     "page": 21,
-    "anchor": "calibration-using-normal-approximation"
+    "anchor": "calibration-using-normal-approximation",
+    "line": 476
   },
   {
     "title": "When This Works",
     "level": "subsection",
     "page": 21,
-    "anchor": "when-this-works"
+    "anchor": "when-this-works",
+    "line": 550
   },
   {
     "title": "Normal Approximation in Context",
     "level": "section",
     "page": 21,
-    "anchor": "normal-approximation-in-context"
+    "anchor": "normal-approximation-in-context",
+    "line": 581
   },
   {
     "title": "A Proportion when Sampling with Replacement",
     "level": "subsection",
     "page": 21,
-    "anchor": "a-proportion-when-sampling-with-replacement"
+    "anchor": "a-proportion-when-sampling-with-replacement",
+    "line": 583
   },
   {
     "title": "A Proportion when Sampling without Replacement",
     "level": "subsection",
     "page": 21,
-    "anchor": "a-proportion-when-sampling-without-replacement"
+    "anchor": "a-proportion-when-sampling-without-replacement",
+    "line": 611
   },
   {
     "title": "Using Normal Approximation",
     "level": "subsection",
     "page": 21,
-    "anchor": "using-normal-approximation"
+    "anchor": "using-normal-approximation",
+    "line": 655
+  },
+  {
+    "title": "Closing Exercise",
+    "level": "section",
+    "page": 21,
+    "anchor": "closing-exercise",
+    "line": 671
   },
   {
     "title": "Sample Size for the NSW Treated Mean",
-    "level": "section",
+    "level": "subsection",
     "page": 21,
-    "anchor": "sample-size-for-the-nsw-treated-mean"
+    "anchor": "sample-size-for-the-nsw-treated-mean",
+    "line": 673
+  },
+  {
+    "title": "One Draw, and the Average of 185",
+    "level": "subsection",
+    "page": 21,
+    "anchor": "one-draw-and-the-average-of-185",
+    "line": 693
+  },
+  {
+    "title": "Plan the Sample",
+    "level": "subsection",
+    "page": 21,
+    "anchor": "plan-the-sample",
+    "line": 731
   },
   {
     "title": "Appendix",
     "level": "section",
     "page": 21,
-    "anchor": "appendix"
+    "anchor": "appendix",
+    "line": 779
   },
   {
     "title": "Why Continuous Distribution is a Blessing",
     "level": "subsection",
     "page": 21,
-    "anchor": "sec-a-blessing"
+    "anchor": "sec-a-blessing",
+    "line": 781
+  },
+  {
+    "title": "Footnotes",
+    "level": "subsection",
+    "page": 21,
+    "anchor": "footnotes"
   },
   {
     "title": "Power, Bias, and Coverage",
