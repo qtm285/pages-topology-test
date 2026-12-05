@@ -456,7 +456,12 @@
       };
 
       cueContainer.addEventListener('pointerenter', () => { tune = tuning(); });
+      // The viewer's cue trigger: "click" turns hover-scrubbing off (taps and
+      // clicks still step). Set by the app on <html>, possibly after load, so
+      // it is read per event; absent (static site) means hover.
+      const hoverOff = () => document.documentElement.dataset.cueTrigger === 'click';
       cueContainer.addEventListener('pointermove', (e) => {
+        if (hoverOff()) { raw = null; return; }
         if (e.target.closest('.reader-margin-cue')) { raw = null; return; }
         raw = { x: e.clientX, y: e.clientY };
         if (!frame) frame = requestAnimationFrame(tick);

@@ -183,24 +183,24 @@
     {
       "width": 1041,
       "height": 1000,
-      "file": "static/book/chapters/chapter-random-variables-and-moments.html",
-      "title": "Random Variables and Moments",
+      "file": "static/book/chapters/chapter-getting-away-from-bespoke-sampling-distributions.html",
       "source": {
         "type": "project-source",
         "format": "qmd",
-        "file": "chapters/chapter-random-variables-and-moments.qmd"
-      }
+        "file": "chapters/chapter-getting-away-from-bespoke-sampling-distributions.qmd"
+      },
+      "title": "Getting Away from Bespoke Sampling Distributions**"
     },
     {
       "width": 1041,
       "height": 1000,
-      "file": "static/book/chapters/chapter-standard-deviation.html",
-      "title": "Standard Deviation, Markov, and Chebyshev",
+      "file": "static/book/chapters/chapter-understanding-sampling-designs-beyond-independence.html",
       "source": {
         "type": "project-source",
         "format": "qmd",
-        "file": "chapters/chapter-standard-deviation.qmd"
-      }
+        "file": "chapters/chapter-understanding-sampling-designs-beyond-independence.qmd"
+      },
+      "title": "Understanding Sampling Designs Beyond Independence**"
     },
     {
       "width": 1041,
@@ -235,17 +235,6 @@
         "format": "qmd",
         "file": "chapters/chapter-normal-approximation.qmd"
       }
-    },
-    {
-      "width": 1041,
-      "height": 1000,
-      "file": "static/book/chapters/chapter-bias-and-coverage.html",
-      "source": {
-        "type": "project-source",
-        "format": "qmd",
-        "file": "chapters/chapter-bias-and-coverage.qmd"
-      },
-      "title": "Power, Bias, and Coverage"
     },
     {
       "width": 1041,
@@ -356,6 +345,116 @@
         "file": "chapters/chapter-internal-validity.qmd"
       },
       "title": "Internal Validity"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-many-groups.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-many-groups.qmd"
+      },
+      "title": "Summarizing Trends involving Many Groups"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-adjusted-comparisons.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-adjusted-comparisons.qmd"
+      },
+      "title": "Inference for Adjusted Comparisons"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-multivariate-adjustment.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-multivariate-adjustment.qmd"
+      },
+      "title": "Multivariate Analysis and Adjustment"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-conditional-randomization.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-conditional-randomization.qmd"
+      },
+      "title": "Conditional Randomization"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-least-squares-regression.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-least-squares-regression.qmd"
+      },
+      "title": "Least Squares Regression in Linear Models"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-least-squares-behavior.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-least-squares-behavior.qmd"
+      },
+      "title": "The Behavior of Least Squares Predictors"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-misspecification-and-averaging.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-misspecification-and-averaging.qmd"
+      },
+      "title": "Misspecification and Averaging"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-heart-attack-application.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-heart-attack-application.qmd"
+      },
+      "title": "Application: Profit vs. Outcomes in Heart Attack Patients"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-inverse-probability-weighting.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-inverse-probability-weighting.qmd"
+      },
+      "title": "Inverse Probability Weighting"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-trees.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-trees.qmd"
+      },
+      "title": "Trees"
     },
     {
       "width": 1041,
@@ -1392,8 +1491,8 @@
     {
       "width": 1041,
       "height": 1000,
-      "file": "static/book/chapters/chapter-getting-away-from-bespoke-sampling-distributions.html",
-      "title": "Getting Away from Bespoke Sampling Distributions**"
+      "file": "static/book/chapters/chapter-bias-and-coverage.html",
+      "title": "Power, Bias, and Coverage"
     },
     {
       "width": 1041,
@@ -1404,8 +1503,14 @@
     {
       "width": 1041,
       "height": 1000,
-      "file": "static/book/chapters/chapter-understanding-sampling-designs-beyond-independence.html",
-      "title": "Understanding Sampling Designs Beyond Independence**"
+      "file": "static/book/chapters/chapter-random-variables-and-moments.html",
+      "title": "Random Variables and Moments"
+    },
+    {
+      "width": 1041,
+      "height": 1000,
+      "file": "static/book/chapters/chapter-standard-deviation.html",
+      "title": "Standard Deviation, Markov, and Chebyshev"
     },
     {
       "width": 1041,
