@@ -148,7 +148,7 @@
     },
     {
       "file": "chapters/chapter-standard-deviation.html",
-      "title": "Chebyshev’s Inequality and Variance",
+      "title": "Standard Deviation, Markov, and Chebyshev",
       "source": {
         "type": "project-source",
         "format": "qmd",

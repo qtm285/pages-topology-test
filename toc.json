@@ -1914,111 +1914,405 @@
     "anchor": "footnotes"
   },
   {
-    "title": "Chebyshev’s Inequality and Variance",
+    "title": "Standard Deviation, Markov, and Chebyshev",
     "level": "chapter",
     "page": 18
   },
   {
-    "title": "Table of contents",
-    "level": "subsection",
-    "page": 18,
-    "anchor": "toc-title"
-  },
-  {
-    "title": "Chebyshev’s inequality",
+    "title": "Variance",
     "level": "section",
     "page": 18,
-    "anchor": "chebyshevs-inequality"
+    "anchor": "variance",
+    "line": 6
   },
   {
-    "title": "From distance to squared distance",
+    "title": "Variance",
     "level": "subsection",
     "page": 18,
-    "anchor": "from-distance-to-squared-distance"
+    "anchor": "variance-1",
+    "line": 8
   },
   {
-    "title": "Variance measures spread",
-    "level": "section",
-    "page": 18,
-    "anchor": "variance-measures-spread"
-  },
-  {
-    "title": "Variance is an expectation",
+    "title": "Spread: Quick Practice",
     "level": "subsection",
     "page": 18,
-    "anchor": "variance-is-an-expectation"
+    "anchor": "spread-quick-practice",
+    "line": 166
   },
   {
-    "title": "Calculating variance from two calls",
-    "level": "section",
+    "title": "Quick Practice",
+    "level": "subsubsection",
     "page": 18,
-    "anchor": "calculating-variance-from-two-calls"
+    "anchor": "quick-practice",
+    "line": 175
   },
   {
-    "title": "With replacement: products factor",
+    "title": "Interpretation",
+    "level": "subsubsection",
+    "page": 18,
+    "anchor": "interpretation",
+    "line": 182
+  },
+  {
+    "title": "Two Draws",
     "level": "subsection",
     "page": 18,
-    "anchor": "with-replacement-products-factor"
+    "anchor": "two-draws",
+    "line": 312
   },
   {
-    "title": "Without replacement: keep the joint probabilities",
+    "title": "With Replacement: Joint and Marginal Distributions",
     "level": "subsection",
     "page": 18,
-    "anchor": "without-replacement-keep-the-joint-probabilities"
+    "anchor": "with-replacement-joint-and-marginal-distributions",
+    "line": 549
   },
   {
-    "title": "Variance of a sample mean",
-    "level": "section",
-    "page": 18,
-    "anchor": "variance-of-a-sample-mean"
-  },
-  {
-    "title": "Dependence changes the spread",
-    "level": "section",
-    "page": 18,
-    "anchor": "dependence-changes-the-spread"
-  },
-  {
-    "title": "Calibrating intervals with variance",
-    "level": "section",
-    "page": 18,
-    "anchor": "calibrating-intervals-with-variance"
-  },
-  {
-    "title": "Standard deviation is standard",
+    "title": "Without Replacement: Joint and Marginal Distributions",
     "level": "subsection",
     "page": 18,
-    "anchor": "standard-deviation-is-standard"
+    "anchor": "without-replacement-joint-and-marginal-distributions",
+    "line": 720
   },
   {
-    "title": "Compare the intervals",
+    "title": "Horizontal Slice",
     "level": "subsection",
     "page": 18,
-    "anchor": "compare-the-intervals"
+    "anchor": "horizontal-slice",
+    "line": 978
   },
   {
-    "title": "How narrow can the right interval be?",
+    "title": "Vertical Slice",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "vertical-slice",
+    "line": 1081
+  },
+  {
+    "title": "Independence: Definition and Equivalent Condition",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "independence-definition-and-equivalent-condition",
+    "line": 1309
+  },
+  {
+    "title": "Calls, Two People",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "calls-two-people",
+    "line": 1348
+  },
+  {
+    "title": "Responses, Two People",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "responses-two-people",
+    "line": 1380
+  },
+  {
+    "title": "Responses, Four People (0, 0, 1, 1)",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "responses-four-people-0-0-1-1",
+    "line": 1430
+  },
+  {
+    "title": "Responses, Four People (0, 0, 0, 1)",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "responses-four-people-0-0-0-1",
+    "line": 1480
+  },
+  {
+    "title": "Products: With Replacement",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "products-with-replacement",
+    "line": 1606
+  },
+  {
+    "title": "Products: Without Replacement",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "products-without-replacement",
+    "line": 1643
+  },
+  {
+    "title": "What Is Special about the Binomial?",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "what-is-special-about-the-binomial",
+    "line": 1685
+  },
+  {
+    "title": "What Is Special about the Binomial? (continued)",
+    "level": "subsubsection",
+    "page": 18,
+    "anchor": "binomial-special-2"
+  },
+  {
+    "title": "One Uniform Draw",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "one-uniform-draw",
+    "line": 1747
+  },
+  {
+    "title": "Centered Responses",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "centered-responses",
+    "line": 1765
+  },
+  {
+    "title": "Centered Products",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "centered-products",
+    "line": 1783
+  },
+  {
+    "title": "The Variance of the Sample Mean",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "the-variance-of-the-sample-mean",
+    "line": 1803
+  },
+  {
+    "title": "Return to the Sampling Picture",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "return-to-the-sampling-picture",
+    "line": 1830
+  },
+  {
+    "title": "What Changes across the Columns?",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "what-changes-across-the-columns",
+    "line": 1876
+  },
+  {
+    "title": "With replacement",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "with-replacement",
+    "line": 1897
+  },
+  {
+    "title": "Without replacement",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "without-replacement",
+    "line": 1908
+  },
+  {
+    "title": "Random-start cycle",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "random-start-cycle",
+    "line": 1943
+  },
+  {
+    "title": "A Non-Binary Expectation",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "a-non-binary-expectation",
+    "line": 1956
+  },
+  {
+    "title": "Solution: A Non-Binary Expectation",
+    "level": "subsubsection",
+    "page": 18,
+    "anchor": "a-non-binary-expectation-solution"
+  },
+  {
+    "title": "Binary Variance",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "binary-variance",
+    "line": 2028
+  },
+  {
+    "title": "A Binary Application",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "a-binary-application",
+    "line": 2066
+  },
+  {
+    "title": "Sampling without Replacement",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "sampling-without-replacement",
+    "line": 2101
+  },
+  {
+    "title": "Covariance",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "covariance",
+    "line": 2118
+  },
+  {
+    "title": "Finishing the Calculation",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "finishing-the-calculation",
+    "line": 2138
+  },
+  {
+    "title": "Markov’s Inequality and Concentration",
     "level": "section",
     "page": 18,
-    "anchor": "how-narrow-can-the-right-interval-be"
+    "anchor": "markovs-inequality-and-concentration",
+    "line": 2161
+  },
+  {
+    "title": "Recall: Indicators",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "recall-indicators",
+    "line": 2163
+  },
+  {
+    "title": "Recall: Expectations of Indicators",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "recall-expectations-of-indicators",
+    "line": 2351
+  },
+  {
+    "title": "How Much Can Lie Above t?",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "how-much-can-lie-above-t",
+    "line": 2363
+  },
+  {
+    "title": "Bound the Indicator",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "bound-the-indicator",
+    "line": 2376
+  },
+  {
+    "title": "The Same Values as Heights",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "the-same-values-as-heights",
+    "line": 2408
+  },
+  {
+    "title": "Markov’s Inequality",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "markovs-inequality",
+    "line": 2443
+  },
+  {
+    "title": "Why Must X Be Nonnegative?",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "why-must-x-be-nonnegative",
+    "line": 2489
+  },
+  {
+    "title": "A Hint for Chebyshev’s Inequality",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "a-hint-for-chebyshevs-inequality",
+    "line": 2824
+  },
+  {
+    "title": "Chebyshev’s Inequality: Your Turn",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "chebyshevs-inequality-your-turn",
+    "line": 2865
+  },
+  {
+    "title": "Chebyshev’s Inequality: Visual Solution",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "chebyshevs-inequality-visual-solution",
+    "line": 2883
+  },
+  {
+    "title": "The Standard Deviation is Standard",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "the-standard-deviation-is-standard",
+    "line": 2950
+  },
+  {
+    "title": "Two Moments Give You an Interval",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "two-moments-give-you-an-interval",
+    "line": 2971
+  },
+  {
+    "title": "From Upper Bounds to Lower Bounds",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "from-upper-bounds-to-lower-bounds",
+    "line": 2987
+  },
+  {
+    "title": "Bounding the Error",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "bounding-the-error",
+    "line": 3005
+  },
+  {
+    "title": "A Guaranteed 95% Interval",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "a-guaranteed-95-interval",
+    "line": 3026
+  },
+  {
+    "title": "Binomial: Exact and Guaranteed",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "binomial-exact-and-guaranteed",
+    "line": 3042
+  },
+  {
+    "title": "Without Replacement: Exact and Guaranteed",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "without-replacement-exact-and-guaranteed",
+    "line": 3146
   },
   {
     "title": "Algebra Reference",
     "level": "section",
     "page": 18,
-    "anchor": "algebra-reference"
+    "anchor": "algebra-reference",
+    "line": 3162
   },
   {
-    "title": "Squaring sums",
+    "title": "Squaring Sums",
     "level": "subsection",
     "page": 18,
-    "anchor": "sec-sds-squaring-sums"
+    "anchor": "sec-sds-squaring-sums",
+    "line": 3164
   },
   {
-    "title": "Squaring sums: more terms",
+    "title": "Squaring Sums: More Terms",
     "level": "subsection",
     "page": 18,
-    "anchor": "squaring-sums-more-terms"
+    "anchor": "squaring-sums-more-terms",
+    "line": 3178
+  },
+  {
+    "title": "Footnotes",
+    "level": "subsection",
+    "page": 18,
+    "anchor": "footnotes"
   },
   {
     "title": "Homework — Random Variables, Moments, and the Standard Deviation",
