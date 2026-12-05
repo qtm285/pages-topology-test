@@ -4,7 +4,7 @@
   "pages": [
     {
       "file": "index.html",
-      "title": "The Social Pressure Experiment",
+      "title": "Prediction, Inference, and Causality I",
       "source": {
         "type": "project-source",
         "format": "qmd",
@@ -40,7 +40,7 @@
     },
     {
       "file": "part1-one-sample.html",
-      "title": "The Social Pressure Experiment",
+      "title": "One-Sample Problems",
       "source": {
         "type": "project-source",
         "format": "qmd",
@@ -139,7 +139,7 @@
     },
     {
       "file": "chapters/chapter-random-variables-and-moments.html",
-      "title": "Random Variables and Moments",
+      "title": "Means and Markov’s Inequality",
       "source": {
         "type": "project-source",
         "format": "qmd",
@@ -147,12 +147,12 @@
       }
     },
     {
-      "file": "homework/homework-sample-size-coverage.html",
-      "title": "Homework: Sample Size Calculation and Coverage",
+      "file": "chapters/chapter-standard-deviation.html",
+      "title": "Chebyshev’s Inequality and Variance",
       "source": {
         "type": "project-source",
         "format": "qmd",
-        "file": "homework/homework-sample-size-coverage.qmd"
+        "file": "chapters/chapter-standard-deviation.qmd"
       }
     },
     {
@@ -175,15 +175,6 @@
       }
     },
     {
-      "file": "chapters/chapter-standard-deviation.html",
-      "title": "The Standard Deviation is Standard",
-      "source": {
-        "type": "project-source",
-        "format": "qmd",
-        "file": "chapters/chapter-standard-deviation.qmd"
-      }
-    },
-    {
       "file": "chapters/chapter-normal-approximation.html",
       "title": "Normal Approximation",
       "source": {
@@ -193,40 +184,13 @@
       }
     },
     {
-      "file": "homework/homework-markov-chebyshev.html",
-      "title": "Homework: RVs, Markov’s Inequality, Chebyshev’s Inequality, Biased Estimators",
+      "file": "chapters/chapter-bias-and-coverage.html",
       "source": {
         "type": "project-source",
         "format": "qmd",
-        "file": "homework/homework-markov-chebyshev.qmd"
-      }
-    },
-    {
-      "file": "chapters/chapter-probability-review.html",
-      "title": "Probability Review",
-      "source": {
-        "type": "project-source",
-        "format": "qmd",
-        "file": "chapters/chapter-probability-review.qmd"
-      }
-    },
-    {
-      "file": "chapters/chapter-variance-and-sample-size.html",
-      "title": "Variance, Standard Deviation, and Sample Size",
-      "source": {
-        "type": "project-source",
-        "format": "qmd",
-        "file": "chapters/chapter-variance-and-sample-size.qmd"
-      }
-    },
-    {
-      "file": "homework/homework-comparing-estimators.html",
-      "title": "Homework: Comparing Estimators",
-      "source": {
-        "type": "project-source",
-        "format": "qmd",
-        "file": "homework/homework-comparing-estimators.qmd"
-      }
+        "file": "chapters/chapter-bias-and-coverage.qmd"
+      },
+      "title": "Power, Bias, and Coverage"
     },
     {
       "file": "exams/practice-midterm-1.html",
@@ -238,13 +202,152 @@
       }
     },
     {
+      "file": "chapters/chapter-quality-assurance.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-quality-assurance.qmd"
+      },
+      "title": "Quality Assurance and Poisson Approximation"
+    },
+    {
+      "file": "chapters/chapter-normal-approximation-proof.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-normal-approximation-proof.qmd"
+      },
+      "title": "Normal Approximation: the Proof"
+    },
+    {
+      "file": "chapters/chapter-block-sampling.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-block-sampling.qmd"
+      },
+      "title": "Differences in Means: Surveys and Experiments"
+    },
+    {
+      "file": "chapters/chapter-comparing-two-groups.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-comparing-two-groups.qmd"
+      },
+      "title": "Comparing Two Groups: Precision, Power and Allocation"
+    },
+    {
+      "file": "chapters/chapter-why-randomization-works.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-why-randomization-works.qmd"
+      },
+      "title": "Why Randomization Works"
+    },
+    {
+      "file": "chapters/chapter-randomization-precision.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-randomization-precision.qmd"
+      },
+      "title": "Randomization: Precision and Power"
+    },
+    {
+      "file": "chapters/chapter-randomization-and-sampling.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-randomization-and-sampling.qmd"
+      },
+      "title": "Randomization and Sampling"
+    },
+    {
+      "file": "chapters/chapter-independent-pairs.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-independent-pairs.qmd"
+      },
+      "title": "The Math of Independent Pairs"
+    },
+    {
+      "file": "chapters/chapter-internal-validity.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "chapters/chapter-internal-validity.qmd"
+      },
+      "title": "Internal Validity"
+    },
+    {
+      "file": "homework/homework-06.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "homework/homework-06.qmd"
+      },
+      "title": "HW6: Variance of Comparisons"
+    },
+    {
+      "file": "homework/homework-07.html",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "homework/homework-07.qmd"
+      },
+      "title": "Homework: Power and the Cost of a Study"
+    },
+    {
       "file": "references.html",
-      "title": "The Social Pressure Experiment",
+      "title": "References",
       "source": {
         "type": "project-source",
         "format": "qmd",
         "file": "references.qmd"
       }
+    },
+    {
+      "file": "decks/georgia-oct29.html",
+      "variant": "slides",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "decks/georgia-oct29.qmd"
+      },
+      "title": "Comparing Two Groups: Precision, Power and Allocation"
+    },
+    {
+      "file": "decks/candy-oct27.html",
+      "variant": "slides",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "decks/candy-oct27.qmd"
+      },
+      "title": "Differences in Means: Surveys and Experiments"
+    },
+    {
+      "file": "decks/nsw-identification-nov03.html",
+      "variant": "slides",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "decks/nsw-identification-nov03.qmd"
+      },
+      "title": "Why Randomization Works"
+    },
+    {
+      "file": "decks/conditioning-nov12.html",
+      "variant": "slides",
+      "source": {
+        "type": "project-source",
+        "format": "qmd",
+        "file": "decks/conditioning-nov12.qmd"
+      },
+      "title": "Randomization and Sampling"
     }
   ]
 }

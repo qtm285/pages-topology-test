@@ -84,7 +84,8 @@
   }
 
   // Opt-in (sequence-text: flow in the page metadata): a deck read as a chapter.
-  const TEXT_FLOW = Boolean(document.querySelector('meta[name="sequence-text"][content="flow"]'));
+  // Read at mount time: the meta tag can come after this script in the head.
+  const textFlow = () => Boolean(document.querySelector('meta[name="sequence-text"][content="flow"]'));
 
   function ownNodes(section, selector) {
     return [...section.querySelectorAll(selector)].filter(el => el.closest('section') === section);
@@ -111,9 +112,10 @@
     // build-up, so only the fullest version shows. Answers stay frosted.
     const PICTURE = 'img,svg,figure,canvas,iframe,video,table,.cell-output-display,.quarto-figure';
     const norm = el => el.textContent.replace(/\s+/g, ' ').trim();
+    const flow = textFlow();
     for (const layer of layers) {
       const { el } = layer;
-      layer.text = TEXT_FLOW && !el.classList.contains('answer') && !el.matches(PICTURE) && !el.querySelector(PICTURE);
+      layer.text = flow && !el.classList.contains('answer') && !el.matches(PICTURE) && !el.querySelector(PICTURE);
     }
     for (const stack of new Set(layers.filter(l => l.text).map(l => l.el.closest('.r-stack')).filter(Boolean))) {
       const kids = layers.filter(l => l.el.parentElement === stack);

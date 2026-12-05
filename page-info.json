@@ -9,7 +9,7 @@
     "width": 1041,
     "height": 1000,
     "file": "static/book/index.html",
-    "title": "The Social Pressure Experiment",
+    "title": "Prediction, Inference, and Causality I",
     "source": {
       "type": "project-source",
       "format": "qmd",
@@ -53,7 +53,7 @@
     "width": 1041,
     "height": 1000,
     "file": "static/book/part1-one-sample.html",
-    "title": "The Social Pressure Experiment",
+    "title": "One-Sample Problems",
     "source": {
       "type": "project-source",
       "format": "qmd",
@@ -174,11 +174,22 @@
     "width": 1041,
     "height": 1000,
     "file": "static/book/chapters/chapter-random-variables-and-moments.html",
-    "title": "Random Variables and Moments",
+    "title": "Means and Markov’s Inequality",
     "source": {
       "type": "project-source",
       "format": "qmd",
       "file": "chapters/chapter-random-variables-and-moments.qmd"
+    }
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-standard-deviation.html",
+    "title": "Chebyshev’s Inequality and Variance",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "chapters/chapter-standard-deviation.qmd"
     }
   },
   {
@@ -207,17 +218,6 @@
   {
     "width": 1041,
     "height": 1000,
-    "file": "static/book/chapters/chapter-standard-deviation.html",
-    "title": "The Standard Deviation is Standard",
-    "source": {
-      "type": "project-source",
-      "format": "qmd",
-      "file": "chapters/chapter-standard-deviation.qmd"
-    }
-  },
-  {
-    "width": 1041,
-    "height": 1000,
     "file": "static/book/chapters/chapter-normal-approximation.html",
     "title": "Normal Approximation",
     "source": {
@@ -229,46 +229,13 @@
   {
     "width": 1041,
     "height": 1000,
-    "file": "static/book/homework/homework-markov-chebyshev.html",
-    "title": "Homework: RVs, Markov’s Inequality, Chebyshev’s Inequality, Biased Estimators",
+    "file": "static/book/chapters/chapter-bias-and-coverage.html",
     "source": {
       "type": "project-source",
       "format": "qmd",
-      "file": "homework/homework-markov-chebyshev.qmd"
-    }
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-probability-review.html",
-    "title": "Probability Review",
-    "source": {
-      "type": "project-source",
-      "format": "qmd",
-      "file": "chapters/chapter-probability-review.qmd"
-    }
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-variance-and-sample-size.html",
-    "title": "Variance, Standard Deviation, and Sample Size",
-    "source": {
-      "type": "project-source",
-      "format": "qmd",
-      "file": "chapters/chapter-variance-and-sample-size.qmd"
-    }
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/homework/homework-comparing-estimators.html",
-    "title": "Homework: Comparing Estimators",
-    "source": {
-      "type": "project-source",
-      "format": "qmd",
-      "file": "homework/homework-comparing-estimators.qmd"
-    }
+      "file": "chapters/chapter-bias-and-coverage.qmd"
+    },
+    "title": "Power, Bias, and Coverage"
   },
   {
     "width": 1041,
@@ -284,8 +251,129 @@
   {
     "width": 1041,
     "height": 1000,
+    "file": "static/book/chapters/chapter-quality-assurance.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "chapters/chapter-quality-assurance.qmd"
+    },
+    "title": "Quality Assurance and Poisson Approximation"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-normal-approximation-proof.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "chapters/chapter-normal-approximation-proof.qmd"
+    },
+    "title": "Normal Approximation: the Proof"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-block-sampling.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "chapters/chapter-block-sampling.qmd"
+    },
+    "title": "Differences in Means: Surveys and Experiments"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-comparing-two-groups.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "chapters/chapter-comparing-two-groups.qmd"
+    },
+    "title": "Comparing Two Groups: Precision, Power and Allocation"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-why-randomization-works.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "chapters/chapter-why-randomization-works.qmd"
+    },
+    "title": "Why Randomization Works"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-randomization-precision.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "chapters/chapter-randomization-precision.qmd"
+    },
+    "title": "Randomization: Precision and Power"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-randomization-and-sampling.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "chapters/chapter-randomization-and-sampling.qmd"
+    },
+    "title": "Randomization and Sampling"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-independent-pairs.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "chapters/chapter-independent-pairs.qmd"
+    },
+    "title": "The Math of Independent Pairs"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-internal-validity.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "chapters/chapter-internal-validity.qmd"
+    },
+    "title": "Internal Validity"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/homework/homework-06.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "homework/homework-06.qmd"
+    },
+    "title": "HW6: Variance of Comparisons"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/homework/homework-07.html",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "homework/homework-07.qmd"
+    },
+    "title": "Homework: Power and the Cost of a Study"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
     "file": "static/book/references.html",
-    "title": "The Social Pressure Experiment",
+    "title": "References",
     "source": {
       "type": "project-source",
       "format": "qmd",
@@ -293,81 +381,207 @@
     }
   },
   {
-    "width": 1041,
+    "width": 1290,
     "height": 1000,
-    "file": "static/book/chapters/chapter-bias-and-coverage.html",
-    "title": "18  Power, Bias, and Coverage – Prediction, Inference, and Causality"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-block-sampling.html",
-    "title": "Differences in Means: Surveys and Experiments"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-comparing-two-groups.html",
-    "title": "Comparing Two Groups: Precision, Power and Allocation"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-getting-away-from-bespoke-sampling-distributions.html",
-    "title": "11  Getting Away from Bespoke Sampling Distributions** – Prediction, Inference, and Causality"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-independent-pairs.html",
-    "title": "The Math of Independent Pairs"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-internal-validity.html",
-    "title": "Internal Validity"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-normal-approximation-proof.html",
-    "title": "Normal Approximation: the Proof"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-quality-assurance.html",
-    "title": "Quality Assurance and Poisson Approximation"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-randomization-and-sampling.html",
-    "title": "Randomization and Sampling"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-randomization-precision.html",
-    "title": "Randomization: Precision and Power"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-understanding-sampling-designs-beyond-independence.html",
-    "title": "12  Understanding Sampling Designs Beyond Independence** – Prediction, Inference, and Causality"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/chapters/chapter-why-randomization-works.html",
-    "title": "Why Randomization Works"
+    "file": "static/book/decks/georgia-oct29.html",
+    "variant": "slides",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "decks/georgia-oct29.qmd"
+    },
+    "title": "Comparing Two Groups: Precision, Power and Allocation",
+    "slides": [
+      {
+        "index": 0,
+        "indexh": 0,
+        "indexv": 0,
+        "title": "Comparing Two Groups: Precision, Power and Allocation",
+        "id": "title-slide",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null,
+        "sourceKind": "title-metadata"
+      },
+      {
+        "index": 1,
+        "indexh": 1,
+        "indexv": 0,
+        "title": "Turnout in Georgia Before and After SB 202",
+        "id": "turnout-in-georgia-before-and-after-sb-202",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 2,
+        "indexh": 1,
+        "indexv": 1,
+        "title": "Sampling",
+        "id": "sampling",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 3,
+        "indexh": 1,
+        "indexv": 2,
+        "title": "Our Estimator",
+        "id": "our-estimator",
+        "fragmentSteps": 2,
+        "frames": 3,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 4,
+        "indexh": 2,
+        "indexv": 0,
+        "title": "Survey design",
+        "id": "survey-design",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 5,
+        "indexh": 2,
+        "indexv": 1,
+        "title": "Power to detect success",
+        "id": "designing-the-survey",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 6,
+        "indexh": 2,
+        "indexv": 2,
+        "title": "Power Calculation",
+        "id": "power-calculation",
+        "fragmentSteps": 6,
+        "frames": 7,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 7,
+        "indexh": 3,
+        "indexv": 0,
+        "title": "Exercise: How many calls?",
+        "id": "how-many-calls",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 8,
+        "indexh": 3,
+        "indexv": 1,
+        "title": "Exercise",
+        "id": "exercise-1-how-many-calls",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 9,
+        "indexh": 3,
+        "indexv": 2,
+        "title": "How many calls?",
+        "id": "solution-1-how-many-calls",
+        "fragmentSteps": 2,
+        "frames": 3,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 10,
+        "indexh": 4,
+        "indexv": 0,
+        "title": "Exercise: Optimal Allocation",
+        "id": "exercise-optimal-allocation",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 11,
+        "indexh": 4,
+        "indexv": 1,
+        "title": "Exercise",
+        "id": "exercise-2-choosing-the-allocation",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 12,
+        "indexh": 4,
+        "indexv": 2,
+        "title": "Solution Part 1",
+        "id": "allocation-optimum",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 13,
+        "indexh": 4,
+        "indexv": 3,
+        "title": "Solution Part 2",
+        "id": "allocation-price",
+        "fragmentSteps": 2,
+        "frames": 3,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 14,
+        "indexh": 4,
+        "indexv": 4,
+        "title": "Why does splitting evenly cost so little?",
+        "id": "allocation-even-precision",
+        "fragmentSteps": 3,
+        "frames": 4,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 15,
+        "indexh": 4,
+        "indexv": 5,
+        "title": "When shouldn’t we use even allocation?",
+        "id": "when-shouldnt-we-use-even-allocation",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      }
+    ],
+    "map": "static/book/decks/georgia-oct29.html"
   },
   {
     "width": 1290,
     "height": 1000,
     "file": "static/book/decks/candy-oct27.html",
+    "variant": "slides",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "decks/candy-oct27.qmd"
+    },
     "title": "Differences in Means: Surveys and Experiments",
     "slides": [
       {
@@ -570,8 +784,624 @@
         "sourceLineIsHeading": true
       }
     ],
-    "variant": "slides",
     "map": "static/book/decks/candy-oct27.html"
+  },
+  {
+    "width": 1290,
+    "height": 1000,
+    "file": "static/book/decks/nsw-identification-nov03.html",
+    "variant": "slides",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "decks/nsw-identification-nov03.qmd"
+    },
+    "title": "Why Randomization Works",
+    "slides": [
+      {
+        "index": 0,
+        "indexh": 0,
+        "indexv": 0,
+        "title": "Why Randomization Works",
+        "id": "title-slide",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null,
+        "sourceKind": "title-metadata"
+      },
+      {
+        "index": 1,
+        "indexh": 1,
+        "indexv": 0,
+        "title": "Potential Outcomes",
+        "id": "potential-outcomes",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 2,
+        "indexh": 1,
+        "indexv": 1,
+        "title": "Survey vs. Experiment",
+        "id": "survey-vs.-experiment",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 3,
+        "indexh": 1,
+        "indexv": 2,
+        "title": "Black vs. non-Black Voters in GA",
+        "id": "black-vs.-non-black-voters-in-ga",
+        "fragmentSteps": 4,
+        "frames": 5,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 4,
+        "indexh": 1,
+        "indexv": 3,
+        "title": "The Potential Outcomes Formalism",
+        "id": "the-potential-outcomes-formalism",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 5,
+        "indexh": 1,
+        "indexv": 4,
+        "title": "Recipients of Threatening Letters vs. Others in MI",
+        "id": "recipients-of-threatening-letters-vs.-others-in-mi",
+        "fragmentSteps": 4,
+        "frames": 5,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 6,
+        "indexh": 1,
+        "indexv": 5,
+        "title": "Sampling vs. Randomization",
+        "id": "sampling-vs.-randomization",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 7,
+        "indexh": 1,
+        "indexv": 6,
+        "title": "Potential Outcomes as Functions",
+        "id": "potential-outcomes-as-functions",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 8,
+        "indexh": 1,
+        "indexv": 7,
+        "title": "Potential Outcomes as Functions",
+        "id": "potential-outcomes-as-functions-1",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 9,
+        "indexh": 1,
+        "indexv": 8,
+        "title": "The Fundamental Problem of Causal Inference",
+        "id": "the-fundamental-problem-of-causal-inference",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 10,
+        "indexh": 1,
+        "indexv": 9,
+        "title": "The Fundamental Problem of Causal Inference",
+        "id": "the-fundamental-problem-of-causal-inference-1",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 11,
+        "indexh": 1,
+        "indexv": 10,
+        "title": "What does the ATE tell us about Individual Effects?",
+        "id": "what-does-the-ate-tell-us-about-individual-effects",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 12,
+        "indexh": 2,
+        "indexv": 0,
+        "title": "Randomization and Its Implications",
+        "id": "randomization-and-its-implications",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 13,
+        "indexh": 2,
+        "indexv": 1,
+        "title": "The Fundamental Solution is Randomization",
+        "id": "the-fundamental-solution-is-randomization",
+        "fragmentSteps": 2,
+        "frames": 3,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 14,
+        "indexh": 2,
+        "indexv": 2,
+        "title": "Formalizing Shuffling",
+        "id": "formalizing-shuffling",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 15,
+        "indexh": 2,
+        "indexv": 3,
+        "title": "The Indicator Trick",
+        "id": "the-indicator-trick",
+        "fragmentSteps": 2,
+        "frames": 3,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 16,
+        "indexh": 2,
+        "indexv": 4,
+        "title": "How to Write Subsample Means",
+        "id": "how-to-write-subsample-means",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 17,
+        "indexh": 2,
+        "indexv": 5,
+        "title": "Proving Unbiasedness",
+        "id": "proving-unbiasedness",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 18,
+        "indexh": 2,
+        "indexv": 6,
+        "title": "Dropping Treatment Groups",
+        "id": "dropping-treatment-groups",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 19,
+        "indexh": 2,
+        "indexv": 7,
+        "title": "What We See and What We Don’t",
+        "id": "what-we-see-and-what-we-dont",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 20,
+        "indexh": 2,
+        "indexv": 8,
+        "title": "That’s What We Got Today",
+        "id": "thats-what-we-got-today",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 21,
+        "indexh": 3,
+        "indexv": 0,
+        "title": "When Does Someone Have Two Potential Outcomes?",
+        "id": "when-does-someone-have-two-potential-outcomes",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 22,
+        "indexh": 3,
+        "indexv": 1,
+        "title": "Texts I Got Around Election Day",
+        "id": "texts-i-got-around-election-day",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 23,
+        "indexh": 3,
+        "indexv": 2,
+        "title": "The Ones That Read Like the Letters",
+        "id": "the-ones-that-read-like-the-letters",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 24,
+        "indexh": 3,
+        "indexv": 3,
+        "title": "One of Each, Side by Side",
+        "id": "one-of-each-side-by-side",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 25,
+        "indexh": 3,
+        "indexv": 4,
+        "title": "What Does Each End of the Pair Mean?",
+        "id": "what-does-each-end-of-the-pair-mean",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 26,
+        "indexh": 3,
+        "indexv": 5,
+        "title": "Georgia: Black vs. non-Black Voters",
+        "id": "georgia-black-vs.-non-black-voters",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 27,
+        "indexh": 3,
+        "indexv": 6,
+        "title": "Gerber, Green and Larimer: the Letters",
+        "id": "gerber-green-and-larimer-the-letters",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 28,
+        "indexh": 3,
+        "indexv": 7,
+        "title": "The Texts: Is There Another Version of Me?",
+        "id": "the-texts-is-there-another-version-of-me",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 29,
+        "indexh": 3,
+        "indexv": 8,
+        "title": "What Each One Would Tell Us",
+        "id": "what-each-one-would-tell-us",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 30,
+        "indexh": 4,
+        "indexv": 0,
+        "title": "Footnotes",
+        "id": "footnotes",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      }
+    ],
+    "map": "static/book/decks/nsw-identification-nov03.html"
+  },
+  {
+    "width": 1290,
+    "height": 1000,
+    "file": "static/book/decks/conditioning-nov12.html",
+    "variant": "slides",
+    "source": {
+      "type": "project-source",
+      "format": "qmd",
+      "file": "decks/conditioning-nov12.qmd"
+    },
+    "title": "Randomization and Sampling",
+    "slides": [
+      {
+        "index": 0,
+        "indexh": 0,
+        "indexv": 0,
+        "title": "Randomization and Sampling",
+        "id": "title-slide",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null,
+        "sourceKind": "title-metadata"
+      },
+      {
+        "index": 1,
+        "indexh": 1,
+        "indexv": 0,
+        "title": "What Ordinary Sampling Is",
+        "id": "what-ordinary-sampling-is",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 2,
+        "indexh": 1,
+        "indexv": 1,
+        "title": "What Ordinary Sampling Is",
+        "id": "what-ordinary-sampling-is-1",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 3,
+        "indexh": 1,
+        "indexv": 2,
+        "title": "We Could Have Done This in Our Turnout Poll",
+        "id": "we-could-have-done-this-in-our-turnout-poll",
+        "fragmentSteps": 3,
+        "frames": 4,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 4,
+        "indexh": 1,
+        "indexv": 3,
+        "title": "It Wouldn’t Have Made a Difference",
+        "id": "it-wouldnt-have-made-a-difference",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 5,
+        "indexh": 1,
+        "indexv": 4,
+        "title": "The Caveat in Small Samples",
+        "id": "the-caveat-small-samples-small-populations",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 6,
+        "indexh": 1,
+        "indexv": 5,
+        "title": "Ordinary Sampling and Potential Outcomes",
+        "id": "ordinary-sampling-in-two-stages",
+        "fragmentSteps": 2,
+        "frames": 3,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 7,
+        "indexh": 2,
+        "indexv": 0,
+        "title": "Why We’re Talking About It",
+        "id": "why-so-much",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 8,
+        "indexh": 2,
+        "indexv": 1,
+        "title": "Imagining Something That Isn’t There",
+        "id": "imagining-something-that-isnt-there",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 9,
+        "indexh": 2,
+        "indexv": 2,
+        "title": "We Have to Flip Coins to Get Independence",
+        "id": "coin-flip-randomization",
+        "fragmentSteps": 4,
+        "frames": 5,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 10,
+        "indexh": 2,
+        "indexv": 3,
+        "title": "The Same Probability Model",
+        "id": "exactly-the-same-probability-model",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 11,
+        "indexh": 2,
+        "indexv": 4,
+        "title": "Activity: Treatment and Judging Chocolates",
+        "id": "activity-treatment-and-judging-chocolates",
+        "fragmentSteps": 2,
+        "frames": 3,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 12,
+        "indexh": 2,
+        "indexv": 5,
+        "title": "One Conceptual Caveat",
+        "id": "one-conceptual-caveat",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 13,
+        "indexh": 3,
+        "indexv": 0,
+        "title": "What Observations Tell Us",
+        "id": "what-observations-tell-us",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 14,
+        "indexh": 3,
+        "indexv": 1,
+        "title": "Asking Your Neighbor",
+        "id": "asking-your-neighbor",
+        "fragmentSteps": 4,
+        "frames": 5,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 15,
+        "indexh": 4,
+        "indexv": 0,
+        "title": "The Same Distribution",
+        "id": "the-same-distribution",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 16,
+        "indexh": 4,
+        "indexv": 1,
+        "title": "What Population Are We Sampling?",
+        "id": "what-population-are-we-sampling",
+        "fragmentSteps": 1,
+        "frames": 2,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 17,
+        "indexh": 4,
+        "indexv": 2,
+        "title": "We Observe Independent Pairs",
+        "id": "we-observe-independent-pairs",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 18,
+        "indexh": 4,
+        "indexv": 3,
+        "title": "Why Does This Matter?",
+        "id": "why-does-this-matter",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      },
+      {
+        "index": 19,
+        "indexh": 4,
+        "indexv": 4,
+        "title": "How the Models Fit Together",
+        "id": "the-picture",
+        "fragmentSteps": 0,
+        "frames": 1,
+        "sourceLine": null,
+        "sourceLineIsHeading": null
+      }
+    ],
+    "map": "static/book/decks/conditioning-nov12.html"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-getting-away-from-bespoke-sampling-distributions.html",
+    "title": "Getting Away from Bespoke Sampling Distributions**"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-probability-review.html",
+    "title": "Probability Review"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-understanding-sampling-designs-beyond-independence.html",
+    "title": "Understanding Sampling Designs Beyond Independence**"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/chapters/chapter-variance-and-sample-size.html",
+    "title": "Variance, Standard Deviation, and Sample Size"
   },
   {
     "width": 1290,
@@ -4195,776 +5025,6 @@
   {
     "width": 1290,
     "height": 1000,
-    "file": "static/book/decks/conditioning-nov12.html",
-    "title": "Randomization and Sampling",
-    "slides": [
-      {
-        "index": 0,
-        "indexh": 0,
-        "indexv": 0,
-        "title": "Randomization and Sampling",
-        "id": "title-slide",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null,
-        "sourceKind": "title-metadata"
-      },
-      {
-        "index": 1,
-        "indexh": 1,
-        "indexv": 0,
-        "title": "What Ordinary Sampling Is",
-        "id": "what-ordinary-sampling-is",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 2,
-        "indexh": 1,
-        "indexv": 1,
-        "title": "What Ordinary Sampling Is",
-        "id": "what-ordinary-sampling-is-1",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 3,
-        "indexh": 1,
-        "indexv": 2,
-        "title": "We Could Have Done This in Our Turnout Poll",
-        "id": "we-could-have-done-this-in-our-turnout-poll",
-        "fragmentSteps": 3,
-        "frames": 4,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 4,
-        "indexh": 1,
-        "indexv": 3,
-        "title": "It Wouldn’t Have Made a Difference",
-        "id": "it-wouldnt-have-made-a-difference",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 5,
-        "indexh": 1,
-        "indexv": 4,
-        "title": "The Caveat in Small Samples",
-        "id": "the-caveat-small-samples-small-populations",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 6,
-        "indexh": 1,
-        "indexv": 5,
-        "title": "Ordinary Sampling and Potential Outcomes",
-        "id": "ordinary-sampling-in-two-stages",
-        "fragmentSteps": 2,
-        "frames": 3,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 7,
-        "indexh": 2,
-        "indexv": 0,
-        "title": "Why We’re Talking About It",
-        "id": "why-so-much",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 8,
-        "indexh": 2,
-        "indexv": 1,
-        "title": "Imagining Something That Isn’t There",
-        "id": "imagining-something-that-isnt-there",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 9,
-        "indexh": 2,
-        "indexv": 2,
-        "title": "We Have to Flip Coins to Get Independence",
-        "id": "coin-flip-randomization",
-        "fragmentSteps": 4,
-        "frames": 5,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 10,
-        "indexh": 2,
-        "indexv": 3,
-        "title": "The Same Probability Model",
-        "id": "exactly-the-same-probability-model",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 11,
-        "indexh": 2,
-        "indexv": 4,
-        "title": "Activity: Treatment and Judging Chocolates",
-        "id": "activity-treatment-and-judging-chocolates",
-        "fragmentSteps": 2,
-        "frames": 3,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 12,
-        "indexh": 2,
-        "indexv": 5,
-        "title": "One Conceptual Caveat",
-        "id": "one-conceptual-caveat",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 13,
-        "indexh": 3,
-        "indexv": 0,
-        "title": "What Observations Tell Us",
-        "id": "what-observations-tell-us",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 14,
-        "indexh": 3,
-        "indexv": 1,
-        "title": "Asking Your Neighbor",
-        "id": "asking-your-neighbor",
-        "fragmentSteps": 4,
-        "frames": 5,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 15,
-        "indexh": 4,
-        "indexv": 0,
-        "title": "The Same Distribution",
-        "id": "the-same-distribution",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 16,
-        "indexh": 4,
-        "indexv": 1,
-        "title": "What Population Are We Sampling?",
-        "id": "what-population-are-we-sampling",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 17,
-        "indexh": 4,
-        "indexv": 2,
-        "title": "We Observe Independent Pairs",
-        "id": "we-observe-independent-pairs",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 18,
-        "indexh": 4,
-        "indexv": 3,
-        "title": "Why Does This Matter?",
-        "id": "why-does-this-matter",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 19,
-        "indexh": 4,
-        "indexv": 4,
-        "title": "How the Models Fit Together",
-        "id": "the-picture",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      }
-    ],
-    "variant": "slides",
-    "map": "static/book/decks/conditioning-nov12.html"
-  },
-  {
-    "width": 1290,
-    "height": 1000,
-    "file": "static/book/decks/georgia-oct29.html",
-    "title": "Comparing Two Groups: Precision, Power and Allocation",
-    "slides": [
-      {
-        "index": 0,
-        "indexh": 0,
-        "indexv": 0,
-        "title": "Comparing Two Groups: Precision, Power and Allocation",
-        "id": "title-slide",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null,
-        "sourceKind": "title-metadata"
-      },
-      {
-        "index": 1,
-        "indexh": 1,
-        "indexv": 0,
-        "title": "Turnout in Georgia Before and After SB 202",
-        "id": "turnout-in-georgia-before-and-after-sb-202",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 2,
-        "indexh": 1,
-        "indexv": 1,
-        "title": "Sampling",
-        "id": "sampling",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 3,
-        "indexh": 1,
-        "indexv": 2,
-        "title": "Our Estimator",
-        "id": "our-estimator",
-        "fragmentSteps": 2,
-        "frames": 3,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 4,
-        "indexh": 2,
-        "indexv": 0,
-        "title": "Survey design",
-        "id": "survey-design",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 5,
-        "indexh": 2,
-        "indexv": 1,
-        "title": "Power to detect success",
-        "id": "designing-the-survey",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 6,
-        "indexh": 2,
-        "indexv": 2,
-        "title": "Power Calculation",
-        "id": "power-calculation",
-        "fragmentSteps": 6,
-        "frames": 7,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 7,
-        "indexh": 3,
-        "indexv": 0,
-        "title": "Exercise: How many calls?",
-        "id": "how-many-calls",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 8,
-        "indexh": 3,
-        "indexv": 1,
-        "title": "Exercise",
-        "id": "exercise-1-how-many-calls",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 9,
-        "indexh": 3,
-        "indexv": 2,
-        "title": "How many calls?",
-        "id": "solution-1-how-many-calls",
-        "fragmentSteps": 2,
-        "frames": 3,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 10,
-        "indexh": 4,
-        "indexv": 0,
-        "title": "Exercise: Optimal Allocation",
-        "id": "exercise-optimal-allocation",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 11,
-        "indexh": 4,
-        "indexv": 1,
-        "title": "Exercise",
-        "id": "exercise-2-choosing-the-allocation",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 12,
-        "indexh": 4,
-        "indexv": 2,
-        "title": "Solution Part 1",
-        "id": "allocation-optimum",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 13,
-        "indexh": 4,
-        "indexv": 3,
-        "title": "Solution Part 2",
-        "id": "allocation-price",
-        "fragmentSteps": 2,
-        "frames": 3,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 14,
-        "indexh": 4,
-        "indexv": 4,
-        "title": "Why does splitting evenly cost so little?",
-        "id": "allocation-even-precision",
-        "fragmentSteps": 3,
-        "frames": 4,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 15,
-        "indexh": 4,
-        "indexv": 5,
-        "title": "When shouldn’t we use even allocation?",
-        "id": "when-shouldnt-we-use-even-allocation",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      }
-    ],
-    "variant": "slides",
-    "map": "static/book/decks/georgia-oct29.html"
-  },
-  {
-    "width": 1290,
-    "height": 1000,
-    "file": "static/book/decks/nsw-identification-nov03.html",
-    "title": "Why Randomization Works",
-    "slides": [
-      {
-        "index": 0,
-        "indexh": 0,
-        "indexv": 0,
-        "title": "Why Randomization Works",
-        "id": "title-slide",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null,
-        "sourceKind": "title-metadata"
-      },
-      {
-        "index": 1,
-        "indexh": 1,
-        "indexv": 0,
-        "title": "Potential Outcomes",
-        "id": "potential-outcomes",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 2,
-        "indexh": 1,
-        "indexv": 1,
-        "title": "Survey vs. Experiment",
-        "id": "survey-vs.-experiment",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 3,
-        "indexh": 1,
-        "indexv": 2,
-        "title": "Black vs. non-Black Voters in GA",
-        "id": "black-vs.-non-black-voters-in-ga",
-        "fragmentSteps": 4,
-        "frames": 5,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 4,
-        "indexh": 1,
-        "indexv": 3,
-        "title": "The Potential Outcomes Formalism",
-        "id": "the-potential-outcomes-formalism",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 5,
-        "indexh": 1,
-        "indexv": 4,
-        "title": "Recipients of Threatening Letters vs. Others in MI",
-        "id": "recipients-of-threatening-letters-vs.-others-in-mi",
-        "fragmentSteps": 4,
-        "frames": 5,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 6,
-        "indexh": 1,
-        "indexv": 5,
-        "title": "Sampling vs. Randomization",
-        "id": "sampling-vs.-randomization",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 7,
-        "indexh": 1,
-        "indexv": 6,
-        "title": "Potential Outcomes as Functions",
-        "id": "potential-outcomes-as-functions",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 8,
-        "indexh": 1,
-        "indexv": 7,
-        "title": "Potential Outcomes as Functions",
-        "id": "potential-outcomes-as-functions-1",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 9,
-        "indexh": 1,
-        "indexv": 8,
-        "title": "The Fundamental Problem of Causal Inference",
-        "id": "the-fundamental-problem-of-causal-inference",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 10,
-        "indexh": 1,
-        "indexv": 9,
-        "title": "The Fundamental Problem of Causal Inference",
-        "id": "the-fundamental-problem-of-causal-inference-1",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 11,
-        "indexh": 1,
-        "indexv": 10,
-        "title": "What does the ATE tell us about Individual Effects?",
-        "id": "what-does-the-ate-tell-us-about-individual-effects",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 12,
-        "indexh": 2,
-        "indexv": 0,
-        "title": "Randomization and Its Implications",
-        "id": "randomization-and-its-implications",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 13,
-        "indexh": 2,
-        "indexv": 1,
-        "title": "The Fundamental Solution is Randomization",
-        "id": "the-fundamental-solution-is-randomization",
-        "fragmentSteps": 2,
-        "frames": 3,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 14,
-        "indexh": 2,
-        "indexv": 2,
-        "title": "Formalizing Shuffling",
-        "id": "formalizing-shuffling",
-        "fragmentSteps": 1,
-        "frames": 2,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 15,
-        "indexh": 2,
-        "indexv": 3,
-        "title": "The Indicator Trick",
-        "id": "the-indicator-trick",
-        "fragmentSteps": 2,
-        "frames": 3,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 16,
-        "indexh": 2,
-        "indexv": 4,
-        "title": "How to Write Subsample Means",
-        "id": "how-to-write-subsample-means",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 17,
-        "indexh": 2,
-        "indexv": 5,
-        "title": "Proving Unbiasedness",
-        "id": "proving-unbiasedness",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 18,
-        "indexh": 2,
-        "indexv": 6,
-        "title": "Dropping Treatment Groups",
-        "id": "dropping-treatment-groups",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 19,
-        "indexh": 2,
-        "indexv": 7,
-        "title": "What We See and What We Don’t",
-        "id": "what-we-see-and-what-we-dont",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 20,
-        "indexh": 2,
-        "indexv": 8,
-        "title": "That’s What We Got Today",
-        "id": "thats-what-we-got-today",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 21,
-        "indexh": 3,
-        "indexv": 0,
-        "title": "When Does Someone Have Two Potential Outcomes?",
-        "id": "when-does-someone-have-two-potential-outcomes",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 22,
-        "indexh": 3,
-        "indexv": 1,
-        "title": "Texts I Got Around Election Day",
-        "id": "texts-i-got-around-election-day",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 23,
-        "indexh": 3,
-        "indexv": 2,
-        "title": "The Ones That Read Like the Letters",
-        "id": "the-ones-that-read-like-the-letters",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 24,
-        "indexh": 3,
-        "indexv": 3,
-        "title": "One of Each, Side by Side",
-        "id": "one-of-each-side-by-side",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 25,
-        "indexh": 3,
-        "indexv": 4,
-        "title": "What Does Each End of the Pair Mean?",
-        "id": "what-does-each-end-of-the-pair-mean",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 26,
-        "indexh": 3,
-        "indexv": 5,
-        "title": "Georgia: Black vs. non-Black Voters",
-        "id": "georgia-black-vs.-non-black-voters",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 27,
-        "indexh": 3,
-        "indexv": 6,
-        "title": "Gerber, Green and Larimer: the Letters",
-        "id": "gerber-green-and-larimer-the-letters",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 28,
-        "indexh": 3,
-        "indexv": 7,
-        "title": "The Texts: Is There Another Version of Me?",
-        "id": "the-texts-is-there-another-version-of-me",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 29,
-        "indexh": 3,
-        "indexv": 8,
-        "title": "What Each One Would Tell Us",
-        "id": "what-each-one-would-tell-us",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      },
-      {
-        "index": 30,
-        "indexh": 4,
-        "indexv": 0,
-        "title": "Footnotes",
-        "id": "footnotes",
-        "fragmentSteps": 0,
-        "frames": 1,
-        "sourceLine": null,
-        "sourceLineIsHeading": null
-      }
-    ],
-    "variant": "slides",
-    "map": "static/book/decks/nsw-identification-nov03.html"
-  },
-  {
-    "width": 1290,
-    "height": 1000,
     "file": "static/book/decks/ordinary-sampling-ii-nov17.html",
     "title": "The Math of Independent Pairs",
     "slides": [
@@ -5951,19 +6011,7 @@
     "width": 1041,
     "height": 1000,
     "file": "static/book/homework/homework-06-solutions.html",
-    "title": "20  HW6: Variance of Comparisons – Prediction, Inference, and Causality"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/homework/homework-06.html",
     "title": "HW6: Variance of Comparisons"
-  },
-  {
-    "width": 1041,
-    "height": 1000,
-    "file": "static/book/homework/homework-07.html",
-    "title": "20  Homework: Power and the Cost of a Study – Prediction, Inference, and Causality"
   },
   {
     "width": 1041,
@@ -5975,25 +6023,37 @@
     "width": 1041,
     "height": 1000,
     "file": "static/book/homework/homework-calibration-binary-solutions.html",
-    "title": "9  Homework: Calibration with Binary Outcomes – Prediction, Inference, and Causality"
+    "title": "Homework: Calibration with Binary Outcomes"
   },
   {
     "width": 1041,
     "height": 1000,
     "file": "static/book/homework/homework-calibration-solutions.html",
-    "title": "6  Homework: The Idea of Calibration – Prediction, Inference, and Causality"
+    "title": "Homework: The Idea of Calibration"
   },
   {
     "width": 1041,
     "height": 1000,
     "file": "static/book/homework/homework-comparing-estimators-solutions.html",
-    "title": "19  Homework: Comparing Estimators – Prediction, Inference, and Causality"
+    "title": "Homework: Comparing Estimators"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/homework/homework-comparing-estimators.html",
+    "title": "Homework: Comparing Estimators"
   },
   {
     "width": 1041,
     "height": 1000,
     "file": "static/book/homework/homework-descriptive-solutions.html",
-    "title": "3  Homework: Basic Descriptive Statistics – Prediction, Inference, and Causality"
+    "title": "Homework: Basic Descriptive Statistics"
+  },
+  {
+    "width": 1041,
+    "height": 1000,
+    "file": "static/book/homework/homework-markov-chebyshev.html",
+    "title": "Homework: RVs, Markov’s Inequality, Chebyshev’s Inequality, Biased Estimators"
   },
   {
     "width": 1041,
